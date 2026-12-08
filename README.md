@@ -2,7 +2,7 @@
 
 > *"Nurses don't get coffee breaks. Coffee gets nurse breaks."*
 
-A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features adaptive testing, instant built-in rationales, all 8 clinical domains, and every NGN question format.
+A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features a CAT-style exam simulation, instant built-in rationales, all 8 clinical domains, Next Gen case-study formats (matrix, bow-tie, drop-down cloze), and course-by-course study for every year of nursing school.
 
 **Built for Peyton — soon-to-be ICU nurse extraordinaire. You've got this. 💙**
 
@@ -22,6 +22,7 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | **Clinical Domains** | All 8 NCLEX domains covered |
 | **Clinical Rationales** | Built-in expert rationale and clinical insight per question |
 | **CAT Simulation** | 85–150 questions, no feedback until the end, real NCLEX 95%-confidence stopping rule |
+| **Test-Plan Weighting** | Mixed-domain exams are drawn to the NCLEX-RN test-plan weights, not the bank's own mix |
 | **Timed Mode** | Clock turns amber when you fall behind 1 minute per question |
 | **Resume** | Close the app mid-session and pick up where you left off |
 | **Keyboard** | `1`–`6` select, `Enter` submit/next, `←`/`→` move, `F` flag, `B` bookmark |
@@ -124,7 +125,7 @@ Every question you miss goes into a spaced-review queue. Get it right and it com
 
 ## 🎮 Ranks, Streaks & Badges
 
-Grinding 1,800 questions is a slog. So the simulator keeps score of more than
+Grinding nearly 1,900 questions is a slog. So the simulator keeps score of more than
 your percentage.
 
 **Ranks.** You climb ten ranks as you study, from 📖 *Pre-Nursing* up through

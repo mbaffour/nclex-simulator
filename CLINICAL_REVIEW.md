@@ -115,3 +115,84 @@ Open an issue with:
 You do not need to supply a patch. A well-sourced report is the hard part.
 Reports that lead to a fix are credited in [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md)
 and logged here.
+
+---
+
+## December 2026 — Bank-quality pass and self-review
+
+> **Not a substitute for licensed review.** Everything in this section was
+> checked by the project maintainers against the cited references, not by a
+> licensed nurse educator. Treat it as a first pass. A clinician's review of
+> q1801–q1878 and the med-math generators is still wanted. Please open an issue
+> for anything that looks wrong.
+
+### Answer keys corrected
+
+#### q1557 — Opioids and ritonavir
+
+- **Was:** the keyed answer ignored that meperidine and hydrocodone also interact
+  with ritonavir through CYP3A4, so more than one option could be defended.
+- **Now:** the stem asks which opioid needs the **most** caution, with the options
+  morphine, hydromorphone, oxycodone (keyed) and acetaminophen. Oxycodone is
+  cleared mainly by CYP3A4, so ritonavir can sharply raise its levels. Morphine
+  and hydromorphone are cleared mainly by glucuronidation.
+
+#### q1067 — Short prednisone course
+
+- **Was:** the stem and keyed answer did not match: the stem asked about one thing
+  and the key answered another.
+- **Now:** the stem asks which statement about a 5-day course is most accurate.
+  The key: a course this short rarely suppresses the adrenal glands, so a taper
+  usually isn't needed.
+
+#### q1186 — Blood product substitution
+
+- **Was:** the wording implied that an A-positive client cannot receive A-negative
+  red cells, which is wrong. Rh-negative red cells can be given to an Rh-positive
+  recipient.
+- **Now:** the keyed action is to call the blood bank and confirm the substitution
+  before hanging the unit.
+
+#### q25 / q26 — Structural fixes
+
+- q25's rationale was nested inside the matrix object; it is now top-level. Tags
+  were added to q25 and q26. No content change.
+
+### New items self-reviewed (q1801–q1878)
+
+Each item was checked against the source named in its `source` field: CDC
+(PPE sequence, hand hygiene, isolation precautions, immunization schedules), AHA
+BLS 2020, ADA Standards of Care, ACC/AHA 2017 blood pressure categories, The
+Joint Commission (two identifiers, restraints), NFPA (RACE/PASS), the AAP, and
+standard fundamentals and med-surg texts. No keying errors were found. Points
+that reviewers may want to weigh:
+
+- **q1807 / q1820 — hand-wash time.** We teach "at least 20 seconds" (CDC
+  general guidance). CDC's healthcare guidance says at least 15 seconds and WHO
+  says 40–60 seconds for the whole procedure. Either way, 20 seconds is a safe
+  minimum.
+- **q1812 — magnesium therapeutic range.** We use 4.8–8.4 mg/dL (about
+  4–7 mEq/L). Ranges vary slightly between references.
+- **q1874 — pneumococcal vaccine age.** We follow the 2024 CDC change to routine
+  vaccination from age 50.
+
+### Med-math generators
+
+Drug strengths and concentrations were checked against common US products.
+These were changed:
+
+- **IV piggyback.** Vancomycin could be generated as 50 mL over 20 minutes.
+  Volumes and times are now drug-specific. Vancomycin is 250–500 mL over at
+  least 60 minutes, to avoid infusion reactions. Cefazolin, ceftriaxone and
+  piperacillin-tazobactam use 50–100 mL over 20–60 minutes.
+- **Gravity drips.** Microdrip (60 gtt/mL) tubing could be paired with rates of
+  250 mL/hr. Microdrip problems are now limited to 100 mL/hr or less.
+
+These were checked and left as they are:
+
+- Concentrations: heparin 25,000 units in 250 or 500 mL; insulin 100 units in
+  100 mL at 0.1 units/kg/hr for DKA; dopamine 400 mg/250 mL; dobutamine 250 or
+  500 mg/250 mL; norepinephrine 4 mg/250 mL.
+- Oral products: KCl 20 mEq/15 mL; lactulose 10 g/15 mL.
+- Pediatric dosing: acetaminophen 15 mg/kg and ibuprofen 10 mg/kg, both within
+  single-dose maximums for 8–30 kg.
