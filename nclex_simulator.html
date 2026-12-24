@@ -238,12 +238,56 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
   .incorrect .option-letter { background:var(--bad); border-color:var(--bad); color:var(--on-state); }
   .revealed-correct .option-letter { background:none; color:var(--good-text); }
   .correct .option-check, .revealed-correct .option-check { color:var(--good); } .incorrect .option-check { color:var(--bad); }
-  .revealed-correct { border-style:dashed; border-bottom-style:solid; }
-  .case-exhibit { padding:14px 18px 18px; font-size:0.96rem; }
-  .exhibit-tab-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .exhibit-tab { padding:8px 14px; border-radius:12px; font-weight:700; font-size:0.86rem; color:var(--soft); }
-  .exhibit-tab.active { background:var(--tint); color:var(--inkp); }
-  .exhibit-content { display:none; } .exhibit-content.active { display:block; }
+  .option-item.revealed-correct { border-style:dashed; border-bottom-style:solid; }
+  .case-exhibit { padding:12px 14px 16px; font-size:0.95rem; }
+  .exhibit-tab-row { display:flex; gap:4px; margin-bottom:10px; overflow-x:auto; scrollbar-width:none; }
+  .exhibit-tab { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 13px; border-radius:12px; font-weight:700; font-size:0.88rem; color:var(--soft); white-space:nowrap; }
+  .exhibit-tab:hover { color:var(--text); } .exhibit-tab.active { background:var(--tint); color:var(--inkp); }
+  .new-tag { background:var(--gold); color:var(--on-gold); border-radius:6px; padding:1px 6px; font-size:0.68rem; font-weight:700; }
+  .exhibit-content { display:none; padding:2px 4px; } .exhibit-content.active { display:block; }
+  .exhibit-content p { line-height:1.55; padding:5px 0; } .exhibit-content p b { font-variant-numeric:tabular-nums; }
+  .exhibit-content .fresh { box-shadow:inset 3px 0 0 var(--gold); padding-left:12px; }
+  .chart-scroll { overflow-x:auto; } .chart-table { width:100%; border-collapse:collapse; font-size:0.9rem; font-variant-numeric:tabular-nums; }
+  .chart-table th, .chart-table td { padding:9px 10px 9px 0; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; } .chart-table thead th { color:var(--soft); font-size:0.8rem; }
+  .chart-table tbody th { font-weight:600; } .chart-table tr:last-child > * { border-bottom:0; }
+  .case-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:0.88rem; color:var(--soft); }
+  .case-head strong { display:block; color:var(--text); font-size:0.98rem; } .case-dots { display:flex; gap:5px; margin-left:auto; }
+  .case-dots i { width:9px; height:9px; border-radius:50%; background:var(--line); } .case-dots .past { background:var(--mark); } .case-dots .now { background:var(--mark); width:24px; border-radius:5px; }
+  @media (min-width:1000px) {
+    #exam.wide .exam-main, #exam.wide .exam-top, #exam.wide .exam-nav-in { max-width:1000px; }
+    #exam.split .exam-main { max-width:1240px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:32px; align-items:start; }
+    #exam.split .exam-top, #exam.split .exam-nav-in { max-width:1200px; }
+    #exam.split .chart-col { position:sticky; top:84px; max-height:calc(100dvh - 200px); overflow-y:auto; scrollbar-width:thin; }
+  }
+  .calc-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .calc-row input { width:190px; min-height:60px; padding:8px 18px; border-radius:18px; border:2px solid var(--line); border-bottom-width:5px; background:var(--surface); font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .calc-row input:focus { outline:none; border-color:var(--primary); } .calc-row input.correct { border-color:var(--good); background:var(--good-tint); opacity:1; } .calc-row input.incorrect { border-color:var(--bad); background:var(--bad-tint); opacity:1; }
+  .calc-row .unit { font-size:1.15rem; font-weight:700; } .answer-line { display:flex; align-items:center; gap:9px; margin-top:14px; font-weight:700; color:var(--good-text); }
+  .solution { padding-left:22px; margin:10px 0 4px; line-height:1.7; font-variant-numeric:tabular-nums; } .explain .source { color:var(--soft); font-size:0.84rem; margin-top:12px; }
+  .order-zone { display:grid; gap:10px; } .order-zone + .hint-line { margin-top:22px; }
+  .order-slot { border:2px dashed var(--line); border-radius:18px; min-height:58px; display:flex; align-items:center; padding:0 16px; color:var(--soft); font-weight:700; }
+  .order-was { display:block; font-size:0.82rem; color:var(--bad-text); font-weight:600; margin-top:2px; }
+  .cloze { font-size:1.08rem; line-height:2.5; } .cloze select { font:inherit; font-weight:700; color:var(--text); background:var(--surface); border:2px solid var(--line); border-bottom-width:4px; border-radius:13px; min-height:46px; padding:6px 12px; max-width:100%; cursor:pointer; vertical-align:middle; }
+  .cloze select:hover, .cloze select.set { border-color:var(--primary); } .cloze select.set { background:var(--tint); }
+  .cloze-out { display:inline-flex; align-items:center; gap:6px; border-radius:11px; padding:5px 11px; margin:2px 0; font-weight:700; line-height:1.35; vertical-align:middle; border:2px solid; }
+  .cloze-out.correct { background:var(--good-tint); border-color:var(--good); color:var(--good-text); } .cloze-out.incorrect { background:var(--bad-tint); border-color:var(--bad); color:var(--bad-text); text-decoration:line-through; } .cloze-out.revealed-correct { border-color:var(--good); border-style:dashed; color:var(--good-text); }
+  .passage { line-height:2.05; font-size:1.04rem; }
+  .hl { cursor:pointer; border-radius:7px; padding:3px 4px; margin:0 -4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; border-bottom:2px dotted var(--soft); transition:background 0.12s; }
+  .hl:not([aria-disabled]):hover { background:var(--tint); } .hl.selected { background:var(--gold); color:var(--on-gold); border-bottom:2px solid var(--gold-edge); } .hl[aria-disabled] { cursor:default; }
+  .hl.correct { background:var(--good-tint); border-bottom:3px solid var(--good); } .hl.incorrect { background:var(--bad-tint); border-bottom:3px solid var(--bad); text-decoration:line-through; } .hl.revealed-correct { border-bottom:3px dashed var(--good); }
+  .hl .ic { display:inline-block; width:1em; height:1em; vertical-align:-0.14em; margin-left:4px; } .hl.correct .ic, .hl.revealed-correct .ic { fill:var(--good); } .hl.incorrect .ic { fill:var(--bad); }
+  .tie { display:none; } .bowtie-col h3 small { display:block; font-family:'Figtree', sans-serif; color:var(--soft); font-weight:600; letter-spacing:0; margin-top:3px; }
+  @media (min-width:760px) {
+    .tie { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px 46px; position:relative; margin-bottom:26px; font-size:0.84rem; line-height:1.3; text-align:center; font-weight:600; }
+    .tie svg { position:absolute; inset:0; width:100%; height:100%; stroke:var(--line); stroke-width:3; fill:none; }
+    .tie span { position:relative; background:var(--sunk); border-radius:14px; min-height:62px; padding:8px 12px; display:grid; place-items:center; color:var(--soft); }
+    .tie .mid { grid-column:2; grid-row:1 / span 2; align-self:center; min-height:88px; } .tie .filled { background:var(--tint); color:var(--text); box-shadow:inset 0 0 0 2px var(--primary); }
+  }
+  .calculator { position:fixed; z-index:70; right:max(16px, env(safe-area-inset-right,0px)); bottom:calc(104px + env(safe-area-inset-bottom,0px)); width:264px; background:var(--surface); border:2px solid var(--line); border-radius:24px; padding:14px; box-shadow:0 16px 48px var(--shadow); animation:rise 0.22s cubic-bezier(.2,.9,.3,1); }
+  .calculator[hidden] { display:none; } .calculator output { display:block; text-align:right; font-size:1.7rem; font-weight:700; font-variant-numeric:tabular-nums; padding:6px 10px 12px; overflow:hidden; min-height:52px; }
+  .calc-keys { display:grid; grid-template-columns:repeat(4, 1fr); gap:7px; } .calc-keys button { min-height:46px; border-radius:13px; background:var(--sunk); font-weight:700; text-align:center; font-size:1.05rem; } .calc-keys button:active { transform:scale(0.94); }
+  .calc-keys .op { font-size:1.3rem; background:var(--tint); color:var(--inkp); } .calc-keys .eq { background:var(--primary); color:var(--on); }
+  .case-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; } .case-list .card { margin:0; padding:14px 16px; } .case-list .dicon { width:40px; height:40px; }
   .matrix-wrap { overflow-x:auto; padding:6px 14px; }
   .matrix-table td:first-child { min-width:120px; }
   .matrix-table { width:100%; border-collapse:collapse; font-size:0.94rem; }
@@ -436,8 +480,8 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
         <div class="modes">
           <button class="mode-card" onclick="startSetup('practice')"><i data-ic="book-open"></i><strong>Practice</strong><span>Your domains, your pace, answers as you go</span></button>
           <button class="mode-card rapid" onclick="startSetup('rapid')"><i data-ic="lightning"></i><strong>Rapid 25</strong><span>A mixed sprint, new questions first</span></button>
-          <button class="mode-card ngn" onclick="startSetup('ngn')"><i data-ic="brain"></i><strong>Next Gen</strong><span>Matrix and bow-tie clinical judgment</span></button>
-          <button class="mode-card exam" onclick="startSetup('cat')"><i data-ic="exam"></i><strong>Exam day</strong><span>85 questions, no hints, no going back</span></button>
+          <button class="mode-card ngn" onclick="startSetup('ngn')"><i data-ic="brain"></i><strong>Next Gen</strong><span>Unfolding cases, bow-ties, highlighting and more</span></button>
+          <button class="mode-card exam" onclick="startSetup('cat')"><i data-ic="exam"></i><strong>Exam day</strong><span>5-hour clock, case studies, no going back</span></button>
         </div>
       </div>
       <div id="homeSide"></div>
@@ -446,7 +490,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
         <div class="domains" id="domainGrid"></div>
       </div>
     </div>
-    <div class="dedication-banner"><i data-ic="heart"></i>Made with love for Peyton, future ICU nurse and total rockstar</div>
+    <div class="dedication-banner"><i data-ic="heart"></i>Made with love for Peyton, ICU nurse and total rockstar</div>
   </div></div>
 
   <div id="review" class="screen"><div class="wrap narrow">
@@ -470,7 +514,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
         <button class="btn plain small" onclick="triggerImport()"><i data-ic="upload-simple"></i>Load backup</button>
         <button class="btn danger small" onclick="clearProgress()"><i data-ic="trash"></i>Clear</button>
       </div></div>
-    <div class="foot">Peyton, you are going to be an incredible ICU nurse.<br>Built with passion for science and discovery. You can just build things.<br>
+    <div class="foot">Peyton, you did it. Your patients are lucky to have you in the ICU.<br>Built with passion for science and discovery. You can just build things.<br>
       NCLEX is a registered trademark of NCSBN. This app is unofficial and for study only.</div>
   </div></div>
 
@@ -483,7 +527,13 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
         <button type="button" class="chip" data-count="10">10</button><button type="button" class="chip" data-count="25">25</button>
         <button type="button" class="chip" data-count="50">50</button><button type="button" class="chip" data-count="75">75</button>
         <button type="button" class="chip" data-count="100">100</button></div></div>
-    <div class="setup-section"><h3>Options</h3><div class="chips">
+    <div class="setup-section" id="lengthSection"><h3>How long?</h3>
+      <div class="chips" id="lengthChips">
+        <button type="button" class="chip" data-count="85">85 questions, the shortest exam</button><button type="button" class="chip" data-count="150">150, the longest</button></div></div>
+    <div class="setup-section" id="caseSection"><h3>Case studies</h3>
+      <p class="muted" style="margin:-6px 0 12px">One client, six linked questions, and a chart that keeps changing.</p>
+      <div class="case-list" id="caseList"></div></div>
+    <div class="setup-section"><h3 id="optionsHead">Options</h3><div class="chips">
       <button type="button" class="chip" data-opt="tutor" id="tutorChip"><i data-ic="lightbulb"></i>Answers as I go</button>
       <button type="button" class="chip" data-opt="timer" id="timerChip"><i data-ic="timer"></i>Show a clock</button>
       <button type="button" class="chip" data-opt="ngn" id="ngnChip"><i data-ic="brain"></i>Next Gen items</button></div></div>
@@ -497,10 +547,12 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
       <div class="bar" role="progressbar" aria-label="Session progress" id="examBar"><span id="progressBar"></span></div>
       <span class="pill gold combo-pill" id="comboPill" aria-live="polite"></span>
       <span class="timer-display" id="timerDisplay"></span>
+      <button class="icon-btn" id="btnCalc" onclick="toggleCalculator()" aria-label="Calculator" aria-expanded="false" aria-controls="calculator"><i data-ic="calculator"></i></button>
       <button class="icon-btn" id="btnFlag" onclick="flagQuestion()" aria-label="Flag this question"><i data-ic="flag"></i></button>
       <button class="icon-btn" id="btnNavigator" onclick="togglePalette()" aria-label="All questions"><i data-ic="squares-four"></i></button>
     </div>
     <div class="exam-main" id="examMain"></div>
+    <div class="calculator" id="calculator" role="group" aria-label="Calculator" hidden></div>
     <div class="exam-nav" id="examNav"><div class="exam-nav-in">
       <button class="btn plain" id="btnPrev" onclick="prevQuestion()">Back</button>
       <div class="verdict" id="verdict" aria-live="polite"></div>
@@ -2918,6 +2970,10 @@ function startSetup(mode) {
   document.getElementById('setupSub').textContent = sub;
   const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
   show('countSection', mode === 'practice');
+  show('lengthSection', mode === 'cat');
+  show('caseSection', mode === 'ngn');
+  document.getElementById('optionsHead').textContent = mode === 'ngn' ? 'Or a mixed set of 25' : 'Options';
+  if (mode === 'ngn') renderCaseList();
   show('domainSection', mode === 'practice' || mode === 'rapid');
   show('tutorChip', mode !== 'cat');
   show('ngnChip', mode === 'practice' || mode === 'rapid');
@@ -2940,9 +2996,11 @@ function startSetup(mode) {
       updatePoolNote();
     };
   });
-  document.querySelectorAll('#countChips .chip').forEach(c => {
-    setChip(c, c.dataset.count === '25');
-    c.onclick = () => document.querySelectorAll('#countChips .chip').forEach(x => setChip(x, x === c));
+  [['#countChips', '25'], ['#lengthChips', String(EXAM_LENGTH)]].forEach(([row, first]) => {
+    document.querySelectorAll(`${row} .chip`).forEach(c => {
+      setChip(c, c.dataset.count === first);
+      c.onclick = () => document.querySelectorAll(`${row} .chip`).forEach(x => setChip(x, x === c));
+    });
   });
   document.querySelectorAll('[data-opt]').forEach(c => {
     setChip(c, true);
@@ -2982,18 +3040,73 @@ function shuffled(arr) {
 const BLUEPRINT = { management: 18, safety: 13, health: 9, psychosocial: 9,
                     basic: 9, pharmacology: 16, reduction: 12, physio: 14 };
 const EXAM_LENGTH = 85;
+const EXAM_SECONDS = 5 * 3600;        // the NCLEX-RN allows five hours whatever the length
+const EXAM_CASES = 3;                 // a minimum-length exam holds three scored case studies
+// Share of the stand-alone questions given to each format; the rest are
+// multiple choice. NCSBN publishes no exact figures, so this is a judgement.
+const EXAM_FORMATS = [[['ngn_bowties', 'ngn_matrix', 'cloze', 'highlight'], 0.11], [['sata'], 0.2], [['calc'], 0.05], [['order'], 0.03]];
 
 function startExam() {
-  const pool = shuffled(setupPool());
-  let questions;
-  if (examState.mode === 'cat') {
-    questions = shuffled(Object.entries(BLUEPRINT).flatMap(([d, w]) =>
-      pool.filter(q => q.domain === d).slice(0, Math.round(EXAM_LENGTH * w / 100)))).slice(0, EXAM_LENGTH);
-  } else {
-    questions = pickFresh(pool, examState.mode === 'practice' ? +document.querySelector('#countChips .selected').dataset.count : 25);
-  }
+  const pool = setupPool(), picked = row => +document.querySelector(`#${row} .selected`).dataset.count;
+  const questions = examState.mode === 'cat' ? buildExam(pool, picked('lengthChips'))
+    : pickFresh(pool, examState.mode === 'practice' ? picked('countChips') : 25);
   launchSession(questions, examState.mode, {
     tutorMode: examState.mode !== 'cat' && document.getElementById('tutorChip').classList.contains('selected'),
+    timerEnabled: document.getElementById('timerChip').classList.contains('selected'),
+  });
+}
+
+// Three case studies, then stand-alone questions that bring every client-needs
+// category up to its share of the test plan.
+function buildExam(pool, length) {
+  const units = freshUnits(pool);
+  const cases = units.filter(u => u.length > 1).slice(0, EXAM_CASES);
+  const left = Object.fromEntries(Object.entries(BLUEPRINT).map(([d, w]) => [d, length * w / 100]));
+  cases.flat().forEach(q => { left[q.domain]--; });
+  const room = length - cases.flat().length;
+  const singles = units.filter(u => u.length === 1).map(u => u[0]), chosen = [];
+  const take = (types, n) => {
+    for (const q of singles) {
+      if (n <= 0 || chosen.length >= room) return;
+      if (types.includes(q.type) && left[q.domain] >= 0.5 && !chosen.includes(q)) { chosen.push(q); left[q.domain]--; n--; }
+    }
+  };
+  EXAM_FORMATS.forEach(([types, share]) => take(types, Math.round(room * share)));
+  take(['mcq'], room);
+  // Rounding can leave a seat or two empty; fill them from the neediest category.
+  while (chosen.length < room) {
+    const [d] = Object.entries(left).sort((a, b) => b[1] - a[1])[0];
+    const q = singles.find(x => x.domain === d && !chosen.includes(x)) || singles.find(x => !chosen.includes(x));
+    if (!q) break;
+    chosen.push(q); left[q.domain]--;
+  }
+  return shuffled([...cases, ...chosen.map(q => [q])]).flat();
+}
+
+// ─── Case studies ─────────────────────────────────────────────────
+const CASE_STEPS = ['Recognize cues', 'Analyze cues', 'Prioritize hypotheses', 'Generate solutions', 'Take action', 'Evaluate outcomes'];
+let _cases = null;
+function allCases() {
+  if (!_cases) {
+    _cases = new Map();
+    QUESTION_BANK.forEach(q => { if (q.caseId) _cases.set(q.caseId, [...(_cases.get(q.caseId) || []), q]); });
+    _cases.forEach(list => list.sort((a, b) => a.caseStep - b.caseStep));
+  }
+  return _cases;
+}
+
+function renderCaseList() {
+  const hist = (progressData && progressData.questionHistory) || {};
+  document.getElementById('caseList').innerHTML = [...allCases()].map(([id, qs]) => {
+    const seen = qs.filter(q => hist[q.id]).length, right = qs.filter(q => hist[q.id] && hist[q.id].correct).length;
+    return `<button class="card goto" onclick="startCase('${id}')"><span class="dicon" style="--dc:var(--ngn)">${ic(seen === qs.length ? 'check-circle' : 'clipboard-text')}</span>
+      <span><strong>${escapeHtml(qs[0].caseTitle)}</strong><small>${!seen ? 'New' : seen < qs.length ? `${seen} of ${qs.length} answered` : `${right} of ${qs.length} solved`}</small></span></button>`;
+  }).join('');
+}
+
+function startCase(id) {
+  launchSession(allCases().get(id), 'ngn', {
+    tutorMode: document.getElementById('tutorChip').classList.contains('selected'),
     timerEnabled: document.getElementById('timerChip').classList.contains('selected'),
   });
 }
@@ -3070,6 +3183,7 @@ function saveAndExit() {
 let globalTimerInterval = null;
 
 function fmtClock(sec) {
+  if (sec >= 3600) return `${Math.floor(sec / 3600)}:${fmtClock(sec % 3600)}`;
   return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 }
 
@@ -3079,11 +3193,13 @@ function startExamTimer() {
   stopExamTimer();
   const display = document.getElementById('timerDisplay');
   display.style.display = examState.timerEnabled ? 'block' : 'none';
-  display.textContent = fmtClock(examState.elapsed);
+  const show = () => { display.textContent = fmtClock(examState.mode === 'cat' ? Math.max(0, EXAM_SECONDS - examState.elapsed) : examState.elapsed); };
+  show();
   globalTimerInterval = setInterval(() => {
     if (document.hidden || !screenActive('exam')) return;
     examState.elapsed++;
-    display.textContent = fmtClock(examState.elapsed);
+    show();
+    if (examState.mode === 'cat' && examState.elapsed >= EXAM_SECONDS) { endExam(); floatToast('Time is up', ''); }
   }, 1000);
 }
 
@@ -3134,16 +3250,16 @@ function renderQuestion(keepScroll) {
     ${examMode ? '' : `<span class="q-category-badge">${domainIcon(q.domain)}${domainLabel(q.domain)}</span>`}
     <span>${idx + 1} of ${total}</span>
   </div>`;
-  if (q.caseData) html += renderCaseExhibit(q.caseData);
+  if (q.caseId) html += renderCaseHead(q);
   html += `<div class="q-stem" id="qStem" tabindex="-1">${escapeHtml(q.stem)}</div>`;
-
-  if (q.type === 'ngn_matrix') html += renderMatrix(q, view);
-  else if (q.type === 'ngn_bowties') html += renderBowtie(q, view);
-  else html += renderOptions(q, view);
+  html += (RENDERERS[q.type] || renderOptions)(q, view);
 
   if (reveal) html += renderFeedback(q);
-  if (!locked) html += `<div class="key-hint">${q.options ? `<kbd>1</kbd> to <kbd>${q.options.length}</kbd> choose, ` : ''}<kbd>Enter</kbd> ${submitLabel().toLowerCase()}, <kbd>F</kbd> flag</div>`;
-  document.getElementById('examMain').innerHTML = html;
+  if (!locked) html += `<div class="key-hint">${q.options ? `<kbd>1</kbd> to <kbd>${q.options.length}</kbd> ${q.type === 'order' ? 'place' : 'choose'}, ` : ''}<kbd>Enter</kbd> ${submitLabel().toLowerCase()}, <kbd>F</kbd> flag</div>`;
+  const main = document.getElementById('examMain');
+  main.innerHTML = q.caseData ? `<div class="chart-col">${renderCaseExhibit(q, idx)}</div><div class="q-col">${html}</div>` : html;
+  document.getElementById('exam').classList.toggle('split', !!q.caseData && q.type !== 'ngn_bowties');
+  document.getElementById('exam').classList.toggle('wide', q.type === 'ngn_bowties');
   renderVerdict(q, answered, reveal);
   if (!keepScroll) {
     window.scrollTo(0, 0);
@@ -3165,20 +3281,45 @@ function renderQuestion(keepScroll) {
   flag.classList.toggle('on', isFlagged(q.id));
   flag.setAttribute('aria-pressed', isFlagged(q.id));
 
-  document.querySelectorAll('.exhibit-tab').forEach((tab, i) => {
-    tab.onclick = () => {
-      document.querySelectorAll('.exhibit-tab').forEach(t => t.classList.toggle('active', t === tab));
-      document.querySelectorAll('.exhibit-content').forEach((c, ci) => c.classList.toggle('active', ci === i));
-    };
-  });
 }
 
-function renderCaseExhibit(data) {
-  const tabs = Object.keys(data);
-  const labels = { history: 'History', labs: 'Labs', meds: 'Medications', vitals: 'Vital signs' };
-  return `<div class="card case-exhibit"><div class="exhibit-tab-row">
-    ${tabs.map((k, i) => `<button class="exhibit-tab ${i ? '' : 'active'}">${labels[k] || escapeHtml(k)}</button>`).join('')}</div>
-    ${tabs.map((k, i) => `<div class="exhibit-content ${i ? '' : 'active'}">${escapeHtml(data[k])}</div>`).join('')}</div>`;
+// ─── Chart: tabs of notes, trends, labs and orders ─────────────────
+// A tab whose every line has " | " in it is a table; anything else is prose.
+const CHART_TABS = { notes: 'Nurses\' notes', history: 'History', vitals: 'Vital signs', labs: 'Labs', orders: 'Orders', meds: 'Medications' };
+let _chartTab = null;
+
+function renderCaseExhibit(q, idx) {
+  const data = q.caseData, tabs = Object.keys(data);
+  const prev = q.caseId && examState.questions[idx - 1];
+  const before = prev && prev.caseId === q.caseId ? prev.caseData : null;
+  const isNew = k => !!before && before[k] !== data[k];
+  const open = tabs.find(isNew) || (tabs.includes(_chartTab) ? _chartTab : tabs[0]);
+  return `<div class="card case-exhibit"><div class="exhibit-tab-row" role="tablist" aria-label="Client chart">
+    ${tabs.map(k => `<button class="exhibit-tab ${k === open ? 'active' : ''}" role="tab" aria-selected="${k === open}" data-k="${escapeHtml(k)}" onclick="openChartTab(this)">${CHART_TABS[k] || escapeHtml(k)}${isNew(k) ? '<span class="new-tag">New</span>' : ''}</button>`).join('')}</div>
+    ${tabs.map(k => `<div class="exhibit-content ${k === open ? 'active' : ''}" role="tabpanel" data-k="${escapeHtml(k)}">${chartBody(data[k], isNew(k) ? before[k] || '' : null)}</div>`).join('')}</div>`;
+}
+
+function chartBody(text, before) {
+  const lines = String(text).split('\n').filter(l => l.trim());
+  if (lines.length > 1 && lines.every(l => l.includes(' | '))) {
+    const [head, ...rows] = lines.map(l => l.split(' | '));
+    return `<div class="chart-scroll"><table class="chart-table"><thead><tr>${head.map(c => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr><th scope="row">${escapeHtml(r[0])}</th>${r.slice(1).map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  const old = before === null ? null : new Set(before.split('\n'));
+  return lines.map(l => `<p${old && !old.has(l) ? ' class="fresh"' : ''}>${escapeHtml(l).replace(/^((?:Day \d+,? )?\d{1,2}:?\d{2})(?=[ :,])/, '<b>$1</b>')}</p>`).join('');
+}
+
+function openChartTab(btn) {
+  _chartTab = btn.dataset.k;
+  document.querySelectorAll('.exhibit-tab').forEach(t => { t.classList.toggle('active', t === btn); t.setAttribute('aria-selected', t === btn); });
+  document.querySelectorAll('.exhibit-content').forEach(c => c.classList.toggle('active', c.dataset.k === _chartTab));
+}
+
+function renderCaseHead(q) {
+  return `<div class="case-head"><span class="dicon" style="--dc:var(--ngn)">${ic('clipboard-text')}</span>
+    <div><strong>${escapeHtml(q.caseTitle)}</strong>Step ${q.caseStep} of 6: ${CASE_STEPS[q.caseStep - 1]}</div>
+    <div class="case-dots" aria-hidden="true">${CASE_STEPS.map((_, i) => `<i class="${i + 1 === q.caseStep ? 'now' : i + 1 < q.caseStep ? 'past' : ''}"></i>`).join('')}</div></div>`;
 }
 
 // Shared by options and bow-tie items. Before reveal, only the student's own
@@ -3193,7 +3334,7 @@ function renderOptions(q, { locked, reveal, answer }) {
   const multi = q.type === 'sata';
   const picked = multi ? (answer || []) : (answer == null ? [] : [answer]);
   const right = multi ? q.correct : [q.correct];
-  let html = multi ? `<div class="hint-line">Select all that apply</div>` : '';
+  let html = multi ? `<div class="hint-line">${q.pick ? `Select ${q.pick}` : 'Select all that apply'}</div>` : '';
   html += `<div class="options-list" role="${multi ? 'group' : 'radiogroup'}" aria-label="Answer options">`;
   optionOrder(q).forEach((orig, pos) => {
     const isPicked = picked.includes(orig);
@@ -3259,34 +3400,33 @@ function renderMatrix(q, { locked, reveal, answer }) {
 // and threw on their missing options array.
 function bowtieModel(q) {
   const b = q.bowtie || {};
-  if (b.causes) {
-    return {
-      condition: b.condition || null,
-      causes: b.causes, actions: b.actions, outcomes: b.outcomes,
-      correctCauses: [...(b.correctCauses || [])],
-      correctActions: [...(b.correctActions || [])],
-      correctOutcomes: [...(b.correctOutcomes || [])],
-      titles: ['Potential causes', 'Priority actions', 'Expected outcomes'],
-    };
+  // The exam's own layout: one condition of four, two actions and two
+  // parameters of five. `pick` caps how many can be chosen.
+  if (b.conditions) {
+    return { condition: null, tie: true, sections: [
+      { key: 'actions', title: 'Actions to take', items: b.actions, correct: b.correctActions, pick: 2 },
+      { key: 'condition', title: 'Most likely condition', items: b.conditions, correct: [b.correctCondition], pick: 1 },
+      { key: 'parameters', title: 'Parameters to monitor', items: b.parameters, correct: b.correctParameters, pick: 2 },
+    ] };
   }
-  const take = b.actions_to_take || [];
-  const avoid = b.actions_to_avoid || [];
-  const params = b.parameters || [];
-  // Interleave the correct actions with the distractors deterministically, so
-  // the right answers are not simply the first items in the column, and so the
-  // order is identical every re-render within a session (answers are by index).
-  const pool = [...take, ...avoid];
-  const order = _stableOrder(pool.length, q.id);
-  return {
-    condition: b.condition || null,
-    causes: [],
-    actions: order.map(i => pool[i]),
-    outcomes: params,
-    correctCauses: [],
-    correctActions: order.map((orig, pos) => (orig < take.length ? pos : -1)).filter(p => p >= 0),
-    correctOutcomes: params.map((_, i) => i),
-    titles: ['', 'Actions to take', 'What to monitor'],
-  };
+  let sections;
+  if (b.causes) {
+    sections = [
+      { key: 'causes', title: 'Potential causes', items: b.causes, correct: b.correctCauses || [] },
+      { key: 'actions', title: 'Priority actions', items: b.actions, correct: b.correctActions || [] },
+      { key: 'outcomes', title: 'Expected outcomes', items: b.outcomes, correct: b.correctOutcomes || [] },
+    ];
+  } else {
+    // Mix the correct actions with the ones to avoid, in an order that never
+    // changes for a given question, because answers are stored by index.
+    const take = b.actions_to_take || [], pool = [...take, ...(b.actions_to_avoid || [])], params = b.parameters || [];
+    const order = _stableOrder(pool.length, q.id);
+    sections = [
+      { key: 'actions', title: 'Actions to take', items: order.map(i => pool[i]), correct: order.map((o, pos) => (o < take.length ? pos : -1)).filter(p => p >= 0) },
+      { key: 'outcomes', title: 'What to monitor', items: params, correct: params.map((_, i) => i) },
+    ];
+  }
+  return { condition: b.condition || null, tie: false, sections: sections.filter(x => x.items && x.items.length) };
 }
 
 // Deterministic shuffle — same question id always yields the same order.
@@ -3301,59 +3441,148 @@ function _stableOrder(n, seed) {
   return idx;
 }
 
+const markFor = cls => (cls === 'incorrect' ? ic('x-circle') : cls === 'correct' || cls === 'revealed-correct' ? ic('check-circle') : '');
+const saidFor = cls => ({ incorrect: 'your answer, incorrect', correct: 'your answer, correct', 'revealed-correct': 'correct answer' }[cls]);
+
+function tieDiagram(b, answer) {
+  const slot = (key, n, name) => {
+    const i = ((answer && answer[key]) || [])[n], sec = b.sections.find(x => x.key === key);
+    return `<span class="${key === 'condition' ? 'mid' : ''} ${i === undefined ? '' : 'filled'}">${i === undefined ? name : escapeHtml(sec.items[i])}</span>`;
+  };
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M28 24L50 50L28 76M72 24L50 50L72 76" vector-effect="non-scaling-stroke"/></svg>
+    ${slot('actions', 0, 'Action')}${slot('condition', 0, 'Condition')}${slot('parameters', 0, 'Parameter')}${slot('actions', 1, 'Action')}${slot('parameters', 1, 'Parameter')}`;
+}
+
 function renderBowtie(q, { locked, reveal, answer }) {
   const b = bowtieModel(q);
-  const sections = [
-    { title: b.titles[0], items: b.causes,   key: 'causes',   correct: b.correctCauses },
-    { title: b.titles[1], items: b.actions,  key: 'actions',  correct: b.correctActions },
-    { title: b.titles[2], items: b.outcomes, key: 'outcomes', correct: b.correctOutcomes },
-  ].filter(sec => sec.items && sec.items.length);
-
   let html = '';
   if (b.condition) html += `<div class="card bowtie-condition"><small>Client condition</small><strong>${escapeHtml(b.condition)}</strong></div>`;
-  html += `<div class="hint-line">Select all that apply in each column</div><div class="bowtie-grid">`;
-  sections.forEach(sec => {
-    html += `<div class="bowtie-col" role="group" aria-label="${sec.title}"><h3>${sec.title}</h3>`;
-    sec.items.forEach((item, i) => {
+  html += b.tie ? `<div class="tie" id="tie" aria-hidden="true">${tieDiagram(b, answer)}</div>` : `<div class="hint-line">Select all that apply in each column</div>`;
+  html += `<div class="bowtie-grid">`;
+  b.sections.forEach(sec => {
+    html += `<div class="bowtie-col" role="group" aria-label="${sec.title}"><h3>${sec.title}${sec.pick ? `<small>Choose ${sec.pick}</small>` : ''}</h3>`;
+    (sec.pick ? _stableOrder(sec.items.length, q.id * 31 + examState.seed) : sec.items.map((_, i) => i)).forEach(i => {
       const isPicked = !!answer && (answer[sec.key] || []).includes(i);
       const cls = choiceClass(isPicked, sec.correct.includes(i), reveal);
-      const mark = cls === 'incorrect' ? ic('x-circle') : (cls === 'correct' || cls === 'revealed-correct') ? ic('check-circle') : '';
       html += `<div class="option-item bowtie-item ${cls}"
           data-key="${sec.key}" data-i="${i}" role="checkbox" aria-checked="${isPicked}"
-          ${locked ? 'aria-disabled="true"' : `tabindex="0" onclick="toggleBowtie('${sec.key}', ${i})"`}>
-        <div class="option-text">${escapeHtml(item)}</div><div class="option-check">${mark}</div></div>`;
+          ${locked ? `aria-disabled="true"${saidFor(cls) ? ` aria-description="${saidFor(cls)}"` : ''}` : `tabindex="0" onclick="toggleBowtie('${sec.key}', ${i})"`}>
+        <div class="option-text">${escapeHtml(sec.items[i])}</div><div class="option-check">${markFor(cls)}</div></div>`;
     });
     html += `</div>`;
   });
   return html + `</div>`;
 }
 
-// How close a multi-part answer was. "Incorrect" alone hides that a student
-// had three of four right, which is a very different thing to go and study.
+function parseNumber(v) {
+  const t = String(v == null ? '' : v).replace(/,/g, '').trim();
+  return /^\d*\.?\d+$|^\d+\.$/.test(t) ? parseFloat(t) : NaN;
+}
+
+function renderCalc(q, { locked, reveal, answer }) {
+  const ok = reveal && checkCorrect(q, answer), cls = reveal && answer !== undefined ? (ok ? 'correct' : 'incorrect') : '';
+  return `<label class="hint-line" for="calcInput" style="display:block">${escapeHtml(q.rounding)}</label>
+    <div class="calc-row"><input id="calcInput" class="${cls}" type="text" inputmode="decimal" autocomplete="off" value="${escapeHtml(answer || '')}" ${locked ? 'disabled' : 'oninput="pending = this.value"'}>
+      <span class="unit">${escapeHtml(q.unit)}</span>${cls ? `<span class="option-item ${cls}" style="border:0;padding:0;background:none"><span class="option-check">${markFor(cls)}</span></span>` : ''}</div>
+    ${reveal && !ok ? `<div class="answer-line">${ic('check-circle')}Correct answer: ${q.answer} ${escapeHtml(q.unit)}</div>` : ''}`;
+}
+
+// Tap the steps in the order you would do them. Works the same with a finger,
+// a mouse and a keyboard, which dragging does not.
+function orderTiles(q) {
+  const order = optionOrder(q);
+  return order.every((o, i) => o === q.correct[i]) ? order.reverse() : order;
+}
+
+function renderOrder(q, view) {
+  return `<div id="orderBox">${orderBody(q, view)}</div>`;
+}
+
+function orderBody(q, { locked, reveal, answer }) {
+  const placed = answer || [], n = q.options.length;
+  const tile = (i, label, cls, extra) => `<div class="option-item ${cls}" data-i="${i}" role="button" ${locked ? 'aria-disabled="true"' : `tabindex="0" onclick="placeStep(${i})"`}>
+      <div class="option-letter">${label}</div><div class="option-text">${escapeHtml(optionText(q.options[i]))}${extra || ''}</div>${reveal ? `<div class="option-check">${markFor(cls)}</div>` : ''}</div>`;
+  if (reveal) {
+    return `<div class="hint-line">The right order</div><div class="order-zone">${q.correct.map((o, i) => {
+      const was = placed.indexOf(o);
+      return tile(o, i + 1, was === i ? 'correct' : 'revealed-correct', was > -1 && was !== i ? `<span class="order-was">You put this at ${was + 1}</span>` : '');
+    }).join('')}</div>`;
+  }
+  const rest = orderTiles(q).filter(i => !placed.includes(i));
+  return `<div class="hint-line">Tap the steps in order. Tap a placed step to take it back.</div>
+    <div class="order-zone" role="group" aria-label="Your order">${placed.map((o, i) => tile(o, i + 1, 'selected')).join('')}
+      ${rest.length ? `<div class="order-slot">Step ${placed.length + 1} of ${n}</div>` : ''}</div>
+    ${rest.length ? `<div class="hint-line">Still to place</div><div class="order-zone" role="group" aria-label="Still to place">${rest.map(i => tile(i, '', '')).join('')}</div>` : ''}`;
+}
+
+function renderCloze(q, { locked, reveal, answer }) {
+  const blank = i => {
+    const b = q.blanks[i], mine = answer ? answer[i] : undefined;
+    if (!locked) {
+      return `<select data-b="${i}" class="${mine === undefined ? '' : 'set'}" aria-label="Blank ${i + 1}" onchange="setBlank(${i}, this)"><option value="" ${mine === undefined ? 'selected' : ''} disabled>Choose</option>
+        ${_stableOrder(b.options.length, q.id * 17 + i + examState.seed).map(o => `<option value="${o}" ${mine === o ? 'selected' : ''}>${escapeHtml(b.options[o])}</option>`).join('')}</select>`;
+    }
+    const chip = (o, cls) => `<span class="cloze-out ${cls}">${escapeHtml(b.options[o])}${markFor(cls)}</span>`;
+    if (!reveal) return mine === undefined ? '____' : chip(mine, '');
+    if (mine === b.correct) return chip(mine, 'correct');
+    return (mine === undefined ? '' : chip(mine, 'incorrect') + ' ') + chip(b.correct, 'revealed-correct');
+  };
+  return `<div class="card cloze">${escapeHtml(q.text).replace(/\{(\d)\}/g, (_, i) => blank(+i))}</div>`;
+}
+
+const highlightKey = q => q.passage.filter(p => typeof p === 'object').map((p, i) => (p.c ? i : -1)).filter(i => i >= 0);
+
+function renderHighlight(q, { locked, reveal, answer }) {
+  let n = -1;
+  return `<div class="hint-line">Tap the underlined text to highlight it</div><div class="card passage" role="group" aria-label="Text to highlight">${q.passage.map(p => {
+    if (typeof p === 'string') return escapeHtml(p).replace(/\n/g, '<br>');
+    const i = ++n, isPicked = !!answer && answer.includes(i), cls = choiceClass(isPicked, !!p.c, reveal);
+    return `<span class="hl ${cls}" data-i="${i}" role="checkbox" aria-checked="${isPicked}" ${locked ? `aria-disabled="true"${saidFor(cls) ? ` aria-description="${saidFor(cls)}"` : ''}` : `tabindex="0" onclick="toggleHighlight(${i})"`}>${escapeHtml(p.t)}${markFor(cls)}</span>`;
+  }).join('')}</div>`;
+}
+
+const RENDERERS = { ngn_matrix: renderMatrix, ngn_bowties: renderBowtie, calc: renderCalc, order: renderOrder, cloze: renderCloze, highlight: renderHighlight };
+
+// ─── Partial credit ────────────────────────────────────────────────
+// Points the way NCSBN describes them for the NCLEX: "select all" and
+// highlighting add a point per right pick and take one away per wrong pick,
+// never below zero; items with a fixed number of answers give a point for
+// each right one; single-answer and ordering items are all or nothing.
+function itemScore(q, a) {
+  const hits = (p, r) => p.filter(i => r.includes(i)).length;
+  const net = (p, r) => Math.max(0, 2 * hits(p, r) - p.length);
+  if (q.type === 'sata' || q.type === 'highlight') {
+    const key = q.type === 'sata' ? q.correct : highlightKey(q);
+    return { got: q.pick ? hits(a, key) : net(a, key), of: key.length, extra: a.length - hits(a, key) };
+  }
+  if (q.type === 'ngn_matrix') { const r = matrixModel(q).correct; return { got: r.filter((c, i) => a[i] === c).length, of: r.length }; }
+  if (q.type === 'cloze') return { got: q.blanks.filter((b, i) => a[i] === b.correct).length, of: q.blanks.length };
+  if (q.type === 'ngn_bowties') {
+    return bowtieModel(q).sections.reduce((t, x) => ({ of: t.of + x.correct.length,
+      got: t.got + (x.pick ? hits : net)(a[x.key] || [], x.correct) }), { got: 0, of: 0 });
+  }
+  return { got: checkCorrect(q, a) ? 1 : 0, of: 1 };
+}
+
 function partialNote(q, answered) {
-  const tally = (picked, right) => ({
-    hit: picked.filter(i => right.includes(i)).length,
-    of: right.length,
-    extra: picked.filter(i => !right.includes(i)).length,
-  });
-  let t;
-  if (q.type === 'sata') t = tally(answered, q.correct);
-  else if (q.type === 'ngn_matrix') {
-    const right = matrixModel(q).correct;
-    t = { hit: right.filter((c, i) => answered[i] === c).length, of: right.length, extra: 0 };
-  } else if (q.type === 'ngn_bowties') {
-    const b = bowtieModel(q);
-    t = [['causes', b.correctCauses], ['actions', b.correctActions], ['outcomes', b.correctOutcomes]]
-      .map(([k, right]) => tally(answered[k] || [], right))
-      .reduce((a, x) => ({ hit: a.hit + x.hit, of: a.of + x.of, extra: a.extra + x.extra }));
-  } else return '';
-  return `${t.hit} of ${t.of} right${t.extra ? `, plus ${t.extra} that didn't belong` : ''}`;
+  const s = itemScore(q, answered);
+  return s.of < 2 ? '' : `${s.got} of ${s.of} points${s.extra ? `, ${s.extra} wrong ${s.extra === 1 ? 'pick' : 'picks'}` : ''}`;
+}
+
+// Only worth showing when partial credit changed something.
+function renderPoints(questions, answers) {
+  const done = questions.map((q, i) => (answers[i] === undefined ? null : [q, itemScore(q, answers[i])])).filter(Boolean);
+  if (!done.some(([, s]) => s.of > 1)) return '';
+  const sum = k => done.reduce((n, [, s]) => n + s[k], 0), got = sum('got'), of = sum('of'), pct = Math.round(got / of * 100);
+  return panel('With partial credit', `<div class="drow"><span class="dicon" style="--dc:var(--exam)">${ic('target')}</span><span>${got} of ${of} points</span><span class="val">${pct}%</span>
+    <span class="bar"><span style="width:${pct}%"></span></span></div>`,
+    'Points the way the NCLEX awards them: part marks on multi-part questions, minus wrong picks on select-all.');
 }
 
 function renderFeedback(q) {
   const rationale = q.rationale || (q.matrix && q.matrix.rationale) || 'See the highlighted answers above.';
   return `<div class="explain" id="feedbackBox">
-    <div class="card"><h2>Why</h2><p>${escapeHtml(rationale)}</p></div>
+    <div class="card"><h2>Why</h2>${q.solution ? `<ol class="solution">${q.solution.map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ol>` : ''}<p>${escapeHtml(rationale)}</p>${q.source ? `<p class="source">Source: ${escapeHtml(q.source)}</p>` : ''}</div>
     ${q.tip ? `<div class="nclex-tip">${ic('lightbulb')}<div><strong>NCLEX tip</strong>${escapeHtml(q.tip)}</div></div>` : ''}
   </div>`;
 }
@@ -3366,30 +3595,42 @@ function checkCorrect(q, answered) {
   if (answered === undefined || answered === null) return false;
   if (q.type === 'sata') return Array.isArray(answered) && sameSet(answered, q.correct);
   if (q.type === 'ngn_matrix') return matrixModel(q).correct.every((c, i) => answered[i] === c);
-  if (q.type === 'ngn_bowties') {
-    const b = bowtieModel(q);
-    return sameSet(answered.causes || [], b.correctCauses)
-        && sameSet(answered.actions || [], b.correctActions)
-        && sameSet(answered.outcomes || [], b.correctOutcomes);
-  }
+  if (q.type === 'ngn_bowties') return bowtieModel(q).sections.every(x => sameSet(answered[x.key] || [], x.correct));
+  if (q.type === 'highlight') return Array.isArray(answered) && sameSet(answered, highlightKey(q));
+  if (q.type === 'cloze') return q.blanks.every((b, i) => answered[i] === b.correct);
+  if (q.type === 'order') return Array.isArray(answered) && q.correct.every((o, i) => answered[i] === o);
+  if (q.type === 'calc') return Math.abs(parseNumber(answered) - q.answer) <= (q.tolerance || 0) + 1e-9;
   return answered === q.correct;
 }
 
 // ══════════════════════════════════════════════════════════════════
 //  ANSWER SELECTION
 // ══════════════════════════════════════════════════════════════════
-let pendingAnswer, pendingSATA, pendingMatrix, pendingBowtie;
-
-function resetPending() {
-  pendingAnswer = null;
-  pendingSATA = [];
-  pendingMatrix = {};
-  pendingBowtie = { causes: [], actions: [], outcomes: [] };
-}
-resetPending();
+// The answer being built for the question on screen, in the shape that
+// format is stored in. Reset whenever the question changes.
+let pending;
+function resetPending() { pending = undefined; }
 
 function pendingFor(q) {
-  return { sata: pendingSATA, ngn_matrix: pendingMatrix, ngn_bowties: pendingBowtie }[q.type] ?? pendingAnswer;
+  if (pending === undefined) pending = { sata: [], highlight: [], order: [], ngn_matrix: {}, ngn_bowties: {}, cloze: {}, calc: '' }[q.type] ?? null;
+  return pending;
+}
+
+function currentQuestion() { return examState.questions[examState.currentIndex]; }
+
+// Why this answer can't be submitted yet, or '' when it can.
+function incomplete(q, a) {
+  if (q.type === 'ngn_matrix') return Object.keys(a).length < matrixModel(q).rows.length ? 'Answer every row' : '';
+  if (q.type === 'ngn_bowties') {
+    const secs = bowtieModel(q).sections;
+    if (secs.some(x => !(a[x.key] || []).length)) return 'Pick from every column';
+    return secs.some(x => x.pick && a[x.key].length < x.pick) ? 'Choose 2 on each side' : '';
+  }
+  if (q.type === 'cloze') return Object.keys(a).length < q.blanks.length ? 'Fill every blank' : '';
+  if (q.type === 'order') return a.length < q.options.length ? 'Place every step' : '';
+  if (q.type === 'calc') return Number.isNaN(parseNumber(a)) ? 'Enter a number' : '';
+  if (q.pick && a.length < q.pick) return `Select ${q.pick}`;
+  return a === null || (Array.isArray(a) && !a.length) ? 'Select an answer' : '';
 }
 
 function isLocked() {
@@ -3409,32 +3650,113 @@ function markPicked(selector, isPicked) {
   });
 }
 
+// Adds or removes a pick. With a limit of one the new pick replaces the old;
+// with a higher limit it is refused, as on the exam.
+function pickInto(arr, i, limit) {
+  if (limit === 1 && !arr.includes(i)) arr.length = 0;
+  else if (limit && arr.length >= limit && !arr.includes(i)) { floatToast(`You can choose ${limit}`, ''); return; }
+  toggleIn(arr, i);
+}
+
 function selectMCQ(i) {
   if (isLocked()) return;
   buzz('tap');
-  pendingAnswer = i;
+  pending = i;
   markPicked('.option-item', d => +d.i === i);
 }
 
 function toggleSATA(i) {
   if (isLocked()) return;
   buzz('tap');
-  toggleIn(pendingSATA, i);
-  markPicked('.option-item', d => pendingSATA.includes(+d.i));
+  const q = currentQuestion(), a = pendingFor(q);
+  pickInto(a, i, q.pick);
+  markPicked('.option-item', d => a.includes(+d.i));
 }
 
 function selectMatrix(ri, ci) {
   if (isLocked()) return;
   buzz('tap');
-  pendingMatrix[ri] = ci;
-  markPicked('.matrix-radio', d => pendingMatrix[d.r] === +d.c);
+  const a = pendingFor(currentQuestion());
+  a[ri] = ci;
+  markPicked('.matrix-radio', d => a[d.r] === +d.c);
 }
 
 function toggleBowtie(key, i) {
   if (isLocked()) return;
   buzz('tap');
-  toggleIn(pendingBowtie[key], i);
-  markPicked('.bowtie-item', d => pendingBowtie[d.key].includes(+d.i));
+  const q = currentQuestion(), b = bowtieModel(q), a = pendingFor(q);
+  pickInto(a[key] || (a[key] = []), i, b.sections.find(x => x.key === key).pick);
+  markPicked('.bowtie-item', d => (a[d.key] || []).includes(+d.i));
+  if (b.tie) document.getElementById('tie').innerHTML = tieDiagram(b, a);
+}
+
+function toggleHighlight(i) {
+  if (isLocked()) return;
+  buzz('tap');
+  const a = pendingFor(currentQuestion());
+  toggleIn(a, i);
+  markPicked('.hl', d => a.includes(+d.i));
+}
+
+function setBlank(i, el) {
+  if (isLocked()) return;
+  buzz('tap');
+  pendingFor(currentQuestion())[i] = +el.value;
+  el.classList.add('set');
+}
+
+function placeStep(i) {
+  if (isLocked()) return;
+  buzz('tap');
+  const q = currentQuestion(), a = pendingFor(q), box = document.getElementById('orderBox');
+  const tops = {};
+  box.querySelectorAll('[data-i]').forEach(el => { tops[el.dataset.i] = el.getBoundingClientRect().top; });
+  toggleIn(a, i);
+  box.innerHTML = orderBody(q, { locked: false, reveal: false, answer: a });
+  const next = box.querySelector('[role="group"]:last-child [data-i]');
+  if (next && document.activeElement === document.body) next.focus({ preventScroll: true });
+  if (prefersReducedMotion()) return;
+  box.querySelectorAll('[data-i]').forEach(el => {     // slide each step from where it was
+    const dy = tops[el.dataset.i] - el.getBoundingClientRect().top;
+    if (dy) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+}
+
+// ─── On-screen calculator, as on the exam ──────────────────────────
+let _calc = { shown: '0', left: null, op: null, fresh: true };
+
+function toggleCalculator(on) {
+  const box = document.getElementById('calculator'), btn = document.getElementById('btnCalc');
+  box.hidden = typeof on === 'boolean' ? !on : !box.hidden;
+  btn.setAttribute('aria-expanded', !box.hidden);
+  btn.classList.toggle('on', !box.hidden);
+  if (box.hidden) return;
+  const op = { '÷': 'Divide', '×': 'Multiply', '−': 'Subtract', '+': 'Add', '=': 'Equals', C: 'Clear', '⌫': 'Delete last digit' };
+  box.innerHTML = `<output id="calcOut" aria-live="polite">${_calc.shown}</output><div class="calc-keys">${['C', '⌫', '÷', '×', 7, 8, 9, '−', 4, 5, 6, '+', 1, 2, 3, '=', 0, '.']
+    .map(k => `<button type="button" class="${k === '=' ? 'eq' : '÷×−+'.includes(k) ? 'op' : ''}" ${k === '=' ? 'style="grid-row:span 2"' : k === 0 ? 'style="grid-column:span 2"' : ''} ${op[k] ? `aria-label="${op[k]}"` : ''} onclick="calcPress('${k}')">${k}</button>`).join('')}</div>`;
+}
+
+function calcKey(key) {
+  const k = { '/': '÷', '*': '×', '-': '−', Enter: '=', Backspace: '⌫', c: 'C' }[key] || key;
+  if (key === 'Enter' && document.activeElement.closest('.calc-keys')) return false;   // let the focused key be pressed
+  if (!/^[\d.+=÷×−C⌫]$/.test(k)) return false;
+  calcPress(k);
+  return true;
+}
+
+function calcPress(k) {
+  const c = _calc, n = () => parseFloat(c.shown) || 0;
+  const tidy = v => (Number.isFinite(v) ? String(+v.toPrecision(10)) : 'Error');
+  if (k === 'C') Object.assign(c, { shown: '0', left: null, op: null, fresh: true });
+  else if (k === '⌫') { if (!c.fresh) c.shown = c.shown.slice(0, -1) || '0'; }
+  else if (/^[\d.]$/.test(k)) {
+    if (c.fresh) { c.shown = k === '.' ? '0.' : k; c.fresh = false; }
+    else if (!(k === '.' && c.shown.includes('.')) && c.shown.length < 12) c.shown = c.shown === '0' && k !== '.' ? k : c.shown + k;
+  } else {
+    if (c.op && !c.fresh) c.shown = tidy({ '+': c.left + n(), '−': c.left - n(), '×': c.left * n(), '÷': c.left / n() }[c.op]);
+    c.left = n(); c.op = k === '=' ? null : k; c.fresh = true;
+  }
+  document.getElementById('calcOut').textContent = c.shown;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -3444,16 +3766,8 @@ function submitAnswer() {
   if (isLocked()) return;
   const q = examState.questions[examState.currentIndex];
   const answer = pendingFor(q);
-  if (q.type === 'ngn_matrix') {
-    if (Object.keys(answer).length < matrixModel(q).rows.length) { shakeSubmit('Answer every row'); return; }
-  } else if (q.type === 'ngn_bowties') {
-    const b = bowtieModel(q);
-    if (['causes', 'actions', 'outcomes'].some(k => b[k].length && !answer[k].length)) {
-      shakeSubmit('Pick from every column'); return;
-    }
-  } else if (answer === null || (Array.isArray(answer) && !answer.length)) {
-    shakeSubmit('Select an answer'); return;
-  }
+  const missing = incomplete(q, answer);
+  if (missing) { shakeSubmit(missing); return; }
 
   examState.answers[examState.currentIndex] = answer;
   resetPending();
@@ -3614,6 +3928,7 @@ function showResults() {
     <button class="btn ${missed ? 'plain' : ''}" onclick="quickStart(10)">10 more questions</button>
     <button class="btn plain" onclick="showScreen('home')">Done</button>
   </div>
+  ${renderPoints(questions, answers)}
   ${panel('This session by domain', Object.entries(domainResults).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)
     .map(([d, v]) => barRow(domainIcon(d), domainLabel(d), pctOf(v), `${v.correct}/${v.total}`)).join(''))}
   <div class="${missed ? 'only-missed' : ''}" id="reviewSection">
@@ -3649,8 +3964,11 @@ function filterReview(btn, onlyMissed) {
 
 // Full text, not a letter: option order differs from session to session.
 function getCorrectLabel(q) {
+  if (q.type === 'calc') return `${q.answer} ${q.unit}`;
+  if (q.type === 'cloze') return q.blanks.map(b => b.options[b.correct]).join('; ');
+  if (q.type === 'highlight') return q.passage.filter(p => p.c).map(p => p.t).join('; ');
   if (!q.options) return 'open to see it in full';
-  return [].concat(q.correct).map(i => optionText(q.options[i])).join('; ');
+  return [].concat(q.correct).map(i => optionText(q.options[i])).join(q.type === 'order' ? ' → ' : '; ');
 }
 
 function reviewItem(i) {
@@ -3664,12 +3982,15 @@ function reviewItem(i) {
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target, role = t.getAttribute && t.getAttribute('role');
-  if (e.key === 'Escape') { closeEndModal(); closePalette(); return; }
+  if (e.key === 'Escape') { closeEndModal(); closePalette(); toggleCalculator(false); return; }
 
   // Native buttons, selects and inputs already handle Enter and Space.
   const native = /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t.tagName);
   const press = e.key === 'Enter' || e.key === ' ';
+  if (t.id === 'calcInput') { if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); } return; }
+  if (t.closest && t.closest('#calculator') && calcKey(e.key)) { e.preventDefault(); return; }
   if (press && native) return;
+  if (native && t.tagName === 'SELECT') return;
   if (press && /^(button|radio|checkbox)$/.test(role || '')) {
     // Enter on an option that is already chosen falls through to submit.
     if (!(e.key === 'Enter' && t.classList.contains('selected'))) { e.preventDefault(); t.click(); return; }
@@ -3680,7 +4001,7 @@ document.addEventListener('keydown', e => {
   const q = examState.questions[examState.currentIndex];
   if (/^[1-9]$/.test(e.key) && q.options) {
     const orig = optionOrder(q)[+e.key - 1];
-    if (orig !== undefined) (q.type === 'sata' ? toggleSATA : selectMCQ)(orig);
+    if (orig !== undefined) ({ sata: toggleSATA, order: placeStep }[q.type] || selectMCQ)(orig);
   } else if (e.key === 'Enter') { e.preventDefault(); if (isLocked()) nextQuestion(); else submitAnswer(); }
   else if (e.key === 'f' || e.key === 'F') flagQuestion();
   else if (e.key === 'ArrowRight' && isLocked()) nextQuestion();
@@ -3714,8 +4035,8 @@ function domainLabel(d) {
 function typeLabel(t) {
   const labels = {
     mcq: 'Multiple Choice', sata: 'Select All That Apply',
-    ngn_matrix: 'Matrix Grid', ngn_bowties: 'Bowtie Clinical Judgment',
-    ordering: 'Ordered Response', dropdown: 'Drop-down Cloze'
+    ngn_matrix: 'Matrix Grid', ngn_bowties: 'Bow-tie',
+    calc: 'Dosage Calculation', order: 'Ordered Response', cloze: 'Drop-down', highlight: 'Highlight'
   };
   return labels[t] || t;
 }
@@ -3768,7 +4089,7 @@ const NURSING_MEMES = [
   { emoji: '🧂', quote: "Electrolyte mnemonic of the day: LOW potassium = weak muscles and flat T waves. HIGH potassium = peaked T waves and cardiac arrest. Don't mix these up." },
   { emoji: '🦸', quote: "Nurses: the people who hold your hand, manage your medications, advocate for your rights, and still find time to update the Kardex. True heroes." },
   { emoji: '🫁', quote: "Respiratory assessment pro tip: 'crackles' means fluid. 'Wheezes' means bronchospasm. 'Nothing' means check if the patient is still breathing." },
-  { emoji: '🎉', quote: "Peyton, you chose one of the hardest and most meaningful professions on earth. The patients who get you are going to be so lucky. Go get that license. 💙" },
+  { emoji: '🎉', quote: "Peyton, you chose one of the hardest and most meaningful professions on earth. You passed, you got the license, and your ICU patients are so lucky to have you. 💙" },
   { emoji: '🌟', quote: "'Built with passion for science and discovery' — and also with a deep respect for anyone who voluntarily memorizes the entire pharmacopeia." },
   { emoji: '🔨', quote: "'You can just build things.' And you can just pass this exam. One question at a time. You've survived nursing school — the NCLEX is just the finale." },
 ];
@@ -4529,7 +4850,8 @@ function renderDomains(data) {
 
 function renderTypes(data) {
   const t = historyBy(data, q => q.type);
-  const icons = { mcq: 'check-circle', sata: 'stack', ngn_matrix: 'squares-four', ngn_bowties: 'brain' };
+  const icons = { mcq: 'check-circle', sata: 'stack', ngn_matrix: 'squares-four', ngn_bowties: 'brain',
+    cloze: 'textbox', highlight: 'highlighter', order: 'list-numbers', calc: 'calculator' };
   const rows = Object.keys(icons).filter(k => t[k]);
   if (!rows.length) return '';
   return panel('Question formats', rows.map(k => barRow(`<span class="dicon" style="--dc:var(--exam)">${ic(icons[k])}</span>`,
@@ -5069,6 +5391,11 @@ function initInstallHint() {
 // Icon paths are from Phosphor Icons, MIT licence, inlined so
 // the app stays a single file that works offline.
 const ICONS = {
+  'calculator': 'M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM88,200a12,12,0,1,1,12-12A12,12,0,0,1,88,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,88,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,128,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,168,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,168,160Zm16-56a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8Z',
+  'list-numbers': 'M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM56.84,75.58a8,8,0,0,1,3.58-10.74l16-8A8,8,0,0,1,88,64v48a8,8,0,0,1-16,0V76.94l-4.42,2.22A8,8,0,0,1,56.84,75.58ZM92,180a8,8,0,0,1,0,16H68a8,8,0,0,1-6.4-12.8l21.67-28.89A3.92,3.92,0,0,0,84,152a4,4,0,0,0-7.77-1.33,8,8,0,0,1-15.09-5.34,20,20,0,1,1,35,18.53L84,180Zm100,4H120a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm0-48H120a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm0-48H120a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Z',
+  'highlighter': 'M253.66,106.34a8,8,0,0,0-11.32,0L192,156.69,107.31,72l50.35-50.34a8,8,0,1,0-11.32-11.32L96,60.69A16,16,0,0,0,93.18,79.5L72,100.69a16,16,0,0,0,0,22.62L76.69,128,18.34,186.34a8,8,0,0,0,3.13,13.25l72,24A7.88,7.88,0,0,0,96,224a8,8,0,0,0,5.66-2.34L136,187.31l4.69,4.69a16,16,0,0,0,22.62,0l21.18-21.18A16,16,0,0,0,203.31,168l50.35-50.34A8,8,0,0,0,253.66,106.34ZM152,180.69,83.31,112,104,91.31,172.69,160Z',
+  'clipboard-text': 'M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z',
+  'textbox': 'M248,80v96a16,16,0,0,1-16,16H140a4,4,0,0,1-4-4V68a4,4,0,0,1,4-4h92A16,16,0,0,1,248,80ZM120,48V208a8,8,0,0,1-16,0V192H24A16,16,0,0,1,8,176V80A16,16,0,0,1,24,64h80V48a8,8,0,0,1,16,0ZM88,112a8,8,0,0,0-8-8H48a8,8,0,0,0,0,16h8v24a8,8,0,0,0,16,0V120h8A8,8,0,0,0,88,112Z',
   'ambulance': 'M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.92,7.92,0,0,0,255.43,117ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm56-80H120v16a8,8,0,0,1-16,0V128H88a8,8,0,0,1,0-16h16V96a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16Zm56,80a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm0-96V88h34.58l9.6,24Z',
   'arrow-left': 'M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z',
   'arrows-clockwise': 'M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1-5.66-13.66L180.65,72a79.48,79.48,0,0,0-54.72-22.09h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27,96,96,0,0,1,192,60.7l18.36-18.36A8,8,0,0,1,224,48ZM186.41,183.29A80,80,0,0,1,75.35,184l18.31-18.31A8,8,0,0,0,88,152H40a8,8,0,0,0-8,8v48a8,8,0,0,0,13.66,5.66L64,195.3a95.42,95.42,0,0,0,66,26.76h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z',
@@ -5261,15 +5588,34 @@ function domainIcon(d) {
 const SETUP_COPY = {
   practice: ['Practice', 'Choose what to work on.'],
   rapid:    ['Rapid 25', '25 mixed questions. The ones you haven\'t seen come first.'],
-  ngn:      ['Next Gen', 'Matrix and bow-tie clinical judgment items only.'],
-  cat:      ['Exam day', '85 questions, the real exam\'s minimum length, mixed roughly like the NCLEX-RN test plan. You can\'t go back, and answers appear at the end. The real exam also adapts its difficulty to you; this simulation does not.'],
+  ngn:      ['Next Gen', 'The clinical judgment formats: case studies, bow-ties, drop-downs, highlighting and grids.'],
+  cat:      ['Exam day', 'Built like the real thing: three case studies, every question format, a mix close to the NCLEX-RN test plan and up to five hours. You can\'t go back, and answers appear at the end. The real exam also adapts its difficulty to you and stops when it is sure; this one does not.'],
 };
 
 // Unseen questions first, so practice keeps covering new ground. Missed
 // questions come back through the review queue instead.
+// Case-study steps travel together and in order, so the bank is dealt out in
+// units: one question, or one whole case. A pool that holds only some of a
+// case's steps (one domain, say) treats those as single questions; each step
+// carries its full chart, so it stands on its own.
+function freshUnits(pool) {
+  const hist = (progressData && progressData.questionHistory) || {}, ids = new Set(pool.map(q => q.id)), units = [];
+  pool.forEach(q => {
+    const whole = q.caseId && allCases().get(q.caseId).every(x => ids.has(x.id));
+    if (!whole) units.push([q]);
+    else if (q.caseStep === 1) units.push(allCases().get(q.caseId));
+  });
+  const seen = u => u.filter(q => hist[q.id]).length / u.length;
+  return shuffled(units).sort((a, b) => seen(a) - seen(b));
+}
+
+// Unseen questions first, so practice keeps covering new ground. Missed
+// questions come back through the review queue instead.
 function pickFresh(pool, count) {
-  const hist = (progressData && progressData.questionHistory) || {};
-  return shuffled(shuffled(pool).sort((a, b) => (hist[a.id] ? 1 : 0) - (hist[b.id] ? 1 : 0)).slice(0, count));
+  const picked = [];
+  let left = count;
+  for (const u of freshUnits(pool)) if (u.length <= left) { picked.push(u); left -= u.length; }
+  return shuffled(picked).flat();
 }
 
 // One tap from the home screen, no setup.
@@ -5288,8 +5634,8 @@ function renderVerdict(q, answered, reveal) {
   document.getElementById('examNav').className = `exam-nav${reveal && !skipped ? (ok ? ' good' : ' bad') : ''}`;
   let html = '';
   if (reveal) {
-    const note = skipped || ok ? '' : partialNote(q, answered);
-    const title = skipped ? 'Not answered' : ok ? PRAISE[q.id % PRAISE.length] : note && parseInt(note) / +/of (\d+)/.exec(note)[1] >= 0.5 ? 'Almost' : 'Not quite';
+    const note = skipped || ok ? '' : partialNote(q, answered), pts = skipped ? null : itemScore(q, answered);
+    const title = skipped ? 'Not answered' : ok ? PRAISE[q.id % PRAISE.length] : note && pts.got / pts.of >= 0.5 ? 'Almost' : 'Not quite';
     const sub = ok ? '+12 XP' : note || 'The reason is above';
     html = `${mascot(ok ? 'cheer' : skipped ? 'think' : 'sad', 58)}<div><strong>${title}</strong><small>${sub}</small></div>`;
   }

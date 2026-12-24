@@ -4,7 +4,7 @@
 
 A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features instant built-in rationales, spaced review of the questions you miss, an 85-question exam simulation, all 8 clinical domains, and matrix and bow-tie Next Gen items.
 
-**Built for Peyton — soon-to-be ICU nurse extraordinaire. You've got this. 💙**
+**Built for Peyton, who passed and is now an ICU nurse. You did it. 💙**
 
 ---
 
@@ -252,7 +252,7 @@ better because of her. Details in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
 This was built by someone who watched a nursing student grind through clinicals, pharmacology, care plans, and enough pathophysiology to make anyone's head spin — and still show up with a smile.
 
-Peyton, you are going to be an **incredible** ICU nurse. The patients who get you are lucky. Now go pass that NCLEX. 🏥
+Peyton, you did it. You are an **incredible** ICU nurse, and the patients who get you are lucky. 💙
 
 ---
 
