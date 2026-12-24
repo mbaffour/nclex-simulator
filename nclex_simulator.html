@@ -25,7 +25,8 @@ try { if (localStorage.getItem('nclexProgress') || localStorage.getItem('nclexSe
 addEventListener('click', e => {
   if (window.appReady) return;
   const b = e.target.closest('button');
-  if (b) { e.preventDefault(); e.stopImmediatePropagation(); b.setAttribute('aria-busy', 'true'); window.earlyTap = b; }
+  if (b) { e.preventDefault(); e.stopImmediatePropagation(); b.setAttribute('aria-busy', 'true'); window.earlyTap = b;
+    if (!document.getElementById('earlyNote')) document.body.insertAdjacentHTML('beforeend', '<div class="early-note" id="earlyNote" role="status">Getting your questions ready…</div>'); }
 }, true);
 </script>
 <style>
@@ -405,7 +406,7 @@ addEventListener('click', e => {
   .palette-q.current { outline:3px solid var(--text); outline-offset:1px; }
   .modal-overlay { display:none; position:fixed; inset:0; z-index:500; background:rgba(12,14,32,0.55); align-items:center; justify-content:center; padding:20px; }
   .modal-overlay.active { display:flex; }
-  .modal { background:var(--surface); border-radius:28px; padding:26px; max-width:390px; width:100%; text-align:center; animation:pop 0.28s cubic-bezier(.2,1.2,.4,1); }
+  .modal { background:var(--surface); border-radius:28px; padding:26px; max-width:390px; width:100%; max-height:100%; overflow-y:auto; text-align:center; animation:pop 0.28s cubic-bezier(.2,1.2,.4,1); }
   .modal .mascot { margin:0 auto 10px; }  .modal p { color:var(--soft); margin:8px 0 20px; } .modal .btn { width:100%; margin-bottom:13px; }
 
   dialog.modal { width:min(420px, calc(100% - 36px)); margin:auto; border:0; color:var(--text); } dialog.modal::backdrop { background:rgba(12,14,32,0.55); }
@@ -423,7 +424,7 @@ addEventListener('click', e => {
   .score { border-radius:20px; background:var(--surface); border:2px solid var(--sc, var(--line)); overflow:hidden; text-align:center; animation:rise 0.45s backwards cubic-bezier(.2,1.2,.3,1); }
   .score:nth-child(2) { animation-delay:0.12s; } .score:nth-child(3) { animation-delay:0.24s; }
   .score small { display:block; font-weight:700; padding:6px 4px; background:var(--sc, var(--line)); color:var(--so, var(--text)); }
-  .score .num { display:block; font-size:1.9rem; padding:13px 4px 0; } .score em { display:block; font-style:normal; font-size:0.8rem; color:var(--soft); padding-bottom:12px; }
+  .score .num { display:block; font-size:min(1.9rem, 7.6vw); padding:13px 4px 0; } .score em { display:block; font-style:normal; font-size:0.8rem; color:var(--soft); padding-bottom:12px; }
   .unlock { display:flex; align-items:center; gap:15px; background:var(--gold-tint); border-radius:20px; padding:15px 18px; margin-bottom:12px; animation:pop 0.5s cubic-bezier(.2,1.4,.4,1) backwards; }
   .unlock small { display:block; color:var(--soft); }
   .review-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin:28px 0 12px; }
@@ -501,6 +502,7 @@ addEventListener('click', e => {
 
   /* ═══ OVERLAYS ═══ */
   .float-toast { position:fixed; left:50%; bottom:calc(118px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:900; pointer-events:none; }
+  .early-note { position:fixed; z-index:900; left:50%; bottom:calc(118px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--text); color:var(--bg); border-radius:24px; padding:10px 20px; font-weight:700; font-size:0.92rem; text-align:center; width:max-content; max-width:calc(100vw - 32px); }
   .float-chip { background:var(--text); color:var(--bg); border-radius:99px; padding:10px 20px; font-weight:700; font-size:0.92rem; white-space:nowrap; animation:toastUp 1.7s ease-out forwards; }
   .float-chip.good { background:var(--gold); color:var(--on-gold); }
   @keyframes toastUp { 0% { opacity:0; transform:translateY(18px) scale(0.85); } 14% { opacity:1; transform:translateY(-3px) scale(1.04); } 22%,80% { opacity:1; transform:none; } 100% { opacity:0; transform:translateY(-22px); } }
@@ -513,6 +515,17 @@ addEventListener('click', e => {
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation-duration:0.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
     .confetti-layer, .breath { display:none; } .ecg .draw, .trend .line.draw { stroke-dashoffset:0; } .float-chip { animation:none !important; }
+  }
+  /* ═══ SMALL AND SIDEWAYS PHONES ═══ */
+  @media (max-width:480px) { .case-head { flex-wrap:wrap; } .case-head > div:nth-child(2) { flex:1; min-width:0; } .case-dots { flex-basis:100%; margin-left:58px; } }
+  @media (max-height:700px) {
+    .calculator { max-height:calc(100dvh - 74px); overflow-y:auto; } .calculator output { font-size:1.35rem; min-height:0; padding:2px 8px 6px; }
+    .calc-keys { gap:5px; } .calc-keys button { min-height:38px; } .calculator .btn { margin-top:6px !important; min-height:44px; }
+  }
+  @media (max-height:480px) {
+    .exam-nav { padding-top:7px; padding-bottom:calc(7px + env(safe-area-inset-bottom,0px)); } .exam-nav .btn { min-height:44px; padding-top:7px; padding-bottom:7px; }
+    .exam-nav .mascot { width:38px; height:auto; } .exam-main { padding-bottom:110px; } .float-toast { bottom:74px; }
+    .calculator { bottom:8px; padding:8px; } .modal { padding:14px 22px; } .modal .mascot { display:none; } .modal p { margin:4px 0 10px; } .modal .btn { margin-bottom:9px; min-height:44px; }
   }
 </style>
 </head>
@@ -5058,6 +5071,8 @@ document.addEventListener('DOMContentLoaded', () => {
   showScreen('home');
   setTimeout(initInstallHint, 800);
   window.appReady = true;
+  const note = document.getElementById('earlyNote');
+  if (note) note.remove();
   if (window.earlyTap) (earlyTap.isConnected ? earlyTap : document.querySelector('#hero .btn')).click();
   document.querySelectorAll('[aria-busy]').forEach(b => b.removeAttribute('aria-busy'));
 });
