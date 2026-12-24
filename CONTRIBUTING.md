@@ -138,12 +138,14 @@ on that, so keep the formatting.
 {
   id: 1801,                    // unique integer across the whole bank
   domain: "pharmacology",      // one of the eight domain keys below
-  type: "mcq",                 // mcq | sata | ngn_matrix | ngn_bowties
+  type: "mcq",                 // mcq | sata | calc | order | cloze | highlight | ngn_matrix | ngn_bowties
   ngn: true,                   // optional; marks the item as Next Gen format
   stem: "A nurse is caring for…",
-  rationale: "Option C is correct because…",
+  rationale: "Epinephrine comes first because…",   // never by letter: options are shuffled
   tip: "NCLEX tip: …",         // short, high-yield takeaway
   tags: ["metformin", "contrast", "lactic acidosis"],
+  source: "ACR Manual on Contrast Media, 2024",   // expected on new items; shown under the rationale
+  caseData: { … },             // optional chart, see "Charts and case studies"
 }
 ```
 
@@ -168,6 +170,12 @@ screen.)
 }
 ```
 
+**Don't let length give the answer away.** The bank used to have the correct
+answer as the longest option in 82% of questions, because the explanation was
+written into it. Keep explanations in the rationale. Write four options that
+match in grammar, detail and length; the validator reports how often the key is
+the longest, and about 25% is what chance would give.
+
 ### `sata` — select all that apply
 
 ```js
@@ -182,6 +190,54 @@ screen.)
 If the stem says "select all that apply", the type must be `sata`. A SATA
 question typed `mcq` renders as radio buttons and can never be answered
 correctly — three questions in the bank had exactly this fault.
+
+Add `pick: 3` when the item says how many to choose ("Which 3 findings…"). The
+app then prints "Select 3", refuses a fourth pick, and scores without a penalty.
+
+### `calc` — dosage calculation
+
+```js
+{
+  …shared…,
+  type: "calc",
+  answer: 12.5, unit: "mL/hr", rounding: "Round to the nearest tenth.",
+  solution: ["25,000 units ÷ 250 mL = 100 units/mL", "1,250 ÷ 100 = 12.5 mL/hr"],
+  tolerance: 0,                // optional
+}
+```
+
+### `order` — ordered response
+
+`options` in a scrambled order, `correct` listing every index in the right
+sequence. Only use it when a standard fixes the order.
+
+### `cloze` — drop-down
+
+```js
+text: "The client is at risk for {0} as shown by {1}.",
+blanks: [{ options: ["sepsis", "stroke", "ileus"], correct: 0 }, …],
+```
+
+### `highlight` — highlight text
+
+```js
+passage: ["0900: ", { t: "Skin mottled", c: true }, ". ", { t: "Bowel sounds present" }, "."],
+```
+
+Every object can be tapped; `c: true` marks the ones that should be.
+
+### Charts and case studies
+
+`caseData` adds a chart beside the question. Tabs: `notes`, `history`, `vitals`,
+`labs`, `orders`, `meds`. Separate lines with `\n`. A tab whose every line contains
+` | ` is drawn as a table with the first line as its header.
+
+A case study is six consecutive questions sharing `caseId` and `caseTitle`, with
+`caseStep` 1 to 6 following the NCSBN Clinical Judgment Measurement Model:
+recognize cues, analyze cues, prioritize hypotheses, generate solutions, take
+action, evaluate outcomes. Each step carries the whole chart as it stands at that
+moment, so a single step still works on its own in the review queue. The app
+marks what is new since the last step.
 
 ### `ngn_matrix` — matrix grid
 
@@ -222,7 +278,19 @@ and action-needing is contradictory, and the validator warns about it.
 
 ### `ngn_bowties` — bow-tie clinical judgment
 
-Two shapes, both normalised by `bowtieModel()`. The NGN-style shape:
+Use the exam's own layout for new items: one condition of four, two actions and
+two parameters of five. The wrong actions and parameters should fit the wrong
+conditions.
+
+```js
+bowtie: {
+  conditions: [4 strings], correctCondition: 0,
+  actions: [5 strings], correctActions: [1, 3],
+  parameters: [5 strings], correctParameters: [0, 4],
+}
+```
+
+Two older shapes are still read, all normalised by `bowtieModel()`:
 
 ```js
 {

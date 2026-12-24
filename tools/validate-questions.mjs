@@ -19,7 +19,8 @@ import { readFileSync } from 'node:fs';
 const DEFAULT_FILES = ['nclex_simulator.html', 'nclex_public.html'];
 
 // Kept in sync with renderQuestion()/checkCorrect() and the domain chips.
-const TYPES = new Set(['mcq', 'sata', 'ngn_matrix', 'ngn_bowties']);
+const TYPES = new Set(['mcq', 'sata', 'ngn_matrix', 'ngn_bowties', 'calc', 'order', 'cloze', 'highlight']);
+const CHART_TABS = new Set(['notes', 'history', 'vitals', 'labs', 'orders', 'meds']);
 const DOMAINS = new Set([
   'management', 'safety', 'health', 'psychosocial',
   'basic', 'pharmacology', 'reduction', 'physio',
@@ -102,6 +103,39 @@ function validate(file) {
       }
     }
 
+    const indices = (list, size) => Array.isArray(list) && list.length > 0 && new Set(list).size === list.length
+      && list.every(i => Number.isInteger(i) && i >= 0 && i < size);
+    if (q.type === 'sata' && q.pick !== undefined && q.pick !== q.correct.length) {
+      err(q, `pick is ${q.pick} but ${q.correct.length} options are correct`);
+    }
+    if (q.type === 'calc') {
+      if (!Number.isFinite(q.answer)) err(q, 'calc needs a numeric answer');
+      if (!q.unit || !q.rounding) err(q, 'calc needs a unit and a rounding instruction');
+      if (!Array.isArray(q.solution) || !q.solution.length) err(q, 'calc needs a worked solution');
+    }
+    if (q.type === 'order') {
+      if (!Array.isArray(q.options) || !indices(q.correct, q.options.length) || q.correct.length !== q.options.length) {
+        err(q, 'order needs options and a correct array that lists every index once');
+      }
+    }
+    if (q.type === 'cloze') {
+      const slots = [...String(q.text || '').matchAll(/\{(\d)\}/g)].map(m => +m[1]);
+      if (!Array.isArray(q.blanks) || slots.join() !== q.blanks.map((_, i) => i).join()) {
+        err(q, 'cloze text must hold {0}, {1}… in order, one per entry in blanks');
+      } else if (q.blanks.some(b => !Array.isArray(b.options) || !indices([b.correct], b.options.length))) {
+        err(q, 'every cloze blank needs options and a correct index');
+      }
+    }
+    if (q.type === 'highlight') {
+      const parts = Array.isArray(q.passage) ? q.passage.filter(p => typeof p === 'object') : [];
+      if (!parts.length || parts.some(p => !p.t) || !parts.some(p => p.c) || parts.every(p => p.c)) {
+        err(q, 'highlight needs a passage with selectable {t} parts, some but not all marked c:true');
+      }
+    }
+    if (q.caseData) {
+      Object.keys(q.caseData).forEach(k => { if (!CHART_TABS.has(k)) warn(q, `chart tab "${k}" has no label`); });
+    }
+
     if (q.type === 'ngn_matrix') {
       const m = q.matrix;
       if (!m || !Array.isArray(m.rows) || m.rows.length === 0) {
@@ -137,6 +171,15 @@ function validate(file) {
     if (q.type === 'ngn_bowties') {
       const b = q.bowtie;
       if (!b) return err(q, 'ngn_bowties needs a bowtie object');
+      if (b.conditions) {
+        if (!indices([b.correctCondition], b.conditions.length)) err(q, 'bowtie correctCondition is not a valid index');
+        [['actions', 'correctActions'], ['parameters', 'correctParameters']].forEach(([list, key]) => {
+          if (!Array.isArray(b[list]) || !indices(b[key], b[list].length) || b[key].length !== 2) {
+            err(q, `bowtie ${key} must hold two valid indices into ${list}`);
+          }
+        });
+        return;
+      }
       const classic = ['causes', 'actions', 'outcomes'].every(k => Array.isArray(b[k]));
       const ngn = Array.isArray(b.actions_to_take) && Array.isArray(b.parameters);
       if (!classic && !ngn) {
@@ -162,6 +205,22 @@ function validate(file) {
       }
     }
   });
+
+  // Case studies: six steps, in order, sitting next to each other in the bank.
+  const cases = new Map();
+  bank.forEach((q, i) => { if (q.caseId) cases.set(q.caseId, [...(cases.get(q.caseId) || []), [q, i]]); });
+  cases.forEach((list, id) => {
+    if (list.map(([q]) => q.caseStep).join() !== '1,2,3,4,5,6') err(list[0][0], `case ${id} needs steps 1 to 6 in order`);
+    if (list.some(([, i], n) => i !== list[0][1] + n)) err(list[0][0], `case ${id} is split up in the bank`);
+    list.forEach(([q]) => { if (!q.caseData || !q.caseTitle) err(q, 'a case step needs caseData and caseTitle'); });
+  });
+
+  // A key that is usually the longest option lets students guess. Keep it rare.
+  const mcq = bank.filter(q => q.type === 'mcq' && Array.isArray(q.options));
+  const length = o => String(o).replace(/^[A-H][.)]\s+/, '').length;
+  const longest = mcq.filter(q => q.options.every((o, i) => i === q.correct || length(o) < length(q.options[q.correct]))).length;
+  const share = Math.round(longest / mcq.length * 100);
+  if (share > 40) warnings.push(`${file}: the correct answer is the longest option in ${share}% of multiple-choice questions (aim for about 25%)`);
 
   return { file, count: bank.length, errors, warnings };
 }

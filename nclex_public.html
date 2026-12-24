@@ -253,11 +253,18 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
   .case-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:0.88rem; color:var(--soft); }
   .case-head strong { display:block; color:var(--text); font-size:0.98rem; } .case-dots { display:flex; gap:5px; margin-left:auto; }
   .case-dots i { width:9px; height:9px; border-radius:50%; background:var(--line); } .case-dots .past { background:var(--mark); } .case-dots .now { background:var(--mark); width:24px; border-radius:5px; }
+  .chart-more { display:none; }
+  @media (max-width:999px) {
+    .exhibit-body { max-height:min(230px, 30dvh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+    .case-exhibit.open .exhibit-body { max-height:none; }
+    .case-exhibit.tall .chart-more { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; margin:6px 0 -10px; border-top:1px solid var(--line); font-weight:700; font-size:0.88rem; color:var(--inkp); }
+  }
   @media (min-width:1000px) {
     #exam.wide .exam-main, #exam.wide .exam-top, #exam.wide .exam-nav-in { max-width:1000px; }
     #exam.split .exam-main { max-width:1240px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:32px; align-items:start; }
     #exam.split .exam-top, #exam.split .exam-nav-in { max-width:1200px; }
-    #exam.split .chart-col { position:sticky; top:84px; max-height:calc(100dvh - 200px); overflow-y:auto; scrollbar-width:thin; }
+    #exam.split .chart-col { position:sticky; top:84px; }
+    #exam.split .exhibit-body { max-height:calc(100dvh - 285px); min-height:120px; overflow-y:auto; scrollbar-width:thin; }
   }
   .calc-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
   .calc-row input { width:190px; min-height:60px; padding:8px 18px; border-radius:18px; border:2px solid var(--line); border-bottom-width:5px; background:var(--surface); font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
@@ -267,7 +274,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('nclexTheme'
   .order-zone { display:grid; gap:10px; } .order-zone + .hint-line { margin-top:22px; }
   .order-slot { border:2px dashed var(--line); border-radius:18px; min-height:58px; display:flex; align-items:center; padding:0 16px; color:var(--soft); font-weight:700; }
   .order-was { display:block; font-size:0.82rem; color:var(--bad-text); font-weight:600; margin-top:2px; }
-  .cloze { font-size:1.08rem; line-height:2.5; } .cloze select { font:inherit; font-weight:700; color:var(--text); background:var(--surface); border:2px solid var(--line); border-bottom-width:4px; border-radius:13px; min-height:46px; padding:6px 12px; max-width:100%; cursor:pointer; vertical-align:middle; }
+  .cloze { font-size:1.08rem; line-height:2.5; } .cloze .nb { white-space:nowrap; } .cloze select { field-sizing:content; min-width:130px; margin:3px 0; text-overflow:ellipsis; font:inherit; font-weight:700; color:var(--text); background:var(--surface); border:2px solid var(--line); border-bottom-width:4px; border-radius:13px; min-height:46px; padding:6px 12px; max-width:100%; cursor:pointer; vertical-align:middle; }
   .cloze select:hover, .cloze select.set { border-color:var(--primary); } .cloze select.set { background:var(--tint); }
   .cloze-out { display:inline-flex; align-items:center; gap:6px; border-radius:11px; padding:5px 11px; margin:2px 0; font-weight:700; line-height:1.35; vertical-align:middle; border:2px solid; }
   .cloze-out.correct { background:var(--good-tint); border-color:var(--good); color:var(--good-text); } .cloze-out.incorrect { background:var(--bad-tint); border-color:var(--bad); color:var(--bad-text); text-decoration:line-through; } .cloze-out.revealed-correct { border-color:var(--good); border-style:dashed; color:var(--good-text); }
@@ -3257,9 +3264,11 @@ function renderQuestion(keepScroll) {
   if (reveal) html += renderFeedback(q);
   if (!locked) html += `<div class="key-hint">${q.options ? `<kbd>1</kbd> to <kbd>${q.options.length}</kbd> ${q.type === 'order' ? 'place' : 'choose'}, ` : ''}<kbd>Enter</kbd> ${submitLabel().toLowerCase()}, <kbd>F</kbd> flag</div>`;
   const main = document.getElementById('examMain');
+  const chartAt = keepScroll ? chartScroll() : null;
   main.innerHTML = q.caseData ? `<div class="chart-col">${renderCaseExhibit(q, idx)}</div><div class="q-col">${html}</div>` : html;
   document.getElementById('exam').classList.toggle('split', !!q.caseData && q.type !== 'ngn_bowties');
   document.getElementById('exam').classList.toggle('wide', q.type === 'ngn_bowties');
+  if (q.caseData) settleChart(chartAt);
   renderVerdict(q, answered, reveal);
   if (!keepScroll) {
     window.scrollTo(0, 0);
@@ -3286,17 +3295,22 @@ function renderQuestion(keepScroll) {
 // ─── Chart: tabs of notes, trends, labs and orders ─────────────────
 // A tab whose every line has " | " in it is a table; anything else is prose.
 const CHART_TABS = { notes: 'Nurses\' notes', history: 'History', vitals: 'Vital signs', labs: 'Labs', orders: 'Orders', meds: 'Medications' };
-let _chartTab = null;
+let _chartTab = null, _chartOwner = null, _chartOpen = false;
 
 function renderCaseExhibit(q, idx) {
   const data = q.caseData, tabs = Object.keys(data);
   const prev = q.caseId && examState.questions[idx - 1];
   const before = prev && prev.caseId === q.caseId ? prev.caseData : null;
   const isNew = k => !!before && before[k] !== data[k];
-  const open = tabs.find(isNew) || (tabs.includes(_chartTab) ? _chartTab : tabs[0]);
-  return `<div class="card case-exhibit"><div class="exhibit-tab-row" role="tablist" aria-label="Client chart">
+  // Open on what changed, but leave the tab alone while the same question redraws.
+  const same = _chartOwner === q.id && tabs.includes(_chartTab);
+  const open = same ? _chartTab : tabs.find(isNew) || (tabs.includes(_chartTab) ? _chartTab : tabs[0]);
+  if (!same) { _chartOwner = q.id; _chartOpen = false; }
+  _chartTab = open;
+  return `<div class="card case-exhibit ${_chartOpen ? 'open' : ''}"><div class="exhibit-tab-row" role="tablist" aria-label="Client chart">
     ${tabs.map(k => `<button class="exhibit-tab ${k === open ? 'active' : ''}" role="tab" aria-selected="${k === open}" data-k="${escapeHtml(k)}" onclick="openChartTab(this)">${CHART_TABS[k] || escapeHtml(k)}${isNew(k) ? '<span class="new-tag">New</span>' : ''}</button>`).join('')}</div>
-    ${tabs.map(k => `<div class="exhibit-content ${k === open ? 'active' : ''}" role="tabpanel" data-k="${escapeHtml(k)}">${chartBody(data[k], isNew(k) ? before[k] || '' : null)}</div>`).join('')}</div>`;
+    <div class="exhibit-body" tabindex="0" role="group" aria-label="Chart entries">${tabs.map(k => `<div class="exhibit-content ${k === open ? 'active' : ''}" role="tabpanel" data-k="${escapeHtml(k)}">${chartBody(data[k], isNew(k) ? before[k] || '' : null)}</div>`).join('')}</div>
+    <button class="chart-more" onclick="toggleChart()" aria-expanded="${_chartOpen}">${_chartOpen ? 'Show less' : 'Show full chart'}</button></div>`;
 }
 
 function chartBody(text, before) {
@@ -3310,10 +3324,32 @@ function chartBody(text, before) {
   return lines.map(l => `<p${old && !old.has(l) ? ' class="fresh"' : ''}>${escapeHtml(l).replace(/^((?:Day \d+,? )?\d{1,2}:?\d{2})(?=[ :,])/, '<b>$1</b>')}</p>`).join('');
 }
 
+// On a phone the chart is a short window above the question, opened at the
+// newest entry, so the question itself is never pushed off the screen.
+const chartScroll = () => (document.querySelector('.exhibit-body') || {}).scrollTop || 0;
+function settleChart(at) {
+  const box = document.querySelector('.exhibit-body');
+  if (!box) return;
+  const card = box.parentElement;
+  card.classList.toggle('tall', _chartOpen || box.scrollHeight > box.clientHeight + 4);
+  if (at !== null) { box.scrollTop = at; return; }
+  const fresh = box.querySelector('.exhibit-content.active .fresh');
+  if (fresh) box.scrollTop += fresh.getBoundingClientRect().top - box.getBoundingClientRect().top - 40;
+}
+function toggleChart() {
+  _chartOpen = !_chartOpen;
+  const card = document.querySelector('.case-exhibit'), btn = card.querySelector('.chart-more');
+  card.classList.toggle('open', _chartOpen);
+  btn.textContent = _chartOpen ? 'Show less' : 'Show full chart';
+  btn.setAttribute('aria-expanded', _chartOpen);
+}
+
 function openChartTab(btn) {
   _chartTab = btn.dataset.k;
   document.querySelectorAll('.exhibit-tab').forEach(t => { t.classList.toggle('active', t === btn); t.setAttribute('aria-selected', t === btn); });
   document.querySelectorAll('.exhibit-content').forEach(c => c.classList.toggle('active', c.dataset.k === _chartTab));
+  document.querySelector('.exhibit-body').scrollTop = 0;
+  settleChart(null);
 }
 
 function renderCaseHead(q) {
@@ -3527,7 +3563,7 @@ function renderCloze(q, { locked, reveal, answer }) {
     if (mine === b.correct) return chip(mine, 'correct');
     return (mine === undefined ? '' : chip(mine, 'incorrect') + ' ') + chip(b.correct, 'revealed-correct');
   };
-  return `<div class="card cloze">${escapeHtml(q.text).replace(/\{(\d)\}/g, (_, i) => blank(+i))}</div>`;
+  return `<div class="card cloze">${escapeHtml(q.text).replace(/\{(\d)\}([.,;:]?)/g, (_, i, end) => end ? `<span class="nb">${blank(+i)}${end}</span>` : blank(+i))}</div>`;
 }
 
 const highlightKey = q => q.passage.filter(p => typeof p === 'object').map((p, i) => (p.c ? i : -1)).filter(i => i >= 0);
