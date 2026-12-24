@@ -88,6 +88,53 @@ warrants evaluation, but it is no longer the diagnostic threshold.
 
 ---
 
+## December 2026 — Full answer-key audit (awaiting clinician sign-off)
+
+Every one of the 1,800 original questions was answered again without sight of the
+key, and each disagreement was researched. This was done **with AI help, and no
+nurse has signed it off yet**. Many citations came from a search summary or from
+general knowledge and were not opened at the source.
+
+[`CLINICAL_CHECK.md`](CLINICAL_CHECK.md) lists every question whose meaning
+changed, old answer beside new. **A clinician should read its first table before
+anything else.**
+
+The 310 new questions (q1801 to q2110) went through the same blind check: every key
+held, and wording or chart details changed in 29.
+
+### Practice that has moved
+
+| Topic | What the bank says now | Questions |
+|---|---|---|
+| Maternal oxygen in labor | Only if the mother is hypoxic (ACOG, 2022 and 2025) | q34, q269, q583, q823, q836, q1604 |
+| Clozapine | The REMS ended in June 2025 (FDA); neutrophil counts continue | q84, q274, q411, q1451 |
+| Vancomycin | Dosed by AUC, not troughs of 15-20 (ASHP/IDSA, 2020) | q10, q624, q1145, q1682 |
+| DKA | Glucose criterion is 200 mg/dL or known diabetes (ADA/EASD, 2024) | q14, q214, q233, q576, q1216 |
+| High INR without bleeding | Hold warfarin; no routine vitamin K up to 10 (ACCP 2012, ASH 2018) | q133, q283, q885 |
+| Andexanet alfa | Left the US market in December 2025 (FDA) | q287, q648, q1447 |
+| Needle decompression in adults | 4th-5th intercostal space (ATLS 10th ed., 2018) | q356, q1008, q1675 |
+| Hepatic encephalopathy | Do not restrict protein (AASLD 2014, EASL 2022) | q760, q892, q928, q1306 |
+| Albumin and prealbumin | Mark inflammation, not nutrition (ASPEN, 2021) | q608, q684, q874, q1230 |
+| Atropine for bradycardia | 1 mg, not 0.5 mg (AHA, 2020) | q455, q691 |
+| Acute stroke | Alteplase or tenecteplase (AHA/ASA, 2026) | q36, q600, q676 |
+| Acute pancreatitis | Early feeding as tolerated (AGA 2018, ACG 2024) | q108, q217 |
+| Urate-lowering drugs | May start during a gout flare (ACR, 2020) | q501, q865, q1063 |
+| Headache after lumbar puncture | Lying flat does not prevent it (Cochrane, 2016) | q769, q990, q1590 |
+| Latent TB | Short rifamycin courses first (CDC/NTCA, 2020) | q844, q1049, q1504 |
+| Severe high blood pressure | "Hypertensive urgency" is retired (AHA/ACC, 2025) | q1479, q1699 |
+
+### Still unsettled
+
+- **Childhood vaccines (q64, q380, q551, q1596).** The CDC's 2026 schedule
+  changes were under court order when this was written. The questions name the AAP
+  schedule. Recheck when the case ends.
+- **q897, early fever after surgery.** The bank now says inflammation, not
+  atelectasis. Many review books still teach atelectasis.
+- **q1025, arm precautions after lymph node removal.** Kept as standard teaching;
+  recent evidence is weaker.
+
+---
+
 ## 2026 — Structural faults found by validation
 
 Not guideline changes, but questions that could not be answered correctly.

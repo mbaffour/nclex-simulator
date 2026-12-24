@@ -136,7 +136,7 @@ on that, so keep the formatting.
 
 ```js
 {
-  id: 1801,                    // unique integer across the whole bank
+  id: 2111,                    // unique integer across the whole bank
   domain: "pharmacology",      // one of the eight domain keys below
   type: "mcq",                 // mcq | sata | calc | order | cloze | highlight | ngn_matrix | ngn_bowties
   ngn: true,                   // optional; marks the item as Next Gen format
@@ -342,8 +342,8 @@ the bank's multiple-choice keys were written at position B. Stored answers and
 rationale or tip** ("Option C is wrong because…"): describe the option instead.
 Questions that do use letters are detected and left unshuffled.
 
-Shuffling fixes position, not length. In about 82% of multiple-choice questions
-the correct option is also the longest one, which test-wise students will spot.
+Shuffling fixes position, not length. The correct option used to be the longest in
+82% of multiple-choice questions, which test-wise students spot; it is now 20%.
 Keep all options in a question to a similar length.
 
 ---
@@ -375,8 +375,8 @@ answering.
 ## Changing the app
 
 - **No dependencies and no build step.** Everything ships in the one HTML file.
-  The only external resources are Google Fonts, and the page must still work when
-  those fail to load.
+  Fonts and icons are embedded, so the page makes no network requests at all.
+  Keep it that way.
 - **Keep new features additive.** The progress tracker persists to
   `localStorage` under `nclexProgress` and exports as JSON. Prefer deriving new
   state from what is already stored — the gamification layer adds no keys at all,

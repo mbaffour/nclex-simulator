@@ -10,12 +10,7 @@
  * (fast, and works offline), then refresh the cache in the background so the
  * next launch picks up any update. Nothing here ever blocks on the network.
  */
-const CACHE = 'nclex-pro-v3';
-
-// Cross-origin hosts worth caching. Google Fonts responses are opaque, which
-// is fine for a cache hit — the page also declares a full fallback stack, so
-// the app is legible even if the fonts never arrive.
-const CACHEABLE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const CACHE = 'nclex-pro-v4';
 
 self.addEventListener('install', event => {
   // The page precaches itself after registering, so there is nothing to fetch
@@ -35,17 +30,14 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  const url = new URL(req.url);
-  const sameOrigin = url.origin === self.location.origin;
-  if (!sameOrigin && !CACHEABLE_HOSTS.includes(url.hostname)) return;
+  if (new URL(req.url).origin !== self.location.origin) return;
 
   event.respondWith(
     caches.open(CACHE).then(cache =>
       cache.match(req).then(cached => {
         const network = fetch(req)
           .then(res => {
-            // Opaque responses have status 0; they are still worth caching.
-            if (res && (res.ok || res.type === 'opaque')) {
+            if (res && res.ok) {
               cache.put(req, res.clone()).catch(() => {});
             }
             return res;

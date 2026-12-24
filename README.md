@@ -2,7 +2,7 @@
 
 > *"Nurses don't get coffee breaks. Coffee gets nurse breaks."*
 
-A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features instant built-in rationales, spaced review of the questions you miss, an 85-question exam simulation, all 8 clinical domains, and matrix and bow-tie Next Gen items.
+A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features instant built-in rationales, spaced review of the questions you miss, full-length exam simulations with unfolding case studies, all 8 clinical domains, and matrix and bow-tie Next Gen items.
 
 **Built for Peyton, who passed and is now an ICU nurse. You did it. 💙**
 
@@ -13,10 +13,10 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | Feature | Details |
 |---|---|
 | **Practice Modes** | Practice (tutor), Exam Simulation, Next Gen NCLEX, Rapid Review |
-| **Question Types** | MCQ, SATA, NGN Matrix Grid, NGN Bow-tie Clinical Judgment |
+| **Question Types** | Multiple choice, select all that apply, dosage calculation, ordered response, drop-down, highlight, matrix, bow-tie, and six-step case studies |
 | **Clinical Domains** | All 8 NCLEX domains covered |
 | **Clinical Rationales** | Built-in expert rationale and clinical insight per question |
-| **Exam Simulation** | 85 questions mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Not adaptive |
+| **Exam Simulation** | 85 or 150 questions with three case studies, mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Not adaptive |
 | **Review Queue** | Missed questions come back at growing intervals until you know them |
 | **Resume** | Close the tab mid-session and pick up where you left off |
 | **Keyboard** | `1`–`6` choose, `Enter` submit/next, `F` flag, `←` `→` move |
@@ -94,10 +94,10 @@ keeps working exactly as before.
 Study with instant feedback after each question. Rationale, NCLEX tip, and built-in clinical insight shown immediately. Best for learning new material.
 
 ### 🎯 Exam Simulation
-85 questions, the real exam's minimum length, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, and no feedback until the end. The real NCLEX also adapts its difficulty to you; this simulation does not.
+85 or 150 questions, the real exam's shortest and longest lengths, with up to five hours on the clock. Every exam has three case studies and a mix of all question formats, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, no feedback until the end, and an on-screen calculator throughout. Results show your score both ways: all-or-nothing, and with the partial credit the NCLEX gives. The real NCLEX also adapts its difficulty to you; this simulation does not.
 
 ### 🧠 Next Gen NCLEX (NGN)
-Focused practice on the NGN item types in the bank: Matrix Grid and Bow-tie Clinical Judgment, built on unfolding client-chart case data. The 2023+ NCLEX format.
+16 unfolding case studies, each one client, six linked questions and a chart that keeps changing, plus stand-alone bow-tie, matrix, drop-down and highlight items. The 2023+ NCLEX format.
 
 ### ⚡ Rapid Review
 High-yield 25-question sprint. Perfect for daily warmup or that final week grind.
@@ -106,7 +106,7 @@ High-yield 25-question sprint. Perfect for daily warmup or that final week grind
 
 ## 🎮 Ranks, Streaks & Badges
 
-Grinding 1,800 questions is a slog. So the simulator keeps score of more than
+Grinding 2,110 questions is a slog. So the simulator keeps score of more than
 your percentage.
 
 **Ranks.** You climb ten ranks as you study, from *Pre-Nursing* up through
@@ -182,7 +182,7 @@ This simulator includes rotating nursing humor because if you're not laughing, y
 - **Vanilla HTML/CSS/JS** — zero dependencies, zero build step
 - **Progressive Web App** — installable, works fully offline via a service worker
 - **Built-in clinical rationales** — curated insight bundled with each question
-- **Google Fonts** — Fraunces + DM Sans
+- **Embedded fonts** — Fredoka and Figtree, so nothing is fetched from anywhere
 - **CSS Grid & Flexbox** — responsive layout
 - **CSS Custom Properties** — full theming system
 
@@ -192,17 +192,17 @@ This simulator includes rotating nursing humor because if you're not laughing, y
 
 Want to add questions, or found one that's wrong? Please read
 **[CONTRIBUTING.md](CONTRIBUTING.md)** — it covers the full question schema for
-all four question types, the clinical accuracy policy, and what makes an error
+every question type, the clinical accuracy policy, and what makes an error
 report actionable.
 
 The short version:
 
 ```js
 {
-  id: 1801,
+  id: 2111,
   domain: "pharmacology",      // management | safety | health | psychosocial
                                // basic | pharmacology | reduction | physio
-  type: "mcq",                 // mcq | sata | ngn_matrix | ngn_bowties
+  type: "mcq",                 // mcq | sata | calc | order | cloze | highlight | ngn_matrix | ngn_bowties
   stem: "A nurse is caring for...",
   options: ["A. ...", "B. ...", "C. ...", "D. ..."],
   correct: 2,                  // index for mcq, array of indices for sata
@@ -228,7 +228,9 @@ the question `id`, what it should say, and the guideline with its year. You don'
 need to write the patch — the sourcing is the hard part, and it's the most
 valuable thing you can contribute.
 
-Corrections are logged in **[CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)** and
+Questions waiting for a clinician's eye are in
+**[CLINICAL_CHECK.md](CLINICAL_CHECK.md)**. Corrections are logged in
+**[CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)** and
 contributors are credited in **[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)**.
 
 ---

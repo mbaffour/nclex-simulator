@@ -34,6 +34,10 @@ no build step and no new dependencies.
   #1, #2 and #4. See `flagQuestion()`, `isDue()` and the `keydown` handler.
 - **Daily quests** — see `questsFor()`.
 - **Session resume** — see `saveSession()` and `resumeSession()`.
+- **NCLEX item formats, case studies and partial credit** — see `RENDERERS`,
+  `itemScore()`, `startCase()` and `buildExam()`.
+- **Even option lengths** — the key was the longest option in 82% of
+  multiple-choice questions; now 20%. The validator reports the share.
 - **Badge progress bars** — locked badges show `cur / target` instead of being
   binary.
 
@@ -61,13 +65,7 @@ field — `source: "USPSTF 2021"`, `reviewed: "2026-09"` — would let the valid
 flag questions that haven't been rechecked in N years, and surface the citation in
 the rationale panel. The highest-value idea on this list for long-term accuracy.
 
-## 4. Even out option lengths
-
-The correct option is the longest in about 82% of multiple-choice questions.
-Shuffling removed the "always pick B" shortcut; this is the one that remains,
-and it needs content editing, not code.
-
-## 5. Real adaptive testing
+## 4. Real adaptive testing
 
 Needs a difficulty rating per question, which the bank doesn't have yet. Until
 then the exam mode is labelled a simulation, not CAT.
