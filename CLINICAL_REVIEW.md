@@ -90,11 +90,13 @@ warrants evaluation, but it is no longer the diagnostic threshold.
 
 ## December 2026 — Full answer-key audit (awaiting clinician sign-off)
 
-1,221 of the 1,800 original questions were answered again without sight of the key,
-and each disagreement was researched. The other 579 had only their option wording
-reworked, with the key in view; their blind check is still to come. This was done **with AI help, and no
-nurse has signed it off yet**. Many citations came from a search summary or from
-general knowledge and were not opened at the source.
+All 1,800 original questions were audited. Multiple-choice and select-all questions
+were answered again without sight of the key, and each disagreement was researched;
+grid and bow-tie questions were checked with the key in view. Nearly every key sat at the same position in the source
+file, which can make a blind check look better than it is, so 193 of them (from q1454
+on) were answered once more with the options shuffled; all 193 matched. The review was
+done **with AI help, and no nurse has signed it off yet**. Many citations came from a
+search summary or from general knowledge and were not opened at the source.
 
 [`CLINICAL_CHECK.md`](CLINICAL_CHECK.md) lists every question whose meaning
 changed, old answer beside new. **A clinician should read its first table before
@@ -122,6 +124,7 @@ held, and wording or chart details changed in 29.
 | Urate-lowering drugs | May start during a gout flare (ACR, 2020) | q501, q865, q1063 |
 | Headache after lumbar puncture | Lying flat does not prevent it (Cochrane, 2016) | q769, q990, q1590 |
 | Latent TB | Short rifamycin courses first (CDC/NTCA, 2020) | q844, q1049, q1504 |
+| Thiamine and glucose | Give together, but never delay dextrose for low blood sugar | q71, q194, q289, q803, q1078, q1109 |
 | Severe high blood pressure | "Hypertensive urgency" is retired (AHA/ACC, 2025) | q1479, q1699 |
 
 ### Still unsettled
