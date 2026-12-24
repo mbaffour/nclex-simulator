@@ -90,8 +90,9 @@ warrants evaluation, but it is no longer the diagnostic threshold.
 
 ## December 2026 — Full answer-key audit (awaiting clinician sign-off)
 
-Every one of the 1,800 original questions was answered again without sight of the
-key, and each disagreement was researched. This was done **with AI help, and no
+1,221 of the 1,800 original questions were answered again without sight of the key,
+and each disagreement was researched. The other 579 had only their option wording
+reworked, with the key in view; their blind check is still to come. This was done **with AI help, and no
 nurse has signed it off yet**. Many citations came from a search summary or from
 general knowledge and were not opened at the source.
 
