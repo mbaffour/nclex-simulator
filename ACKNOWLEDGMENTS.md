@@ -12,7 +12,7 @@ This is unglamorous, genuinely difficult work. Spotting that a question is wrong
 means knowing not only the current standard but that the standard *moved* — that
 colorectal screening dropped from 50 to 45, that the AHA quietly removed
 clindamycin from dental prophylaxis, that metformin is no longer held before a
-contrast scan the way everyone was taught. A bank of 1,800 questions accumulates
+contrast scan the way everyone was taught. A bank of 2,110 questions accumulates
 this kind of drift silently, and nobody notices until a student is taught the
 wrong thing.
 
@@ -41,6 +41,15 @@ from her work.
 
 **Thank you, Mrs. Brown.** Students who will never know your name are getting
 better answers because of you.
+
+---
+
+## Icons and fonts
+
+Interface icons are from [Phosphor Icons](https://phosphoricons.com), used under
+the MIT License, Copyright (c) 2023 Phosphor Icons. Fonts are Fredoka and
+Figtree, embedded in the app under the SIL Open Font License; see
+[`FONT_LICENSES.txt`](FONT_LICENSES.txt).
 
 ---
 

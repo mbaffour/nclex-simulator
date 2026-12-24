@@ -31,14 +31,14 @@ Everything below exists to keep that from happening.
 | `tools/validate-questions.mjs` | Question-bank validator. Run before every commit. |
 | `sw.js` | Service worker. Caches the app so it works offline. |
 | `app.webmanifest` / `app-public.webmanifest` | PWA manifests — one per HTML file, differing only in `start_url`. |
-| `icons/` | App icons (180/192/512 + maskable), generated from the header logo. |
+| `icons/` | App icons (180/192/512 + maskable), the Murmur mascot on theme blue. |
 | `CLINICAL_REVIEW.md` | Log of guideline-driven answer changes, with sources. |
 | `FEATURE_IDEAS.md` | Proposed enhancements, scoped to the single-file architecture. |
 
 ### Keeping the two HTML files in sync
 
 `nclex_public.html` is not generated — it is a maintained copy. The two files
-differ **only** in the personal dedication lines, two CSS rules, and the
+differ **only** in the personal dedication lines and the
 `<link rel="manifest">` target (each file points at its own manifest so the
 installed app opens the right page). Any change to the question bank or the app
 must be applied to both.
@@ -46,7 +46,7 @@ must be applied to both.
 The quickest way to confirm you haven't drifted:
 
 ```bash
-# Should show only dedication text and the two known CSS differences
+# Should show only dedication text and the manifest link
 diff <(sed 's/Peyton//g' nclex_simulator.html) <(sed 's/Peyton//g' nclex_public.html)
 ```
 
@@ -136,14 +136,16 @@ on that, so keep the formatting.
 
 ```js
 {
-  id: 1801,                    // unique integer across the whole bank
+  id: 2111,                    // unique integer across the whole bank
   domain: "pharmacology",      // one of the eight domain keys below
-  type: "mcq",                 // mcq | sata | ngn_matrix | ngn_bowties
+  type: "mcq",                 // mcq | sata | calc | order | cloze | highlight | ngn_matrix | ngn_bowties
   ngn: true,                   // optional; marks the item as Next Gen format
   stem: "A nurse is caring for…",
-  rationale: "Option C is correct because…",
+  rationale: "Epinephrine comes first because…",   // never by letter: options are shuffled
   tip: "NCLEX tip: …",         // short, high-yield takeaway
   tags: ["metformin", "contrast", "lactic acidosis"],
+  source: "ACR Manual on Contrast Media, 2024",   // expected on new items; shown under the rationale
+  caseData: { … },             // optional chart, see "Charts and case studies"
 }
 ```
 
@@ -168,6 +170,12 @@ screen.)
 }
 ```
 
+**Don't let length give the answer away.** The bank used to have the correct
+answer as the longest option in 82% of questions, because the explanation was
+written into it. Keep explanations in the rationale. Write four options that
+match in grammar, detail and length; the validator reports how often the key is
+the longest, and about 25% is what chance would give.
+
 ### `sata` — select all that apply
 
 ```js
@@ -182,6 +190,54 @@ screen.)
 If the stem says "select all that apply", the type must be `sata`. A SATA
 question typed `mcq` renders as radio buttons and can never be answered
 correctly — three questions in the bank had exactly this fault.
+
+Add `pick: 3` when the item says how many to choose ("Which 3 findings…"). The
+app then prints "Select 3", refuses a fourth pick, and scores without a penalty.
+
+### `calc` — dosage calculation
+
+```js
+{
+  …shared…,
+  type: "calc",
+  answer: 12.5, unit: "mL/hr", rounding: "Round to the nearest tenth.",
+  solution: ["25,000 units ÷ 250 mL = 100 units/mL", "1,250 ÷ 100 = 12.5 mL/hr"],
+  tolerance: 0,                // optional
+}
+```
+
+### `order` — ordered response
+
+`options` in a scrambled order, `correct` listing every index in the right
+sequence. Only use it when a standard fixes the order.
+
+### `cloze` — drop-down
+
+```js
+text: "The client is at risk for {0} as shown by {1}.",
+blanks: [{ options: ["sepsis", "stroke", "ileus"], correct: 0 }, …],
+```
+
+### `highlight` — highlight text
+
+```js
+passage: ["0900: ", { t: "Skin mottled", c: true }, ". ", { t: "Bowel sounds present" }, "."],
+```
+
+Every object can be tapped; `c: true` marks the ones that should be.
+
+### Charts and case studies
+
+`caseData` adds a chart beside the question. Tabs: `notes`, `history`, `vitals`,
+`labs`, `orders`, `meds`. Separate lines with `\n`. A tab whose every line contains
+` | ` is drawn as a table with the first line as its header.
+
+A case study is six consecutive questions sharing `caseId` and `caseTitle`, with
+`caseStep` 1 to 6 following the NCSBN Clinical Judgment Measurement Model:
+recognize cues, analyze cues, prioritize hypotheses, generate solutions, take
+action, evaluate outcomes. Each step carries the whole chart as it stands at that
+moment, so a single step still works on its own in the review queue. The app
+marks what is new since the last step.
 
 ### `ngn_matrix` — matrix grid
 
@@ -222,7 +278,19 @@ and action-needing is contradictory, and the validator warns about it.
 
 ### `ngn_bowties` — bow-tie clinical judgment
 
-Two shapes, both normalised by `bowtieModel()`. The NGN-style shape:
+Use the exam's own layout for new items: one condition of four, two actions and
+two parameters of five. The wrong actions and parameters should fit the wrong
+conditions.
+
+```js
+bowtie: {
+  conditions: [4 strings], correctCondition: 0,
+  actions: [5 strings], correctActions: [1, 3],
+  parameters: [5 strings], correctParameters: [0, 4],
+}
+```
+
+Two older shapes are still read, all normalised by `bowtieModel()`:
 
 ```js
 {
@@ -253,6 +321,33 @@ bowtie: {
 
 ---
 
+### Look and themes
+
+- **Colours are tokens.** Every themed colour comes from the CSS variables at the
+  top of the file. To add a theme, add a `[data-theme="…"]` block, an entry in
+  `THEMES`, a hero backdrop in `SCENES` and an outfit in `OUTFITS`. Text needs
+  4.5:1 contrast on its background in every theme, and charts need 3:1.
+- **Icons, not emoji.** Use `ic('name')`; paths live in `ICONS` and come from
+  Phosphor Icons (MIT). Emoji look different on every device.
+- **Never rely on colour alone.** Right and wrong always carry an icon or word too.
+- **Sound is off by default** and, like haptics, never the only feedback.
+- `nclexTheme`, `nclexSound` and `nclexHaptics` hold device settings. They are not
+  part of the progress export.
+
+### Option order
+
+Options are shuffled at display time by `optionOrder()`, because about 79% of
+the bank's multiple-choice keys were written at position B. Stored answers and
+`correct` always use the original index. **Don't refer to options by letter in a
+rationale or tip** ("Option C is wrong because…"): describe the option instead.
+Questions that do use letters are detected and left unshuffled.
+
+Shuffling fixes position, not length. The correct option used to be the longest in
+82% of multiple-choice questions, which test-wise students spot; it is now 20%.
+Keep all options in a question to a similar length.
+
+---
+
 ## Writing a good question
 
 The structural rules above keep the app working. These keep the question worth
@@ -280,8 +375,8 @@ answering.
 ## Changing the app
 
 - **No dependencies and no build step.** Everything ships in the one HTML file.
-  The only external resources are Google Fonts, and the page must still work when
-  those fail to load.
+  Fonts and icons are embedded, so the page makes no network requests at all.
+  Keep it that way.
 - **Keep new features additive.** The progress tracker persists to
   `localStorage` under `nclexProgress` and exports as JSON. Prefer deriving new
   state from what is already stored — the gamification layer adds no keys at all,
@@ -347,9 +442,15 @@ study — not to farm engagement.
   adding anything that moves.
 - **Losing a streak should point at the learning, not scold.** The message when a
   combo breaks tells the student to read the rationale. Keep that tone.
-- **Prefer derived state.** Ranks, streaks and badges are computed from
-  `progressData`, which is why old exports still work. `bestCombo` on a session
-  record is the only field the reward layer adds, and it degrades to `0`.
+- **Prefer derived state.** Ranks, streaks, quests, badges and metrics are
+  computed from `progressData`, which is why old exports still work. The stored
+  extras are all optional: `bestCombo`, `secs`, `fixed` and `ngn` on a session,
+  `box` on a question's history, and the top-level `bookmarks` list.
+- **Never leak correctness in exam mode.** With feedback off, nothing may hint
+  at right or wrong before the results screen: no colour, toast, combo or
+  vibration. Gate it on `canReveal()`.
+- **Dates are local.** Use `localDate()`, not `toISOString()`, or evening study
+  lands on the wrong day.
 
 ---
 
@@ -362,7 +463,7 @@ The simulator is a PWA. Three rules keep it from becoming a maintenance problem:
   `https:` or `localhost`, and a failed registration is swallowed — the app must
   never depend on the worker existing.
 - **Bump `CACHE` in `sw.js` when you change cached assets.** The name
-  (`nclex-pro-v1`) is the cache-busting key; the `activate` handler deletes every
+  (`nclex-pro-v3`) is the cache-busting key; the `activate` handler deletes every
   cache that doesn't match. `initServiceWorker()` precaches against the same
   literal name, so the two must be changed together.
 - **The fetch strategy is stale-while-revalidate.** Users get the cached copy

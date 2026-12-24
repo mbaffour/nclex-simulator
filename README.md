@@ -2,9 +2,9 @@
 
 > *"Nurses don't get coffee breaks. Coffee gets nurse breaks."*
 
-A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features adaptive testing, instant built-in rationales, all 8 clinical domains, and every NGN question format.
+A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features instant built-in rationales, spaced review of the questions you miss, full-length exam simulations with unfolding case studies, all 8 clinical domains, and matrix and bow-tie Next Gen items.
 
-**Built for Peyton — soon-to-be ICU nurse extraordinaire. You've got this. 💙**
+**Built for Peyton, who passed and is now an ICU nurse. You did it. 💙**
 
 ---
 
@@ -12,20 +12,26 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 
 | Feature | Details |
 |---|---|
-| **Practice Modes** | Practice (tutor), CAT Simulation, Next Gen NCLEX, Rapid Review |
-| **Question Types** | MCQ, SATA, NGN Matrix Grid, NGN Bow-tie Clinical Judgment |
+| **Practice Modes** | Practice (tutor), Exam Simulation, Next Gen NCLEX, Rapid Review |
+| **Question Types** | Multiple choice, select all that apply, dosage calculation, ordered response, drop-down, highlight, matrix, bow-tie, and six-step case studies |
 | **Clinical Domains** | All 8 NCLEX domains covered |
 | **Clinical Rationales** | Built-in expert rationale and clinical insight per question |
-| **Adaptive CAT** | Mirrors real NCLEX adaptive difficulty (75–145 Qs) |
-| **Timed Mode** | 1 minute per question to simulate exam pressure |
+| **Exam Simulation** | 85 or 150 questions with three case studies, mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Not adaptive |
+| **Review Queue** | Missed questions come back at growing intervals until you know them |
+| **Resume** | Close the tab mid-session and pick up where you left off |
+| **Keyboard** | `1`–`6` choose, `Enter` submit/next, `F` flag, `←` `→` move |
+| **Clock** | Optional on-screen timer; average pace is tracked in your metrics |
 | **Score Breakdown** | Domain-level performance tracking with visual charts |
 | **Ranks & XP** | 10 nursing-career ranks, earned by answering — accuracy counts for more than volume |
 | **Study Streaks** | Consecutive-day tracking, so showing up daily is worth something |
-| **Badges** | 17 unlockable badges, with progress bars showing how close you are |
+| **Daily Quests** | Three small goals a day, never based on speed |
+| **Badges** | 19 unlockable badges, with progress bars showing how close you are |
 | **Live Combos** | Consecutive-correct counter during a session, with milestone feedback |
 | **Haptics** | Vibration feedback for answers, milestones and unlocks (Android; toggleable) |
-| **Daily Goal** | A 20-question target that keeps your streak alive |
 | **Focus Practice** | Tap your weakest domain to start a session in it |
+| **Themes** | Eight scrub-inspired themes, five light and three dark. Murmur the mascot changes outfit to match |
+| **Sounds** | Optional short tones for answers and milestones, off by default |
+| **Domain Stars** | Up to three stars per domain, for right answers and accuracy together |
 | **Zero Setup** | Single HTML file — open in any browser, no install needed |
 
 ---
@@ -76,9 +82,9 @@ keeps working exactly as before.
 > iOS clears script-writeable storage for *websites* that go unused for 7 days.
 > Apple exempts installed home-screen apps from that, which is a good reason to
 > install rather than bookmark — but the exemption isn't a cast-iron guarantee,
-> and iOS treats the installed app and Safari as separate storage. **Use the
-> `💾 Save` button to export your progress JSON now and then.** That file is
-> yours, it survives anything, and `📂 Load` brings it straight back.
+> and iOS treats the installed app and Safari as separate storage. Use the
+> **Save backup** button on the You tab to export your progress JSON now and then. That file is
+> yours, it survives anything, and **Load backup** brings it straight back.
 
 ---
 
@@ -87,11 +93,11 @@ keeps working exactly as before.
 ### 📖 Practice Mode
 Study with instant feedback after each question. Rationale, NCLEX tip, and built-in clinical insight shown immediately. Best for learning new material.
 
-### 🎯 CAT Simulation
-Mirrors the real NCLEX Computerized Adaptive Test. Difficulty adjusts to your performance across 75–145 questions. Closest thing to the real deal.
+### 🎯 Exam Simulation
+85 or 150 questions, the real exam's shortest and longest lengths, with up to five hours on the clock. Every exam has three case studies and a mix of all question formats, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, no feedback until the end, and an on-screen calculator throughout. Results show your score both ways: all-or-nothing, and with the partial credit the NCLEX gives. The real NCLEX also adapts its difficulty to you; this simulation does not.
 
 ### 🧠 Next Gen NCLEX (NGN)
-Focused practice on the NGN item types in the bank: Matrix Grid and Bow-tie Clinical Judgment, built on unfolding client-chart case data. The 2023+ NCLEX format.
+16 unfolding case studies, each one client, six linked questions and a chart that keeps changing, plus stand-alone bow-tie, matrix, drop-down and highlight items. The 2023+ NCLEX format.
 
 ### ⚡ Rapid Review
 High-yield 25-question sprint. Perfect for daily warmup or that final week grind.
@@ -100,12 +106,12 @@ High-yield 25-question sprint. Perfect for daily warmup or that final week grind
 
 ## 🎮 Ranks, Streaks & Badges
 
-Grinding 1,800 questions is a slog. So the simulator keeps score of more than
+Grinding 2,110 questions is a slog. So the simulator keeps score of more than
 your percentage.
 
-**Ranks.** You climb ten ranks as you study, from 📖 *Pre-Nursing* up through
-💉 *Clinical Rotation*, 🎓 *NCLEX Candidate*, 🚑 *ICU RN*, and finally
-👑 *Nurse Preceptor*. The XP bar on your progress dashboard shows exactly how far
+**Ranks.** You climb ten ranks as you study, from *Pre-Nursing* up through
+*Clinical Rotation*, *NCLEX Candidate*, *ICU RN*, and finally
+*Nurse Preceptor*. The Rewards tab shows your career path and exactly how far
 the next one is.
 
 **XP rewards the right things.** A correct answer is worth five times a wrong
@@ -113,32 +119,39 @@ one, every study day pays out, and each badge is worth a chunk. Steady daily
 practice will out-earn a single panicked cram session — which is also how you
 actually pass.
 
-**Streaks.** Your current and best consecutive-day streaks sit at the top of the
-dashboard, and the flame shows in the header. Study today or yesterday and the
+**Streaks.** Your current and best consecutive-day streaks are on the
+Rewards tab, and the current one is at the top of Home. Study today or yesterday and the
 streak lives; skip two days and it resets. (Your best streak is kept forever.)
 
 **Live streaks while you study.** Answer correctly and a combo counter appears in
-the exam header — ⚡ at 3, 🔥 from 10 up — with milestone messages as you climb.
+the exam header, turning gold from 10 up, with milestone messages as you climb.
 It counts *consecutive correct answers only*, never speed; nothing here is timed,
 because rushing to protect a combo is exactly the habit you don't want going into
-the exam. Break the streak and it tells you plainly to go read the rationale.
+the exam. Miss one and it simply starts over.
 
 **Haptics.** Distinct vibration patterns for a correct answer, a wrong one, a
 combo milestone, a badge unlock and a rank-up, so the feedback registers without
-you looking. Toggle it from the header (`📳 Haptics on`); the setting sticks.
+you looking. Toggle it on the You tab; the setting sticks.
 Web vibration works on Android browsers — iOS Safari doesn't implement it at all,
-and the button says so honestly rather than pretending. Haptics are never the
+so the switch is hidden there. Haptics are never the
 only feedback for anything.
 
-**A daily goal.** 20 questions — roughly a fifteen-minute sitting, small enough to
-manage on a clinical day. The ring at the top of your dashboard shows where you
-are, and hitting it is what keeps the streak alive.
+**Daily quests.** Three a day: answer 20 questions, plus two that rotate, such as
+covering four domains or fixing three questions you missed before. Each is worth
+30 XP. None of them rewards speed. Any session at all keeps your day streak
+alive; the quests are extra.
 
-**Tap your weakest domain to practise it.** The *Focus Areas* panel already knew
-where you were struggling; now each row is a button that starts a session in that
-domain. That's the part that actually moves your score.
+**The review queue.** Miss a question and it is due again straight away. Get it
+right and it comes back after 1, 3, 7 and then 16 days before it leaves the
+queue. Miss it again and it starts over.
 
-**17 badges** to collect, including:
+**Metrics that tell you what to do next.** The Stats tab shows recent
+accuracy against the stretch before it, accuracy weighted roughly like the test
+plan, a trend by study day, a 12-week activity map, and every domain ranked
+weakest first. Tap a domain to practice it. Domains with fewer than 10 answers
+are marked as early data rather than judged.
+
+**19 badges** to collect, including:
 
 | | | |
 |---|---|---|
@@ -146,7 +159,7 @@ domain. That's the part that actually moves your score.
 | 🧭 **Full Sweep** — practice all 8 domains | 🎯 **Flawless** — 100% on a session of 10+ | 🔬 **Sharp Practice** — hold 80%+ over 200 questions |
 | 🔥 **On a Roll** — 3 days running | 🗓️ **Thirty Days** — 30 days running | 🧠 **Domain Specialist** — 80%+ in a domain |
 | 🌐 **Polymath** — master 4 domains | ⏱️ **Marathoner** — a 75+ question session | 📈 **Comeback** — follow a rough session with an 80%+ one |
-| ⚡ **Combo Master** — 15 correct in a row | | |
+| ⚡ **Combo Master** — 15 correct in a row | 🔁 **Second Look** — fix 25 questions you once missed | 📜 **Quest Log** — complete 15 daily quests |
 
 Locked badges show how close you are — `225 / 500` beats a grey square.
 
@@ -169,7 +182,7 @@ This simulator includes rotating nursing humor because if you're not laughing, y
 - **Vanilla HTML/CSS/JS** — zero dependencies, zero build step
 - **Progressive Web App** — installable, works fully offline via a service worker
 - **Built-in clinical rationales** — curated insight bundled with each question
-- **Google Fonts** — Fraunces + DM Sans
+- **Embedded fonts** — Fredoka and Figtree, so nothing is fetched from anywhere
 - **CSS Grid & Flexbox** — responsive layout
 - **CSS Custom Properties** — full theming system
 
@@ -179,17 +192,17 @@ This simulator includes rotating nursing humor because if you're not laughing, y
 
 Want to add questions, or found one that's wrong? Please read
 **[CONTRIBUTING.md](CONTRIBUTING.md)** — it covers the full question schema for
-all four question types, the clinical accuracy policy, and what makes an error
+every question type, the clinical accuracy policy, and what makes an error
 report actionable.
 
 The short version:
 
 ```js
 {
-  id: 1801,
+  id: 2111,
   domain: "pharmacology",      // management | safety | health | psychosocial
                                // basic | pharmacology | reduction | physio
-  type: "mcq",                 // mcq | sata | ngn_matrix | ngn_bowties
+  type: "mcq",                 // mcq | sata | calc | order | cloze | highlight | ngn_matrix | ngn_bowties
   stem: "A nurse is caring for...",
   options: ["A. ...", "B. ...", "C. ...", "D. ..."],
   correct: 2,                  // index for mcq, array of indices for sata
@@ -215,7 +228,9 @@ the question `id`, what it should say, and the guideline with its year. You don'
 need to write the patch — the sourcing is the hard part, and it's the most
 valuable thing you can contribute.
 
-Corrections are logged in **[CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)** and
+Questions waiting for a clinician's eye are in
+**[CLINICAL_CHECK.md](CLINICAL_CHECK.md)**. Corrections are logged in
+**[CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)** and
 contributors are credited in **[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)**.
 
 ---
@@ -239,7 +254,7 @@ better because of her. Details in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
 This was built by someone who watched a nursing student grind through clinicals, pharmacology, care plans, and enough pathophysiology to make anyone's head spin — and still show up with a smile.
 
-Peyton, you are going to be an **incredible** ICU nurse. The patients who get you are lucky. Now go pass that NCLEX. 🏥
+Peyton, you did it. You are an **incredible** ICU nurse, and the patients who get you are lucky. 💙
 
 ---
 
