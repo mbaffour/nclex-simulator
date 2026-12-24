@@ -31,14 +31,14 @@ Everything below exists to keep that from happening.
 | `tools/validate-questions.mjs` | Question-bank validator. Run before every commit. |
 | `sw.js` | Service worker. Caches the app so it works offline. |
 | `app.webmanifest` / `app-public.webmanifest` | PWA manifests — one per HTML file, differing only in `start_url`. |
-| `icons/` | App icons (180/192/512 + maskable), generated from the header logo. |
+| `icons/` | App icons (180/192/512 + maskable), the Murmur mascot on theme blue. |
 | `CLINICAL_REVIEW.md` | Log of guideline-driven answer changes, with sources. |
 | `FEATURE_IDEAS.md` | Proposed enhancements, scoped to the single-file architecture. |
 
 ### Keeping the two HTML files in sync
 
 `nclex_public.html` is not generated — it is a maintained copy. The two files
-differ **only** in the personal dedication lines, two CSS rules, and the
+differ **only** in the personal dedication lines and the
 `<link rel="manifest">` target (each file points at its own manifest so the
 installed app opens the right page). Any change to the question bank or the app
 must be applied to both.
@@ -46,7 +46,7 @@ must be applied to both.
 The quickest way to confirm you haven't drifted:
 
 ```bash
-# Should show only dedication text and the two known CSS differences
+# Should show only dedication text and the manifest link
 diff <(sed 's/Peyton//g' nclex_simulator.html) <(sed 's/Peyton//g' nclex_public.html)
 ```
 
@@ -253,6 +253,19 @@ bowtie: {
 
 ---
 
+### Look and themes
+
+- **Colours are tokens.** Every themed colour comes from the CSS variables at the
+  top of the file. To add a theme, add a `[data-theme="…"]` block, an entry in
+  `THEMES`, a hero backdrop in `SCENES` and an outfit in `OUTFITS`. Text needs
+  4.5:1 contrast on its background in every theme, and charts need 3:1.
+- **Icons, not emoji.** Use `ic('name')`; paths live in `ICONS` and come from
+  Phosphor Icons (MIT). Emoji look different on every device.
+- **Never rely on colour alone.** Right and wrong always carry an icon or word too.
+- **Sound is off by default** and, like haptics, never the only feedback.
+- `nclexTheme`, `nclexSound` and `nclexHaptics` hold device settings. They are not
+  part of the progress export.
+
 ### Option order
 
 Options are shuffled at display time by `optionOrder()`, because about 79% of
@@ -382,7 +395,7 @@ The simulator is a PWA. Three rules keep it from becoming a maintenance problem:
   `https:` or `localhost`, and a failed registration is swallowed — the app must
   never depend on the worker existing.
 - **Bump `CACHE` in `sw.js` when you change cached assets.** The name
-  (`nclex-pro-v2`) is the cache-busting key; the `activate` handler deletes every
+  (`nclex-pro-v3`) is the cache-busting key; the `activate` handler deletes every
   cache that doesn't match. `initServiceWorker()` precaches against the same
   literal name, so the two must be changed together.
 - **The fetch strategy is stale-while-revalidate.** Users get the cached copy

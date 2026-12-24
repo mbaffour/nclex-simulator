@@ -10,7 +10,7 @@
  * (fast, and works offline), then refresh the cache in the background so the
  * next launch picks up any update. Nothing here ever blocks on the network.
  */
-const CACHE = 'nclex-pro-v2';
+const CACHE = 'nclex-pro-v3';
 
 // Cross-origin hosts worth caching. Google Fonts responses are opaque, which
 // is fine for a cache hit — the page also declares a full fallback stack, so

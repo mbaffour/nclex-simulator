@@ -3,316 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Introducing NCLEX Pro Simulator — Built for Future Nurses</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>NCLEX Pro: free NCLEX-RN practice that feels like a game</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #0a1628;
-    --navy-mid: #112240;
-    --teal: #00c9a7;
-    --gold: #f7c948;
-    --red: #ff6b6b;
-    --green: #43e97b;
-    --sky: #64dfdf;
-    --white: #f0f4ff;
-    --muted: #8899b4;
-    --card: #141f35;
-    --border: rgba(100,180,255,0.12);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
-  body {
-    background: var(--navy);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    width: 100%;
-  }
-  .bg-grid {
-    position: fixed; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-    pointer-events: none;
-  }
-  .bg-glow {
-    position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
-    width: min(900px, 250vw); height: 500px;
-    background: radial-gradient(ellipse, rgba(0,201,167,0.12) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-  }
-
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 48px; border-bottom: 1px solid var(--border);
-    background: rgba(10,22,40,0.85); backdrop-filter: blur(12px);
-  }
-  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo-icon {
-    width: 36px; height: 36px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--teal), var(--sky));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 700; color: var(--navy);
-    font-family: 'Fraunces', serif;
-  }
-  .nav-logo-text { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--white); }
-  .nav-cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 22px; border-radius: 10px; border: none;
-    background: linear-gradient(135deg, var(--teal), var(--sky));
-    color: var(--navy); font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem; font-weight: 600; text-decoration: none;
-    transition: all 0.2s; cursor: pointer;
-  }
-  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,201,167,0.35); }
-
-  /* HERO */
-  .hero {
-    position: relative; z-index: 1;
-    text-align: center; padding: 100px 24px 80px;
-    max-width: 860px; margin: 0 auto;
-  }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(0,201,167,0.1); border: 1px solid rgba(0,201,167,0.3);
-    color: var(--teal); padding: 6px 18px; border-radius: 50px;
-    font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
-    margin-bottom: 28px;
-  }
-  .hero-title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(2.2rem, 5.5vw, 4rem);
-    font-weight: 700; line-height: 1.1; letter-spacing: -1px;
-    margin-bottom: 22px;
-  }
-  .hero-title .accent { color: var(--teal); }
-  .hero-subtitle {
-    font-size: 1.1rem; color: var(--muted); line-height: 1.75;
-    max-width: 620px; margin: 0 auto 40px;
-  }
-  .hero-dedication {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(247,201,72,0.06));
-    border: 1px solid rgba(255,150,150,0.3);
-    border-radius: 50px; padding: 10px 24px;
-    font-size: 0.88rem; color: #ffb8b8; margin-top: 16px;
-  }
-  .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 36px; border-radius: 12px; border: none;
-    background: linear-gradient(135deg, var(--teal), var(--sky));
-    color: var(--navy); font-family: 'DM Sans', sans-serif;
-    font-size: 1rem; font-weight: 600; text-decoration: none;
-    transition: all 0.2s; box-shadow: 0 4px 20px rgba(0,201,167,0.3);
-  }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,201,167,0.45); }
-  .btn-secondary {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 32px; border-radius: 12px;
-    border: 1px solid var(--border); color: var(--muted);
-    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
-    text-decoration: none; transition: all 0.2s; background: var(--card);
-  }
-  .btn-secondary:hover { border-color: var(--teal); color: var(--white); }
-
-  /* DIVIDER */
-  .divider { height: 1px; background: var(--border); max-width: 800px; margin: 0 auto; }
-
-  /* ARTICLE BODY */
-  article {
-    position: relative; z-index: 1;
-    max-width: 720px; margin: 0 auto;
-    padding: 60px 24px 100px;
-    font-size: 1.05rem; line-height: 1.85; color: #b8cce0;
-  }
-  article h2 {
-    font-family: 'Fraunces', serif; font-size: 1.75rem;
-    color: var(--white); margin: 52px 0 16px; letter-spacing: -0.5px;
-  }
-  article h3 {
-    font-family: 'Fraunces', serif; font-size: 1.25rem;
-    color: var(--white); margin: 36px 0 12px;
-  }
-  article p { margin-bottom: 20px; }
-  article strong { color: var(--white); }
-  article em { color: var(--gold); font-style: normal; }
-  article a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
-  article ul { margin: 16px 0 20px 24px; }
-  article li { margin-bottom: 10px; }
-
-  .callout {
-    background: var(--card); border: 1px solid var(--border);
-    border-left: 3px solid var(--teal);
-    border-radius: 0 12px 12px 0;
-    padding: 20px 24px; margin: 28px 0;
-    font-size: 0.95rem; color: #b8cce0; line-height: 1.75;
-  }
-  .callout .callout-label {
-    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px;
-    color: var(--teal); margin-bottom: 8px;
-  }
-
-  .meme-card {
-    background: rgba(0,201,167,0.04); border: 1px solid rgba(0,201,167,0.15);
-    border-radius: 14px; padding: 24px 28px;
-    margin: 28px 0; text-align: center;
-  }
-  .meme-card .emoji { font-size: 2.2rem; display: block; margin-bottom: 12px; }
-  .meme-card .text { font-size: 1rem; font-style: italic; color: var(--muted); line-height: 1.7; }
-
-  .feature-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; margin: 28px 0;
-  }
-  .feature-item {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px 22px;
-  }
-  .feature-item .icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
-  .feature-item .title { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--white); margin-bottom: 6px; }
-  .feature-item .desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-
-  .big-cta {
-    background: linear-gradient(135deg, rgba(0,201,167,0.08), rgba(100,223,223,0.05));
-    border: 1px solid rgba(0,201,167,0.2);
-    border-radius: 16px; padding: 48px 40px; text-align: center;
-    margin: 60px 0 0;
-  }
-  .big-cta h2 { font-family: 'Fraunces', serif; font-size: 2rem; color: var(--white); margin-bottom: 12px; }
-  .big-cta p { color: var(--muted); margin-bottom: 32px; font-size: 1rem; }
-
-  /* FOOTER */
-  footer {
-    position: relative; z-index: 1;
-    border-top: 1px solid var(--border);
-    padding: 28px 48px; text-align: center;
-    font-size: 0.8rem; color: var(--muted);
-    background: rgba(10,22,40,0.6);
-  }
-  footer .heart { color: var(--red); }
-  .stats-bar {
-    position: relative; z-index: 1;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
-    max-width: 860px; margin: 0 auto 0;
-    border: 1px solid var(--border); border-radius: 16px;
-    background: var(--card); overflow: hidden;
-  }
-  .stat-block {
-    flex: 1; min-width: 130px;
-    padding: 28px 20px; text-align: center;
-    border-right: 1px solid var(--border);
-  }
-  .stat-block:last-child { border-right: none; }
-  .stat-block .num {
-    font-family: 'Fraunces', serif; font-size: 2.2rem;
-    color: var(--teal); line-height: 1;
-  }
-  .stat-block .lbl {
-    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.2px;
-    color: var(--muted); margin-top: 6px;
-  }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-  .hero { animation: fadeUp 0.7s ease both; }
-
-  @media (max-width: 640px) {
-    /* Nav */
-    nav { padding: 12px 16px; gap: 8px; }
-    .nav-logo { gap: 8px; }
-    .nav-logo-icon { width: 30px; height: 30px; font-size: 14px; border-radius: 7px; flex-shrink: 0; }
-    .nav-logo-text { font-size: 0.88rem; white-space: nowrap; }
-    .nav-cta { padding: 8px 12px; font-size: 0.78rem; gap: 4px; white-space: nowrap; }
-
-    /* Hero */
-    .hero { padding: 60px 18px 48px; }
-    .hero-title { font-size: clamp(1.9rem, 8vw, 2.6rem); letter-spacing: -0.5px; }
-    .hero-subtitle { font-size: 0.97rem; margin-bottom: 28px; }
-    .hero-dedication { font-size: 0.78rem; padding: 8px 16px; text-align: center; }
-    .cta-group { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 28px; }
-    .btn-primary, .btn-secondary { justify-content: center; padding: 14px 24px; font-size: 0.95rem; }
-
-    /* Stats bar */
-    .stats-bar {
-      grid-template-columns: repeat(2, 1fr);
-      display: grid;
-      border-radius: 12px;
-      margin: 0 18px;
-    }
-    .stat-block {
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-      padding: 20px 12px;
-      min-width: unset;
-    }
-    .stat-block:nth-child(odd) { border-right: 1px solid var(--border); }
-    .stat-block:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      border-right: none;
-    }
-    .stat-block .num { font-size: 1.7rem; }
-
-    /* Article */
-    article { padding: 40px 18px 60px; font-size: 0.97rem; }
-    article h2 { font-size: 1.45rem; margin: 40px 0 14px; }
-    article h3 { font-size: 1.1rem; }
-
-    /* Feature grid */
-    .feature-grid { grid-template-columns: 1fr; gap: 12px; }
-    .feature-item { padding: 16px 18px; }
-
-    /* Callout */
-    .callout { padding: 16px 18px; }
-
-    /* Big CTA */
-    .big-cta { padding: 32px 20px; }
-    .big-cta h2 { font-size: 1.5rem; }
-
-    /* Footer */
-    footer { padding: 24px 18px; font-size: 0.75rem; line-height: 1.8; }
-
-    /* Divider */
-    .divider { margin-top: 32px !important; }
-  }
+  :root { --bg:#EEF2FC; --surface:#fff; --line:#D3DDF3; --text:#1B2547; --soft:#58648A; --primary:#3F6AE0; --edge:#2B4CB0; --tint:#DFE8FF; --ink:#2F55C4; --gold:#FFC233; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Figtree', ui-rounded, system-ui, sans-serif; line-height:1.65; overflow-x:hidden; }
+  h1, h2, .num, .nav-logo, .title { font-family:'Fredoka', ui-rounded, system-ui, sans-serif; font-weight:600; line-height:1.15; }
+  nav { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 32px; background:var(--surface); border-bottom:2px solid var(--line); }
+  .nav-logo { display:flex; align-items:center; gap:10px; font-size:1.25rem; color:var(--text); text-decoration:none; } .nav-logo img { width:40px; height:40px; border-radius:11px; }
+  .btn { display:inline-block; background:var(--primary); color:#fff; font-weight:700; text-decoration:none; text-align:center; padding:14px 26px; border-radius:16px; box-shadow:0 4px 0 var(--edge); }
+  .btn:hover { filter:brightness(1.06); } .btn:active { transform:translateY(4px); box-shadow:none; } .btn.plain { background:var(--surface); color:var(--text); box-shadow:0 4px 0 rgba(0,0,0,0.25); } .btn.small { padding:9px 18px; font-size:0.92rem; }
+  .hero { background:var(--primary); color:#fff; padding:64px 24px 76px; } .hero-in { max-width:940px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
+  .hero h1 { font-size:clamp(2.1rem, 5.4vw, 3.5rem); } .hero p { font-size:1.12rem; margin:18px 0 26px; max-width:46ch; } .hero svg { width:230px; height:230px; overflow:visible; }
+  .cta-group { display:flex; flex-wrap:wrap; gap:14px; } .hero-dedication { margin-top:24px; font-weight:600; font-size:0.95rem; }
+  .stats-bar { max-width:860px; margin:-38px auto 0; background:var(--surface); border:2px solid var(--line); border-bottom-width:6px; border-radius:22px; display:grid; grid-template-columns:repeat(4, 1fr); text-align:center; width:calc(100% - 36px); }
+  .stat-block { padding:20px 10px; } .stat-block .num { font-size:2rem; color:var(--ink); } .stat-block .lbl { font-size:0.88rem; color:var(--soft); }
+  article { max-width:720px; margin:0 auto; padding:36px 22px 80px; font-size:1.06rem; } article h2 { font-size:1.7rem; margin:44px 0 14px; } article p { margin-bottom:18px; } article ul { margin:0 0 18px 22px; } article li { margin-bottom:8px; } article a:not(.btn) { color:var(--ink); }
+  .callout, .meme-card, .feature-item { background:var(--surface); border:2px solid var(--line); border-bottom-width:5px; border-radius:20px; padding:20px 22px; } .callout, .meme-card { margin:26px 0; }
+  .callout-label { font-weight:700; color:var(--ink); margin-bottom:4px; } .meme-card { background:var(--gold); border-color:#D99A00; color:#3D2B00; text-align:center; font-weight:600; }
+  .feature-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin:24px 0; } .feature-item .title { font-size:1.12rem; margin-bottom:5px; } .feature-item .desc { font-size:0.95rem; color:var(--soft); line-height:1.55; }
+  .big-cta { background:#2B2D52; color:#fff; border-radius:28px; padding:40px 28px; text-align:center; margin-top:52px; } .big-cta h2 { margin-top:0; }
+  footer { text-align:center; color:var(--soft); font-size:0.88rem; padding:26px 22px 40px; border-top:2px solid var(--line); } footer a { color:var(--ink); }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px; } .hero :focus-visible, .big-cta :focus-visible { outline-color:#fff; }
+  @media (max-width:640px) { nav { padding:10px 16px; } .hero { padding:34px 20px 66px; } .hero-in { grid-template-columns:1fr; gap:18px; } .hero svg { width:150px; height:150px; grid-row:1; margin-top:14px; } .hero .btn { width:100%; } .stats-bar { grid-template-columns:1fr 1fr; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-glow"></div>
-
 <nav>
-  <a class="nav-logo" href="nclex_simulator.html">
-    <div class="nav-logo-icon">N</div>
-    <span class="nav-logo-text">NCLEX Pro</span>
-  </a>
-  <a class="nav-cta" href="nclex_simulator.html">🩺 Take the Practice Exam →</a>
+  <a class="nav-logo" href="nclex_simulator.html"><img src="icons/icon-192.png" alt="">NCLEX Pro</a>
+  <a class="btn small" href="nclex_simulator.html">Start practicing</a>
 </nav>
 
-<div class="hero">
-  <div class="hero-tag">✦ Product Release · March 2026</div>
-  <h1 class="hero-title">Introducing <span class="accent">NCLEX Pro Simulator</span> — Study Smarter, Pass Faster</h1>
-  <p class="hero-subtitle">A free, AI-powered NCLEX practice platform with <strong style="color:var(--teal)">1,800 practice questions</strong> across all 8 clinical domains — adaptive CAT testing, all 6 Next Gen formats, instant AI rationales, and just enough nursing humor to keep you sane during exam prep.</p>
-  <div class="hero-dedication">❤️ Built with love for Peyton — future ICU nurse &amp; total rockstar 🩺</div>
-  <div class="cta-group">
-    <a class="btn-primary" href="nclex_simulator.html">🚀 Start Practicing Now — It's Free</a>
-    <a class="btn-secondary" href="https://github.com/mbaffour/nclex-simulator">⭐ View on GitHub</a>
+<header class="hero"><div class="hero-in">
+  <div>
+    <h1>NCLEX practice you'll want to come back to</h1>
+    <p>1,800 free questions across all 8 clinical domains. Every answer is explained, and the ones you miss come back until they stick.</p>
+    <div class="cta-group">
+      <a class="btn plain" href="nclex_simulator.html">Start practicing, it's free</a>
+    </div>
+    <div class="hero-dedication">Built with love for Peyton — future ICU nurse and total rockstar</div>
   </div>
-</div>
+  <svg class="mascot cheer" width="170" height="170" viewBox="0 0 140 140" aria-hidden="true">
+    <clipPath id="blogMurmur5"><path d="M70 126C30 99 13 78 13 52C13 32 28 20 44 20C56 20 65 26 70 35C75 26 84 20 96 20C112 20 127 32 127 52C127 78 110 99 70 126Z"/></clipPath>
+    <g class="bob">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 70Q2 60 6 42M123 70Q138 60 134 42M57 116V132M83 116V132" stroke="#fff" stroke-width="18"/><path d="M70 126C30 99 13 78 13 52C13 32 28 20 44 20C56 20 65 26 70 35C75 26 84 20 96 20C112 20 127 32 127 52C127 78 110 99 70 126Z" stroke="#fff" stroke-width="11"/>
+        <path d="M17 70Q2 60 6 42M123 70Q138 60 134 42" stroke="#E94F68" stroke-width="9"/><path d="M57 112V130M83 112V130" stroke="#0F1630" stroke-width="10"/>
+      </g>
+      <path d="M70 126C30 99 13 78 13 52C13 32 28 20 44 20C56 20 65 26 70 35C75 26 84 20 96 20C112 20 127 32 127 52C127 78 110 99 70 126Z" fill="#F7687E"/>
+      <ellipse cx="38" cy="36" rx="12" ry="7" fill="#fff" opacity="0.4" transform="rotate(-32 38 36)"/>
+      <g clip-path="url(#blogMurmur5)"><path d="M0 84H52L70 104L88 84H140V140H0Z" fill="#1B2547"/>
+        <path d="M52 84L70 104L88 84" fill="none" stroke="#0F1630" stroke-width="5"/></g>
+      <path d="M45 82Q44 104 60 107M95 82V97" fill="none" stroke="#2A2F45" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="95" cy="101" r="6" fill="#DDE3F0" stroke="#2A2F45" stroke-width="3"/>
+      <ellipse cx="38" cy="68" rx="7" ry="4.5" fill="#E33F5C" opacity="0.45"/><ellipse cx="102" cy="68" rx="7" ry="4.5" fill="#E33F5C" opacity="0.45"/>
+      <g class="lid"><ellipse cx="52" cy="56" rx="6" ry="7.5" fill="#3B0D1A"/><circle cx="54" cy="53" r="2.4" fill="#fff"/><ellipse cx="88" cy="56" rx="6" ry="7.5" fill="#3B0D1A"/><circle cx="90" cy="53" r="2.4" fill="#fff"/></g><path d="M57 69H83Q81 86 70 86Q59 86 57 69Z" fill="#5A1526"/><path d="M63 80Q70 75 77 80Q74 86 70 86Q66 86 63 80Z" fill="#FF9DAE"/><path d="M76 25L80 5Q96 -3 112 5L117 25Q96 14 76 25Z" fill="#fff" stroke="#2B4CB0" stroke-width="3.5" stroke-linejoin="round"/><path d="M96 4V16M90 10H102" stroke="#E33F5C" stroke-width="4.5" stroke-linecap="round"/>
+    </g></svg>
+</div></header>
 
 <div class="stats-bar">
-  <div class="stat-block"><div class="num">1,800</div><div class="lbl">Practice Questions</div></div>
-  <div class="stat-block"><div class="num">8</div><div class="lbl">Clinical Domains</div></div>
-  <div class="stat-block"><div class="num">6</div><div class="lbl">NGN Item Types</div></div>
-  <div class="stat-block"><div class="num">4</div><div class="lbl">Study Modes</div></div>
-  <div class="stat-block"><div class="num">CAT</div><div class="lbl">Adaptive Testing</div></div>
-  <div class="stat-block"><div class="num">AI</div><div class="lbl">Powered Rationales</div></div>
-  <div class="stat-block"><div class="num">💾</div><div class="lbl">Progress Tracking</div></div>
+  <div class="stat-block"><div class="num">1,800</div><div class="lbl">questions</div></div>
+  <div class="stat-block"><div class="num">8</div><div class="lbl">clinical domains</div></div>
+  <div class="stat-block"><div class="num">19</div><div class="lbl">badges to earn</div></div>
+  <div class="stat-block"><div class="num">$0</div><div class="lbl">and no account</div></div>
 </div>
-
-<div class="divider" style="margin-top:48px;"></div>
 
 <article>
 
@@ -321,58 +79,30 @@
     Watching someone you care about grind through nursing school is humbling. Pharmacology at midnight. Care plans on weekends. Clinical rotations that start before the sun rises. And through all of it, still showing up — still caring, still studying, still smiling.
   </p>
   <p>
-    I wanted to do something useful. So I built <strong>NCLEX Pro Simulator</strong>: a free, no-login, no-install practice tool that actually mirrors what the real NCLEX exam feels like — adaptive difficulty, Next Gen question formats, domain-level feedback, and built-in clinical insights for every question.
+    I wanted to do something useful. So I built <strong>NCLEX Pro Simulator</strong>: a free, no-login, no-install practice tool with Next Gen question formats, domain-level feedback, and a rationale and tip for every question.
   </p>
   <p>
     It's built for Peyton, who is going to be an absolutely incredible ICU nurse. But it's open to every nursing student who needs it.
   </p>
 
   <div class="meme-card">
-    <span class="emoji">☕</span>
-    <div class="text">"Nurses don't get coffee breaks. Coffee gets nurse breaks."<br><small style="color:var(--teal);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;">— Ancient Nursing Wisdom</small></div>
+    <div class="text">"Nurses don't get coffee breaks. Coffee gets nurse breaks."<br><small>Ancient Nursing Wisdom</small></div>
   </div>
 
   <h2>What It Does</h2>
   <p>
-    NCLEX Pro Simulator is a single HTML file you can open in any browser — no server, no account, no subscription. It packs <strong>1,800 practice questions</strong> across all 8 official NCLEX clinical domains, four distinct study modes, and every question format you'll see on the real exam — including all six Next Generation NCLEX item types introduced in 2023.
+    NCLEX Pro Simulator is a single HTML file you can open in any browser — no server, no account, no subscription. It packs <strong>1,800 practice questions</strong> across all 8 official NCLEX clinical domains, four ways to practice, and four question formats: multiple choice, select all that apply, matrix grid and bow-tie.
   </p>
 
   <div class="feature-grid">
-    <div class="feature-item">
-      <span class="icon">📖</span>
-      <div class="title">Practice Mode — 1,800 Questions</div>
-      <div class="desc">Tutor-style feedback after every question. Filter by domain, include NGN items, set timed mode. Rationale + NCLEX tip + AI clinical insight shown immediately.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">🎯</span>
-      <div class="title">CAT Simulation — True Adaptive</div>
-      <div class="desc">75–145 questions with real-time difficulty calibration. Mirrors the actual NCLEX algorithm — starts at medium difficulty and adjusts after every answer.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">🧠</span>
-      <div class="title">Next Gen NCLEX — All 6 Types</div>
-      <div class="desc">Matrix Grid, Bow-tie, Enhanced Hotspot, Drop-down Cloze, Ordered Response, and Extended Drag & Drop — every format the 2023 NCLEX can throw at you.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">⚡</span>
-      <div class="title">Rapid Review — 25 Questions</div>
-      <div class="desc">High-yield sprints across the most-tested NCLEX topics. Ideal for daily warmup, domain targeting, or final-week cramming sessions.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">🤖</span>
-      <div class="title">AI Rationales (Claude API)</div>
-      <div class="desc">Anthropic's Claude generates a unique clinical insight for each question — bedside mnemonics, critical lab values, and exactly why each wrong answer is wrong.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">📊</span>
-      <div class="title">Domain Performance Breakdown</div>
-      <div class="desc">Live bar charts after every session show your accuracy across all 8 NCLEX clinical domains. Know exactly where to focus next.</div>
-    </div>
-    <div class="feature-item">
-      <span class="icon">💾</span>
-      <div class="title">Progress Tracking — Save & Load</div>
-      <div class="desc">Auto-saves to your browser after every session. Export progress as a JSON file anytime, load it back later — cumulative stats, session history, and weakest domains tracked across every study session.</div>
-    </div>
+    <div class="feature-item"><div class="title">Practice</div><div class="desc">Pick your domains and how many questions. The rationale and NCLEX tip appear after every answer.</div></div>
+    <div class="feature-item"><div class="title">Rapid 25</div><div class="desc">A mixed sprint that starts with questions you haven't seen. Good for a daily warm-up.</div></div>
+    <div class="feature-item"><div class="title">Next Gen</div><div class="desc">Matrix grid and bow-tie clinical judgment items, several with patient charts.</div></div>
+    <div class="feature-item"><div class="title">Exam day</div><div class="desc">85 questions, the real exam's minimum length, with no going back and no answers until the end. It does not adapt its difficulty the way the real NCLEX does.</div></div>
+    <div class="feature-item"><div class="title">Review</div><div class="desc">Missed questions come back after 1, 3, 7 and 16 days, until they stick.</div></div>
+    <div class="feature-item"><div class="title">Quests, streaks and badges</div><div class="desc">Three small goals a day, ten career ranks and 19 badges. None of them reward speed.</div></div>
+    <div class="feature-item"><div class="title">Stats</div><div class="desc">Your accuracy over time, a 12-week activity map, and every domain ranked weakest first.</div></div>
+    <div class="feature-item"><div class="title">Eight themes</div><div class="desc">Pick your scrubs. Murmur, our heart in scrubs, changes outfit to match.</div></div>
   </div>
 
   <h2>The NCLEX is No Joke</h2>
@@ -380,11 +110,11 @@
     The National Council Licensure Examination is a high-stakes, adaptive exam that every nursing graduate must pass to become a licensed RN. The passing standard is rigorous — you're not just answering questions, you're demonstrating <strong>clinical judgment</strong> at a safe practice level.
   </p>
   <p>
-    And then in 2023, NCSBN made it harder. The <em>Next Generation NCLEX</em> introduced six new question formats that test clinical judgment more deeply: Matrix Grids, Bow-tie items, Enhanced Hotspots, Drop-down Cloze, Ordered Response, and Extended Drag & Drop. The exam doesn't just want you to know facts — it wants you to think like a nurse at the bedside.
+    And then in 2023, NCSBN made it harder. The <em>Next Generation NCLEX</em> added new question formats that test clinical judgment more deeply. NCLEX Pro includes two of them so far, matrix grids and bow-ties. The exam doesn't just want you to know facts — it wants you to think like a nurse at the bedside.
   </p>
 
   <div class="callout">
-    <div class="callout-label">💡 Pro Study Tip</div>
+    <div class="callout-label">Study tip</div>
     When practicing, don't just memorize answers — understand the <strong>clinical reasoning</strong>. Ask yourself: why is this option wrong? What would happen to the patient if I chose it? That's what the NCLEX is actually testing.
   </div>
 
@@ -401,32 +131,27 @@
   </ul>
 
   <div class="meme-card">
-    <span class="emoji">💊</span>
-    <div class="text">"Five rights of medication administration: Right patient, right drug, right dose, right route, right time... and right amount of prayer."<br><small style="color:var(--teal);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;">— Every Pharmacology Student Ever</small></div>
+    <div class="text">"Five rights of medication administration: Right patient, right drug, right dose, right route, right time... and right amount of prayer."<br><small>Every Pharmacology Student Ever</small></div>
   </div>
 
   <h2>Track Your Progress Over Time</h2>
   <p>
-    Every session is automatically saved to your browser's local storage — so your progress persists even after you close the tab. When you're ready to study on a different device or just want a backup, hit <strong>Save</strong> to download a JSON file with your complete history.
+    Every session is saved in your browser, so your progress is still there after you close the tab. When you're ready to study on a different device or just want a backup, tap <strong>Save backup</strong> to download a JSON file with your complete history.
   </p>
 
   <div class="callout">
-    <div class="callout-label">💾 How Progress Tracking Works</div>
+    <div class="callout-label">How progress tracking works</div>
     Your progress file stores: total questions answered, overall accuracy %, per-domain scores across every session, per-question history (seen, correct, last seen), and a full session log. Load it back anytime to pick up exactly where you left off — sessions accumulate and merge, never overwrite.
   </div>
 
   <p>
-    The progress dashboard shows your <strong>weakest domains</strong> front and center so you know exactly where to focus. Session history is sortable by date, mode, score, and time. It's the study loop that paid tools charge for — here it's just built in.
+    The progress dashboard shows your <strong>weakest domains</strong> first, so you know exactly where to focus. It's the study loop that paid tools charge for — here it's just built in.
   </p>
 
   <h2>Completely Free. Always.</h2>
   <p>
     No account. No subscription. No paywalls. Just open the link and start practicing. The entire simulator runs in a single HTML file — you can even download it and run it offline.
   </p>
-  <p>
-    The AI clinical insights require an internet connection (they're powered by Anthropic's Claude API), but if that's unavailable, the simulator falls back to hand-written tips and rationales for every question.
-  </p>
-
   <h2>For Peyton, and Every Future Nurse</h2>
   <p>
     Peyton: you have done the hard work. You survived clinicals. You absorbed more anatomy, pharmacology, and patho than most people learn in a lifetime. You showed up for patients who needed someone to show up.
@@ -435,43 +160,20 @@
     The NCLEX is the last step between where you are and where you're going. You are going to be a <strong>phenomenal ICU nurse</strong>. Your future patients are lucky, and they don't even know it yet.
   </p>
   <p>
-    Now go pass that exam. 💙
+    Now go pass that exam.
   </p>
 
   <div class="big-cta">
     <h2>Ready to Practice?</h2>
     <p>Free, no login, runs in your browser. Click below to start your first practice session right now.</p>
-    <a class="btn-primary" href="nclex_simulator.html" style="font-size:1.1rem;padding:18px 44px;">
-      🩺 Start the NCLEX Simulator →
-    </a>
+    <a class="btn" href="nclex_simulator.html">Start practicing</a>
   </div>
 
 </article>
 
 <footer>
-  Built with <span class="heart">♥</span> for future nurses &nbsp;·&nbsp;
-  <a href="https://github.com/mbaffour/nclex-simulator" style="color:var(--teal);text-decoration:none;">Open source on GitHub</a> &nbsp;·&nbsp;
-  <em id="blogMantra" style="color:var(--teal)"></em><br><br>
-  NCLEX® is a registered trademark of NCSBN. This tool is unofficial and for educational purposes only.
+  Built with passion for science and discovery. <a href="https://github.com/mbaffour/nclex-simulator">Open source on GitHub</a>.<br>
+  NCLEX is a registered trademark of NCSBN. This tool is unofficial and for educational purposes only.
 </footer>
-
-<script>
-const _mantras = ['Built with passion for science and discovery', 'You can just build things'];
-const _colors = ['var(--teal)', 'var(--gold)'];
-let _mi = 0;
-function _cycleMantra() {
-  const el = document.getElementById('blogMantra');
-  if (!el) return;
-  el.style.opacity = 0;
-  setTimeout(() => {
-    el.textContent = _mantras[_mi % _mantras.length];
-    el.style.color = _colors[_mi % _colors.length];
-    el.style.transition = 'opacity 0.6s';
-    el.style.opacity = 1;
-    _mi++;
-  }, 400);
-}
-document.addEventListener('DOMContentLoaded', () => { _cycleMantra(); setInterval(_cycleMantra, 6000); });
-</script>
 </body>
 </html>

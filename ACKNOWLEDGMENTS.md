@@ -44,6 +44,14 @@ better answers because of you.
 
 ---
 
+## Icons and fonts
+
+Interface icons are from [Phosphor Icons](https://phosphoricons.com), used under
+the MIT License, Copyright (c) 2023 Phosphor Icons. Fonts are Fredoka and
+Figtree, served by Google Fonts under the SIL Open Font License.
+
+---
+
 ## Contributing
 
 If you spot a question that's wrong — a changed guideline, a flawed distractor,

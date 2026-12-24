@@ -28,8 +28,10 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | **Badges** | 19 unlockable badges, with progress bars showing how close you are |
 | **Live Combos** | Consecutive-correct counter during a session, with milestone feedback |
 | **Haptics** | Vibration feedback for answers, milestones and unlocks (Android; toggleable) |
-| **Daily Goal** | A 20-question target that keeps your streak alive |
 | **Focus Practice** | Tap your weakest domain to start a session in it |
+| **Themes** | Eight scrub-inspired themes, five light and three dark. Murmur the mascot changes outfit to match |
+| **Sounds** | Optional short tones for answers and milestones, off by default |
+| **Domain Stars** | Up to three stars per domain, for right answers and accuracy together |
 | **Zero Setup** | Single HTML file — open in any browser, no install needed |
 
 ---
@@ -80,9 +82,9 @@ keeps working exactly as before.
 > iOS clears script-writeable storage for *websites* that go unused for 7 days.
 > Apple exempts installed home-screen apps from that, which is a good reason to
 > install rather than bookmark — but the exemption isn't a cast-iron guarantee,
-> and iOS treats the installed app and Safari as separate storage. **Use the
-> `💾 Save` button to export your progress JSON now and then.** That file is
-> yours, it survives anything, and `📂 Load` brings it straight back.
+> and iOS treats the installed app and Safari as separate storage. Use the
+> **Save backup** button on the You tab to export your progress JSON now and then. That file is
+> yours, it survives anything, and **Load backup** brings it straight back.
 
 ---
 
@@ -107,9 +109,9 @@ High-yield 25-question sprint. Perfect for daily warmup or that final week grind
 Grinding 1,800 questions is a slog. So the simulator keeps score of more than
 your percentage.
 
-**Ranks.** You climb ten ranks as you study, from 📖 *Pre-Nursing* up through
-💉 *Clinical Rotation*, 🎓 *NCLEX Candidate*, 🚑 *ICU RN*, and finally
-👑 *Nurse Preceptor*. The XP bar on your progress dashboard shows exactly how far
+**Ranks.** You climb ten ranks as you study, from *Pre-Nursing* up through
+*Clinical Rotation*, *NCLEX Candidate*, *ICU RN*, and finally
+*Nurse Preceptor*. The Rewards tab shows your career path and exactly how far
 the next one is.
 
 **XP rewards the right things.** A correct answer is worth five times a wrong
@@ -117,21 +119,21 @@ one, every study day pays out, and each badge is worth a chunk. Steady daily
 practice will out-earn a single panicked cram session — which is also how you
 actually pass.
 
-**Streaks.** Your current and best consecutive-day streaks sit at the top of the
-dashboard, and the flame shows in the header. Study today or yesterday and the
+**Streaks.** Your current and best consecutive-day streaks are on the
+Rewards tab, and the current one is at the top of Home. Study today or yesterday and the
 streak lives; skip two days and it resets. (Your best streak is kept forever.)
 
 **Live streaks while you study.** Answer correctly and a combo counter appears in
-the exam header — ⚡ at 3, 🔥 from 10 up — with milestone messages as you climb.
+the exam header, turning gold from 10 up, with milestone messages as you climb.
 It counts *consecutive correct answers only*, never speed; nothing here is timed,
 because rushing to protect a combo is exactly the habit you don't want going into
-the exam. Break the streak and it tells you plainly to go read the rationale.
+the exam. Miss one and it simply starts over.
 
 **Haptics.** Distinct vibration patterns for a correct answer, a wrong one, a
 combo milestone, a badge unlock and a rank-up, so the feedback registers without
-you looking. Toggle it from the My Progress page (`📳 Haptics on`); the setting sticks.
+you looking. Toggle it on the You tab; the setting sticks.
 Web vibration works on Android browsers — iOS Safari doesn't implement it at all,
-so the button is hidden there. Haptics are never the
+so the switch is hidden there. Haptics are never the
 only feedback for anything.
 
 **Daily quests.** Three a day: answer 20 questions, plus two that rotate, such as
@@ -143,7 +145,7 @@ alive; the quests are extra.
 right and it comes back after 1, 3, 7 and then 16 days before it leaves the
 queue. Miss it again and it starts over.
 
-**Metrics that tell you what to do next.** The progress page shows recent
+**Metrics that tell you what to do next.** The Stats tab shows recent
 accuracy against the stretch before it, accuracy weighted roughly like the test
 plan, a trend by study day, a 12-week activity map, and every domain ranked
 weakest first. Tap a domain to practice it. Domains with fewer than 10 answers
