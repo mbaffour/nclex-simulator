@@ -2,7 +2,7 @@
 
 > *"Nurses don't get coffee breaks. Coffee gets nurse breaks."*
 
-A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features adaptive testing, instant built-in rationales, all 8 clinical domains, and every NGN question format.
+A Next Gen NCLEX practice simulator built with love for nursing students preparing for licensure. Features instant built-in rationales, spaced review of the questions you miss, an 85-question exam simulation, all 8 clinical domains, and matrix and bow-tie Next Gen items.
 
 **Built for Peyton — soon-to-be ICU nurse extraordinaire. You've got this. 💙**
 
@@ -12,16 +12,20 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 
 | Feature | Details |
 |---|---|
-| **Practice Modes** | Practice (tutor), CAT Simulation, Next Gen NCLEX, Rapid Review |
+| **Practice Modes** | Practice (tutor), Exam Simulation, Next Gen NCLEX, Rapid Review |
 | **Question Types** | MCQ, SATA, NGN Matrix Grid, NGN Bow-tie Clinical Judgment |
 | **Clinical Domains** | All 8 NCLEX domains covered |
 | **Clinical Rationales** | Built-in expert rationale and clinical insight per question |
-| **Adaptive CAT** | Mirrors real NCLEX adaptive difficulty (75–145 Qs) |
-| **Timed Mode** | 1 minute per question to simulate exam pressure |
+| **Exam Simulation** | 85 questions mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Not adaptive |
+| **Review Queue** | Missed questions come back at growing intervals until you know them |
+| **Resume** | Close the tab mid-session and pick up where you left off |
+| **Keyboard** | `1`–`6` choose, `Enter` submit/next, `F` flag, `←` `→` move |
+| **Clock** | Optional on-screen timer; average pace is tracked in your metrics |
 | **Score Breakdown** | Domain-level performance tracking with visual charts |
 | **Ranks & XP** | 10 nursing-career ranks, earned by answering — accuracy counts for more than volume |
 | **Study Streaks** | Consecutive-day tracking, so showing up daily is worth something |
-| **Badges** | 17 unlockable badges, with progress bars showing how close you are |
+| **Daily Quests** | Three small goals a day, never based on speed |
+| **Badges** | 19 unlockable badges, with progress bars showing how close you are |
 | **Live Combos** | Consecutive-correct counter during a session, with milestone feedback |
 | **Haptics** | Vibration feedback for answers, milestones and unlocks (Android; toggleable) |
 | **Daily Goal** | A 20-question target that keeps your streak alive |
@@ -87,8 +91,8 @@ keeps working exactly as before.
 ### 📖 Practice Mode
 Study with instant feedback after each question. Rationale, NCLEX tip, and built-in clinical insight shown immediately. Best for learning new material.
 
-### 🎯 CAT Simulation
-Mirrors the real NCLEX Computerized Adaptive Test. Difficulty adjusts to your performance across 75–145 questions. Closest thing to the real deal.
+### 🎯 Exam Simulation
+85 questions, the real exam's minimum length, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, and no feedback until the end. The real NCLEX also adapts its difficulty to you; this simulation does not.
 
 ### 🧠 Next Gen NCLEX (NGN)
 Focused practice on the NGN item types in the bank: Matrix Grid and Bow-tie Clinical Judgment, built on unfolding client-chart case data. The 2023+ NCLEX format.
@@ -125,20 +129,27 @@ the exam. Break the streak and it tells you plainly to go read the rationale.
 
 **Haptics.** Distinct vibration patterns for a correct answer, a wrong one, a
 combo milestone, a badge unlock and a rank-up, so the feedback registers without
-you looking. Toggle it from the header (`📳 Haptics on`); the setting sticks.
+you looking. Toggle it from the My Progress page (`📳 Haptics on`); the setting sticks.
 Web vibration works on Android browsers — iOS Safari doesn't implement it at all,
-and the button says so honestly rather than pretending. Haptics are never the
+so the button is hidden there. Haptics are never the
 only feedback for anything.
 
-**A daily goal.** 20 questions — roughly a fifteen-minute sitting, small enough to
-manage on a clinical day. The ring at the top of your dashboard shows where you
-are, and hitting it is what keeps the streak alive.
+**Daily quests.** Three a day: answer 20 questions, plus two that rotate, such as
+covering four domains or fixing three questions you missed before. Each is worth
+30 XP. None of them rewards speed. Any session at all keeps your day streak
+alive; the quests are extra.
 
-**Tap your weakest domain to practise it.** The *Focus Areas* panel already knew
-where you were struggling; now each row is a button that starts a session in that
-domain. That's the part that actually moves your score.
+**The review queue.** Miss a question and it is due again straight away. Get it
+right and it comes back after 1, 3, 7 and then 16 days before it leaves the
+queue. Miss it again and it starts over.
 
-**17 badges** to collect, including:
+**Metrics that tell you what to do next.** The progress page shows recent
+accuracy against the stretch before it, accuracy weighted roughly like the test
+plan, a trend by study day, a 12-week activity map, and every domain ranked
+weakest first. Tap a domain to practice it. Domains with fewer than 10 answers
+are marked as early data rather than judged.
+
+**19 badges** to collect, including:
 
 | | | |
 |---|---|---|
@@ -146,7 +157,7 @@ domain. That's the part that actually moves your score.
 | 🧭 **Full Sweep** — practice all 8 domains | 🎯 **Flawless** — 100% on a session of 10+ | 🔬 **Sharp Practice** — hold 80%+ over 200 questions |
 | 🔥 **On a Roll** — 3 days running | 🗓️ **Thirty Days** — 30 days running | 🧠 **Domain Specialist** — 80%+ in a domain |
 | 🌐 **Polymath** — master 4 domains | ⏱️ **Marathoner** — a 75+ question session | 📈 **Comeback** — follow a rough session with an 80%+ one |
-| ⚡ **Combo Master** — 15 correct in a row | | |
+| ⚡ **Combo Master** — 15 correct in a row | 🔁 **Second Look** — fix 25 questions you once missed | 📜 **Quest Log** — complete 15 daily quests |
 
 Locked badges show how close you are — `225 / 500` beats a grey square.
 

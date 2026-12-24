@@ -253,6 +253,20 @@ bowtie: {
 
 ---
 
+### Option order
+
+Options are shuffled at display time by `optionOrder()`, because about 79% of
+the bank's multiple-choice keys were written at position B. Stored answers and
+`correct` always use the original index. **Don't refer to options by letter in a
+rationale or tip** ("Option C is wrong because…"): describe the option instead.
+Questions that do use letters are detected and left unshuffled.
+
+Shuffling fixes position, not length. In about 82% of multiple-choice questions
+the correct option is also the longest one, which test-wise students will spot.
+Keep all options in a question to a similar length.
+
+---
+
 ## Writing a good question
 
 The structural rules above keep the app working. These keep the question worth
@@ -347,9 +361,15 @@ study — not to farm engagement.
   adding anything that moves.
 - **Losing a streak should point at the learning, not scold.** The message when a
   combo breaks tells the student to read the rationale. Keep that tone.
-- **Prefer derived state.** Ranks, streaks and badges are computed from
-  `progressData`, which is why old exports still work. `bestCombo` on a session
-  record is the only field the reward layer adds, and it degrades to `0`.
+- **Prefer derived state.** Ranks, streaks, quests, badges and metrics are
+  computed from `progressData`, which is why old exports still work. The stored
+  extras are all optional: `bestCombo`, `secs`, `fixed` and `ngn` on a session,
+  `box` on a question's history, and the top-level `bookmarks` list.
+- **Never leak correctness in exam mode.** With feedback off, nothing may hint
+  at right or wrong before the results screen: no colour, toast, combo or
+  vibration. Gate it on `canReveal()`.
+- **Dates are local.** Use `localDate()`, not `toISOString()`, or evening study
+  lands on the wrong day.
 
 ---
 
@@ -362,7 +382,7 @@ The simulator is a PWA. Three rules keep it from becoming a maintenance problem:
   `https:` or `localhost`, and a failed registration is swallowed — the app must
   never depend on the worker existing.
 - **Bump `CACHE` in `sw.js` when you change cached assets.** The name
-  (`nclex-pro-v1`) is the cache-busting key; the `activate` handler deletes every
+  (`nclex-pro-v2`) is the cache-busting key; the `activate` handler deletes every
   cache that doesn't match. `initServiceWorker()` precaches against the same
   literal name, so the two must be changed together.
 - **The fetch strategy is stale-while-revalidate.** Users get the cached copy

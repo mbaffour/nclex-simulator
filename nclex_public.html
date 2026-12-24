@@ -545,17 +545,6 @@
   .ncsbn-text { font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
   .ncsbn-text strong { color: var(--gold); }
 
-  /* ─── LOADING ─── */
-  #loading {
-    display: none; position: fixed; inset: 0; z-index: 999;
-    background: var(--navy); align-items: center; justify-content: center;
-    flex-direction: column; gap: 20px;
-  }
-  #loading.active { display: flex; }
-  .spinner { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--teal); animation: spin 0.8s linear infinite; }
-  @keyframes spin { to{transform:rotate(360deg)} }
-  .loading-text { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--muted); }
-
   /* ─── CONFIRM MODAL ─── */
   .modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 500;
@@ -583,22 +572,6 @@
   .tutor-toggle.on { border-color: var(--teal); color: var(--teal); background: rgba(0,201,167,0.08); }
   .toggle-dot { width: 16px; height: 16px; border-radius: 50px; background: var(--border); transition: all 0.2s; }
   .tutor-toggle.on .toggle-dot { background: var(--teal); }
-
-  /* ─── AI INSIGHT PANEL ─── */
-  .ai-insight {
-    background: linear-gradient(135deg, rgba(0,201,167,0.06), rgba(100,223,223,0.04));
-    border: 1px solid rgba(0,201,167,0.2);
-    border-radius: var(--radius); padding: 20px 24px;
-    margin-top: 20px; display: none;
-  }
-  .ai-insight.visible { display: block; animation: slideIn 0.3s ease; }
-  .ai-insight-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.82rem; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
-  .ai-insight-body { font-size: 0.88rem; line-height: 1.7; color: #b8cce0; }
-  .ai-loading { display: flex; gap: 6px; padding: 8px 0; }
-  .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: aiPulse 1.2s infinite; }
-  .ai-dot:nth-child(2) { animation-delay: 0.2s; }
-  .ai-dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes aiPulse { 0%,80%,100%{opacity:0.3;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
 
   /* ─── RESPONSIVE ─── */
   @media(max-width:768px) {
@@ -927,11 +900,11 @@
     background: var(--card); border: 1px solid rgba(247,201,72,0.45);
     border-radius: 999px; padding: 9px 18px; font-size: 0.85rem; font-weight: 600;
     color: var(--white); box-shadow: var(--shadow); white-space: nowrap;
-    animation: floatUp 1.6s ease-out forwards;
+    animation: toastUp 1.6s ease-out forwards;
   }
   .float-chip.good { border-color: rgba(67,233,123,0.5); }
   .float-chip.bad  { border-color: rgba(255,107,107,0.45); }
-  @keyframes floatUp {
+  @keyframes toastUp {
     0%   { opacity: 0; transform: translateY(16px) scale(0.9); }
     18%  { opacity: 1; transform: translateY(0) scale(1); }
     72%  { opacity: 1; transform: translateY(-10px); }
@@ -1012,6 +985,178 @@
     cursor: pointer; padding: 4px 6px; flex-shrink: 0;
   }
   .install-hint-x:hover { color: var(--white); }
+  /* ─── HOME: RETURNING STUDENT ─── */
+  #home > header { width: 100%; }
+  #home.returning { padding-top: 24px; }
+  #home.returning .home-badge, #home.returning .home-desc,
+  #home.returning .home-title, #home.returning .stats-row { display: none; }
+  #home.returning .home-body { padding-top: 28px; }
+  #todayPanel { width: 100%; max-width: 720px; text-align: left; }
+  #home.returning #todayPanel { margin-bottom: 28px; }
+  .resume-card {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: rgba(247,201,72,0.08); border: 1px solid rgba(247,201,72,0.4);
+    border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px;
+  }
+  .resume-card > div { flex: 1; min-width: 160px; }
+  .resume-card span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .resume-card .btn, .today-card .btn { padding: 10px 18px; font-size: 0.85rem; }
+  .link-btn { background: none; border: none; color: var(--muted); font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 8px 4px; }
+  .today-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
+  .today-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .quest-list { list-style: none; margin-top: 14px; border-top: 1px solid var(--border); }
+  .quest-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+  .quest-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .quest-icon { width: 24px; text-align: center; flex-shrink: 0; }
+  .quest-name { flex: 1; }
+  .quest-val { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quest-list .done .quest-name { color: var(--muted); }
+  .quest-list .done .quest-icon { color: var(--green); font-weight: 700; }
+  .quest-list .done .quest-val { color: var(--gold); }
+  .quick-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .quick {
+    display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 16px; color: var(--white); font: inherit; font-size: 0.88rem; transition: border-color 0.2s;
+  }
+  .quick:hover { border-color: var(--teal); }
+  .quick-icon { font-size: 1.2rem; }
+  .quick small { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+
+  /* ─── EXAM SCREEN ADDITIONS ─── */
+  .q-stem:focus { outline: none; }
+  .flag-note { color: var(--gold); font-size: 0.8rem; }
+  .btn-nav.on { border-color: var(--gold); color: var(--gold); }
+  .key-hint { display: none; margin-top: 18px; font-size: 0.76rem; color: var(--muted); }
+  .key-hint kbd { font: inherit; border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; background: var(--card); }
+  @media (hover: hover) and (pointer: fine) { .key-hint { display: block; } }
+  .option-item[aria-disabled] { cursor: default; }
+  .fb-partial { font-weight: 400; font-size: 0.85rem; color: #b8cce0; }
+  .matrix-wrap { overflow-x: auto; }
+  .matrix-cell.correct { background: rgba(67,233,123,0.2); }
+  .matrix-cell.revealed-correct { background: rgba(67,233,123,0.08); }
+  .matrix-cell.incorrect { background: rgba(255,107,107,0.15); }
+  .matrix-radio { background: none; padding: 0; }
+  .matrix-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .bowtie-condition { background: var(--navy-mid); border: 1px solid rgba(0,201,167,0.35); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; text-align: center; }
+  .bowtie-title { font-size: 0.76rem; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .bowtie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .bowtie-col { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .option-item.bowtie-item { padding: 10px 14px; margin-bottom: 8px; font-size: 0.85rem; line-height: 1.5; }
+  .palette-q { font-family: inherit; }
+  .palette-q.current { outline: 2px solid var(--sky); }
+  .pool-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+
+  /* ─── RESULTS ADDITIONS ─── */
+  #results .results-header { margin: 32px 0 0; }
+  #results .score-ring-wrap { margin: 28px 0; }
+  .modal .modal-actions { flex-direction: column; }
+  .modal .modal-actions .btn { justify-content: center; }
+  .mode-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .results-cta-top { margin: 0 0 36px; }
+  .review-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .review-head .domain-title { margin: 0; }
+  .review-item { display: block; width: 100%; text-align: left; font: inherit; color: inherit; }
+  .review-item-header strong { font-size: 0.82rem; color: var(--muted); }
+  .review-item .q-category-badge { font-size: 0.68rem; }
+  .review-label { font-size: 0.78rem; margin-left: auto; color: var(--muted); white-space: nowrap; }
+  .review-item.correct .review-label { color: var(--green); }
+  .review-item.incorrect .review-label { color: var(--red); }
+  .review-q-text, .review-answer { display: block; }
+  .review-answer { color: var(--green); line-height: 1.5; }
+  .only-missed .review-item:not(.incorrect) { display: none; }
+
+  /* ─── PROGRESS DASHBOARD ─── */
+  .dash { max-width: 760px; width: 100%; margin: 0 auto; padding: 32px 20px 80px; }
+  .dash-title { font-family: 'Fraunces', serif; font-size: 1.8rem; margin-bottom: 20px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .panel-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; }
+  .panel-sub { font-size: 0.8rem; color: var(--muted); margin: -6px 0 14px; line-height: 1.5; }
+  .panel-empty { font-size: 0.85rem; color: var(--muted); }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); }
+  .kpi-value { font-size: 1.7rem; font-weight: 600; margin: 4px 0; }
+  .kpi-note { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+  .kpi-note .up { color: var(--green); } .kpi-note .down { color: var(--red); }
+  .trend { display: block; max-width: 100%; overflow: visible; }
+  .trend text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  .trend text.end { fill: var(--white); font-weight: 600; font-size: 13px; }
+  .trend .grid { stroke: rgba(136,153,180,0.18); }
+  .trend .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .trend .line { fill: none; stroke: var(--teal-dim); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .trend circle { fill: var(--teal-dim); stroke: var(--card); stroke-width: 2; }
+  .trend .cross { stroke: var(--muted); opacity: 0; }
+  .trend .pt { outline: none; }
+  .trend .pt:hover .cross, .trend .pt:focus-visible .cross { opacity: 0.6; }
+  .trend .pt:hover circle, .trend .pt:focus-visible circle { fill: var(--sky); }
+  .heat-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-auto-columns: minmax(0, 1fr); gap: 3px; max-width: 420px; }
+  .heat { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--navy-mid); }
+  .heat.l0 { box-shadow: inset 0 0 0 1px var(--border); }
+  .heat.l1 { background: #0e4a4d; } .heat.l2 { background: #0b7467; }
+  .heat.l3 { background: #00a88c; } .heat.l4 { background: #6ff0d6; }
+  .heat-grid .heat:hover { outline: 2px solid var(--white); }
+  .heat-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 0.78rem; color: var(--muted); max-width: 420px; }
+  .heat-key { display: flex; align-items: center; gap: 3px; }
+  .heat-key .heat { width: 11px; }
+  .focus-row { display: grid; grid-template-columns: 190px 100px 1fr 92px 14px; margin-bottom: 2px; padding: 9px 8px; }
+  .focus-row.static { grid-template-columns: 190px 1fr 92px; cursor: default; }
+  .focus-row:not(.static):hover, .focus-row:focus-visible { background: rgba(0,201,167,0.07); border-color: rgba(0,201,167,0.3); }
+  .focus-row.static:hover { background: none; border-color: transparent; }
+  .fr-name { font-size: 0.86rem; }
+  .fr-level { font-size: 0.76rem; color: var(--muted); }
+  .fr-level.focus { color: var(--red); } .fr-level.strong { color: var(--green); }
+  .fr-bar { height: 8px; background: var(--navy-mid); border-radius: 4px; overflow: hidden; }
+  .fr-bar span { display: block; height: 100%; background: var(--teal-dim); border-radius: 0 4px 4px 0; }
+  .fr-val { font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .fr-val small { color: var(--muted); }
+  .focus-go { color: var(--teal); }
+  .hist { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+  .hist th { font-size: 0.74rem; font-weight: 500; color: var(--muted); text-align: left; }
+  .hist th, .hist td { padding: 9px 6px; border-bottom: 1px solid var(--border); }
+  .hist th:nth-child(n+3), .hist td:nth-child(n+3) { text-align: right; }
+  details > summary { cursor: pointer; font-size: 0.82rem; color: var(--teal); padding: 12px 0; }
+  .prog-btn.danger { color: var(--red); border-color: rgba(255,107,107,0.3); }
+  .viz-tip {
+    position: fixed; z-index: 960; pointer-events: none; opacity: 0; transition: opacity 0.1s;
+    background: var(--navy); border: 1px solid rgba(136,153,180,0.4); border-radius: 8px;
+    padding: 7px 11px; font-size: 0.76rem; color: var(--muted); white-space: nowrap;
+  }
+  .viz-tip.on { opacity: 1; }
+  .viz-tip strong { display: block; color: var(--white); font-size: 0.92rem; }
+
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+  @media (max-width: 640px) {
+    .mode-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .focus-row { grid-template-columns: 1fr auto; gap: 6px 10px; }
+    .focus-row .fr-bar { grid-row: 2; grid-column: 1; align-self: center; }
+    .focus-row .fr-level { text-align: right; }
+    .focus-row .focus-go { display: none; }
+    .focus-row.static { grid-template-columns: 1fr auto; }
+    .focus-row.static .fr-name { grid-column: 1 / -1; }
+    #exam header { flex-wrap: nowrap; padding: 10px 14px; }
+    #exam .logo { display: none; }
+    #exam .header-status { gap: 10px; justify-content: space-between; flex-wrap: nowrap; }
+    #exam .timer-display { font-size: 1.15rem; letter-spacing: 1px; }
+    #exam .combo-pill { padding: 5px 9px; font-size: 0.72rem; }
+    .q-palette-toggle, #btnEnd { padding: 8px 12px !important; font-size: 0.8rem !important; }
+    .q-meta { flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .exam-nav { flex-wrap: nowrap; gap: 8px; padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .nav-btn-group { gap: 8px; }
+    .btn-nav { padding: 11px 12px; font-size: 0.82rem; }
+    .btn-submit, .btn-next { padding: 12px 18px; font-size: 0.9rem; }
+    .option-item { padding: 14px; gap: 12px; }
+    .bowtie-grid { grid-template-columns: 1fr; }
+    .matrix-table th, .matrix-table td { padding: 10px 8px; font-size: 0.8rem; }
+    .score-cards { grid-template-columns: 1fr 1fr; }
+    .results-cta .btn { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .med-particles { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1019,19 +1164,14 @@
 <div class="bg-glow"></div>
 <div class="med-particles" id="medParticles"></div>
 
-<div id="loading">
-  <div class="spinner"></div>
-  <div class="loading-text">Generating your exam…</div>
-</div>
-
 <div class="modal-overlay" id="endModal">
-  <div class="modal">
-    <div class="modal-icon">⚠️</div>
-    <div class="modal-title">End Exam Early?</div>
-    <div class="modal-body">You still have unanswered questions. Ending now will submit your current progress and show results. This action cannot be undone.</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="End this session?">
+    <div class="modal-title">End this session?</div>
+    <div class="modal-body" id="endModalBody"></div>
     <div class="modal-actions">
-      <button class="btn btn-secondary" onclick="closeEndModal()">Keep Going</button>
-      <button class="btn-end-exam btn" onclick="endExam()" style="padding:12px 24px;">End & See Results</button>
+      <button class="btn btn-primary" id="btnKeepGoing" onclick="keepGoing()">Keep going</button>
+      <button class="btn btn-secondary" onclick="saveAndExit()">Save for later</button>
+      <button class="btn-end-exam" onclick="endExam()">End &amp; see results</button>
     </div>
   </div>
 </div>
@@ -1062,18 +1202,9 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span id="rankPill" class="rank-pill" onclick="showProgressDashboard()" title="Your rank, streak and badges"></span>
-        <span id="progressBadge" class="progress-pill" onclick="showProgressDashboard()">📊 <span id="progressBadgeText">0 answered</span></span>
-        <div class="progress-action-btns">
-          <button class="prog-btn" onclick="showProgressDashboard()" title="View your cumulative progress">📈 My Progress</button>
-          <button class="prog-btn haptic-btn" id="hapticBtn" onclick="toggleHaptics()">📳 Haptics on</button>
-          <button class="prog-btn" onclick="triggerImport()" title="Load a saved progress JSON file">📂 Load</button>
-          <button class="prog-btn primary" onclick="exportProgress()" title="Export progress as JSON">💾 Save</button>
-        </div>
-        <div class="rx-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v4H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4v4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-4h4a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z"/></svg>
-          Next Gen NCLEX Ready
-        </div>
+        <span role="button" tabindex="0" id="rankPill" class="rank-pill" onclick="showProgressDashboard()" title="Your rank, streak and badges"></span>
+        <span role="button" tabindex="0" id="progressBadge" class="progress-pill" onclick="showProgressDashboard()">📊 <span id="progressBadgeText">0 answered</span></span>
+        <button class="prog-btn" onclick="showProgressDashboard()">📈 My Progress</button>
       </div>
     </header>
     <div class="ekg-bar">
@@ -1082,47 +1213,47 @@
         <path class="ekg-path-red" d="M0,18 L80,18 L95,18 L100,6 L108,30 L114,2 L120,34 L126,18 L140,18 L220,18 L235,18 L240,6 L248,30 L254,2 L260,34 L266,18 L280,18 L360,18 L375,18 L380,6 L388,30 L394,2 L400,34 L406,18 L420,18 L500,18 L515,18 L520,6 L528,30 L534,2 L540,34 L546,18 L560,18 L640,18 L655,18 L660,6 L668,30 L674,2 L680,34 L686,18 L700,18 L780,18 L795,18 L800,6 L808,30 L814,2 L820,34 L826,18 L840,18 L920,18 L935,18 L940,6 L948,30 L954,2 L960,34 L966,18 L980,18 L1060,18 L1075,18 L1080,6 L1088,30 L1094,2 L1100,34 L1106,18 L1120,18 L1200,18"/>
       </svg>
     </div>
-    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:60px 20px;flex-direction:column;width:100%;box-sizing:border-box;overflow-x:hidden">
+    <div class="home-body" style="flex:1;display:flex;align-items:center;justify-content:center;padding:60px 0;flex-direction:column;width:100%;box-sizing:border-box;overflow-x:hidden">
       <div class="dedication-banner">🩺 Free &amp; open-source NCLEX prep — built for every nursing student who needs it</div>
-      <div class="home-badge">✦ 1,800-Question AI-Powered NCLEX Preparation</div>
+      <div id="todayPanel"></div>
+      <div class="home-badge">✦ 1,800-Question NCLEX Preparation</div>
       <h1 class="home-title">Pass the <span>NCLEX</span><br>on your first try.</h1>
-      <p class="home-desc">The most comprehensive NCLEX simulation platform. 1,800 practice questions across all 8 clinical domains — including Next Generation NCLEX formats, adaptive CAT testing, built-in clinical rationales, and real-time performance tracking.</p>
+      <p class="home-desc">1,800 practice questions across all 8 clinical domains, including Next Generation formats. Every one comes with a rationale, and the ones you miss come back until you know them.</p>
       <div class="mode-grid">
-        <div class="mode-card" onclick="startSetup('practice')">
+        <div class="mode-card" role="button" tabindex="0" onclick="startSetup('practice')">
           <span class="hosp-icon">🩺</span>
           <div class="mode-icon">📖</div>
           <div class="mode-title">Practice Mode</div>
-          <div class="mode-desc">1,800 questions with instant AI rationales, NCLEX tips, and domain filtering. Choose your topic and go deep.</div>
+          <div class="mode-desc">Rationale and NCLEX tip after every question. Choose your domains and go deep.</div>
           <span class="mode-tag">Tutor Mode</span>
         </div>
-        <div class="mode-card gold-accent" onclick="startSetup('cat')">
+        <div class="mode-card gold-accent" role="button" tabindex="0" onclick="startSetup('cat')">
           <span class="hosp-icon">🏥</span>
           <div class="mode-icon">🎯</div>
-          <div class="mode-title">CAT Simulation</div>
-          <div class="mode-desc">True adaptive testing — 75–145 questions, difficulty calibrated in real time to mirror the actual NCLEX experience.</div>
+          <div class="mode-title">Exam Simulation</div>
+          <div class="mode-desc">85 questions mixed like the real test plan. No going back, no feedback until the end.</div>
           <span class="mode-tag" style="background:rgba(247,201,72,0.1);color:var(--gold)">Exam Mode</span>
         </div>
-        <div class="mode-card sky-accent" onclick="startSetup('ngn')">
+        <div class="mode-card sky-accent" role="button" tabindex="0" onclick="startSetup('ngn')">
           <span class="hosp-icon">💊</span>
           <div class="mode-icon">🧠</div>
           <div class="mode-title">Next Gen NCLEX</div>
-          <div class="mode-desc">NGN clinical judgment items: Matrix Grid and Bow-tie, built on unfolding client-chart case data.</div>
+          <div class="mode-desc">Matrix grid and bow-tie clinical judgment items, several with client-chart data.</div>
           <span class="mode-tag" style="background:rgba(100,223,223,0.1);color:var(--sky)">NGN Focused</span>
         </div>
-        <div class="mode-card" onclick="startSetup('rapid')">
+        <div class="mode-card" role="button" tabindex="0" onclick="startSetup('rapid')">
           <span class="hosp-icon">💉</span>
           <div class="mode-icon">⚡</div>
           <div class="mode-title">Rapid Review</div>
-          <div class="mode-desc">High-yield 25-question sprint across the most-tested NCLEX topics. Perfect daily warmup or final week prep.</div>
+          <div class="mode-desc">25 mixed questions, new ones first. A good daily warm-up.</div>
           <span class="mode-tag">25 Questions</span>
         </div>
       </div>
       <div class="stats-row">
         <div class="stat-item"><div class="stat-num">1,800</div><div class="stat-lbl">Questions</div></div>
         <div class="stat-item"><div class="stat-num">8</div><div class="stat-lbl">Clinical Domains</div></div>
-        <div class="stat-item"><div class="stat-num">6</div><div class="stat-lbl">NGN Item Types</div></div>
-        <div class="stat-item"><div class="stat-num">CAT</div><div class="stat-lbl">Adaptive Testing</div></div>
-        <div class="stat-item"><div class="stat-num">AI</div><div class="stat-lbl">Rationales</div></div>
+        <div class="stat-item"><div class="stat-num">4</div><div class="stat-lbl">Question Formats</div></div>
+        <div class="stat-item"><div class="stat-num">Free</div><div class="stat-lbl">Works Offline</div></div>
       </div>
       <!-- Vitals Strip -->
       <div class="vitals-strip">
@@ -1198,20 +1329,20 @@
     <div style="flex:1;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px">
     <div style="max-width:700px;width:100%">
       <h2 class="setup-title" id="setupTitle">Customize Your Practice</h2>
-      <p class="setup-sub">Select categories and question count to focus your study session.</p>
+      <p class="setup-sub" id="setupSub"></p>
 
-      <div class="setup-section">
+      <div class="setup-section" id="domainSection">
         <div class="setup-label">📋 Clinical Domains</div>
         <div class="chip-group" id="domainChips">
-          <div class="chip selected" data-domain="all">All Domains</div>
-          <div class="chip" data-domain="management">Management of Care</div>
-          <div class="chip" data-domain="safety">Safety & Infection Control</div>
-          <div class="chip" data-domain="health">Health Promotion</div>
-          <div class="chip" data-domain="psychosocial">Psychosocial Integrity</div>
-          <div class="chip" data-domain="basic">Basic Care & Comfort</div>
-          <div class="chip" data-domain="pharmacology">Pharmacology</div>
-          <div class="chip" data-domain="reduction">Risk Reduction</div>
-          <div class="chip" data-domain="physio">Physiological Adaptation</div>
+          <button type="button" class="chip selected" data-domain="all">All Domains</button>
+          <button type="button" class="chip" data-domain="management">Management of Care</button>
+          <button type="button" class="chip" data-domain="safety">Safety & Infection Control</button>
+          <button type="button" class="chip" data-domain="health">Health Promotion</button>
+          <button type="button" class="chip" data-domain="psychosocial">Psychosocial Integrity</button>
+          <button type="button" class="chip" data-domain="basic">Basic Care & Comfort</button>
+          <button type="button" class="chip" data-domain="pharmacology">Pharmacology</button>
+          <button type="button" class="chip" data-domain="reduction">Risk Reduction</button>
+          <button type="button" class="chip" data-domain="physio">Physiological Adaptation</button>
         </div>
       </div>
 
@@ -1229,14 +1360,15 @@
       <div class="setup-section">
         <div class="setup-label">🎛️ Options</div>
         <div class="chip-group">
-          <div class="chip selected" data-opt="tutor" id="tutorChip">💡 Tutor Mode (Instant Feedback)</div>
-          <div class="chip selected" data-opt="timer" id="timerChip">⏱️ Timed (1 min/question)</div>
-          <div class="chip selected" data-opt="ngn" id="ngnChip">🧠 Include NGN Items</div>
+          <button type="button" class="chip selected" data-opt="tutor" id="tutorChip">💡 Feedback after each question</button>
+          <button type="button" class="chip selected" data-opt="timer" id="timerChip">⏱️ Show a clock</button>
+          <button type="button" class="chip selected" data-opt="ngn" id="ngnChip">🧠 Include Next Gen items</button>
         </div>
       </div>
 
+      <div class="pool-note" id="poolNote" aria-live="polite"></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <button class="btn btn-primary" onclick="startExam()">Begin Exam →</button>
+        <button class="btn btn-primary" onclick="startExam()">Begin →</button>
         <button class="btn btn-secondary" onclick="showScreen('home')">Cancel</button>
       </div>
     </div>
@@ -1251,11 +1383,10 @@
         <div><div class="logo-text">NCLEX Pro</div></div>
       </div>
       <div class="header-status">
-        <span class="q-counter" id="qCounter">Q 1 / 25</span>
         <span class="combo-pill" id="comboPill" aria-live="polite"></span>
         <div class="timer-display" id="timerDisplay">00:00</div>
-        <button class="q-palette-toggle" onclick="togglePalette()">📋 Navigator</button>
-        <button class="btn-end-exam" style="padding:8px 18px;font-size:0.82rem" onclick="openEndModal()">End Exam</button>
+        <button class="q-palette-toggle" id="btnNavigator" onclick="togglePalette()">📋 Navigator</button>
+        <button class="btn-end-exam" id="btnEnd" style="padding:8px 18px;font-size:0.82rem" onclick="openEndModal()">End</button>
       </div>
     </header>
     <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
@@ -1266,12 +1397,12 @@
 
     <div class="exam-nav">
       <div class="nav-btn-group">
-        <button class="btn-nav" id="btnPrev" onclick="prevQuestion()">← Previous</button>
+        <button class="btn-nav" id="btnPrev" onclick="prevQuestion()">← Back</button>
         <button class="btn-nav" id="btnFlag" onclick="flagQuestion()">🚩 Flag</button>
       </div>
       <div style="display:flex;gap:12px;align-items:center">
         <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()">Submit Answer</button>
-        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next Question →</button>
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next →</button>
       </div>
     </div>
   </div>
@@ -1283,7 +1414,7 @@
         <div class="logo-cross"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9h-4V5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v4H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4v4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-4h4a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z"/></svg></div>
         <div><div class="logo-text">NCLEX Pro</div></div>
       </div>
-      <button class="prog-btn primary" onclick="exportProgress()" style="margin-left:auto">💾 Save Progress</button>
+      <button class="prog-btn" onclick="showScreen('home')" style="margin-left:auto">← Home</button>
     </header>
     <div id="resultsContent"></div>
   </div>
@@ -1295,7 +1426,10 @@
         <div class="logo-cross"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9h-4V5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v4H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4v4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-4h4a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z"/></svg></div>
         <div><div class="logo-text">NCLEX Pro</div><div class="logo-sub">My Progress</div></div>
       </div>
-      <button class="prog-btn" onclick="showScreen('home')" style="margin-left:auto">← Home</button>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button class="prog-btn haptic-btn" id="hapticBtn" onclick="toggleHaptics()">📳 Haptics on</button>
+        <button class="prog-btn" onclick="showScreen('home')">← Home</button>
+      </div>
     </header>
     <div id="progressContent"></div>
   </div>
@@ -1304,7 +1438,7 @@
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  NCLEX PRO — MEGA QUESTION BANK  (150+ questions, all domains)
+//  NCLEX PRO — QUESTION BANK  (1,800 questions, all domains)
 // ══════════════════════════════════════════════════════════════════
 const QUESTION_BANK = [
 // ─── MANAGEMENT OF CARE ───────────────────────────────────────────
@@ -3662,20 +3796,19 @@ let examState = {
   mode: 'practice',
   tutorMode: true,
   timerEnabled: true,
-  ngnEnabled: true,
   questions: [],
   currentIndex: 0,
-  answers: {},       // { qIndex: answer }
-  flags: new Set(),
-  startTime: null,
-  questionTimer: null,
-  examTimer: null,
-  timePerQuestion: 60,
-  questionElapsed: {},
-  totalElapsed: 0,
-  submitted: false,
-  domains: ['all'],
+  answers: {},       // { qIndex: answer } — always indices into the ORIGINAL options array
+  seed: 1,           // drives the per-session option order
+  elapsed: 0,        // seconds spent on the exam screen
+  combo: 0,
+  bestCombo: 0,
+  submitted: false,  // true once results are recorded; the exam screen is then read-only
 };
+
+// Feedback is shown in tutor mode, or once the whole session is finished.
+// Exam mode must not leak correctness while the session is still running.
+function canReveal() { return examState.tutorMode || examState.submitted; }
 
 // ══════════════════════════════════════════════════════════════════
 //  NAVIGATION
@@ -3683,189 +3816,284 @@ let examState = {
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  if (id === 'home') renderHome();
+  window.scrollTo(0, 0);
 }
+
+function screenActive(id) { return document.getElementById(id).classList.contains('active'); }
+
+function setChip(el, on) {
+  el.classList.toggle('selected', on);
+  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+
+const SETUP_COPY = {
+  practice: ['Practice Mode', 'Pick your domains and how many questions you want.'],
+  rapid:    ['Rapid Review', '25 mixed questions. Questions you have not seen yet come first.'],
+  ngn:      ['Next Gen NCLEX', 'Matrix grid and bow-tie clinical judgment items only.'],
+  cat:      ['Exam Simulation', '85 questions, the real exam\'s minimum length, mixed in roughly the proportions of the NCLEX-RN test plan. You cannot go back, and answers and rationales appear at the end. The real exam also adapts its difficulty to you; this simulation does not.'],
+};
 
 function startSetup(mode) {
   examState.mode = mode;
-  const title = document.getElementById('setupTitle');
-  const countSection = document.getElementById('countSection');
-  if (mode === 'cat') {
-    title.textContent = 'CAT Simulation Setup';
-    countSection.style.display = 'none';
-    document.getElementById('timerChip').classList.add('selected');
-  } else if (mode === 'rapid') {
-    title.textContent = 'Rapid Review (25 Questions)';
-    document.getElementById('qCount').value = '25';
-    countSection.style.display = 'none';
-  } else if (mode === 'ngn') {
-    title.textContent = 'Next Gen NCLEX Focus';
-    document.getElementById('ngnChip').classList.add('selected');
-  } else {
-    title.textContent = 'Practice Mode Setup';
-    countSection.style.display = 'block';
-  }
-  // Chip interactions
+  const [title, sub] = SETUP_COPY[mode] || SETUP_COPY.practice;
+  document.getElementById('setupTitle').textContent = title;
+  document.getElementById('setupSub').textContent = sub;
+  const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
+  show('countSection', mode === 'practice');
+  show('domainSection', mode === 'practice' || mode === 'rapid');
+  show('tutorChip', mode !== 'cat');
+  show('ngnChip', mode === 'practice' || mode === 'rapid');
+
+  // Every visit starts from a clean slate: a domain left over from a focus
+  // session used to silently narrow the next one.
   document.querySelectorAll('#domainChips .chip').forEach(c => {
+    setChip(c, c.dataset.domain === 'all');
     c.onclick = () => {
-      if (c.dataset.domain === 'all') {
-        document.querySelectorAll('#domainChips .chip').forEach(x => x.classList.remove('selected'));
-        c.classList.add('selected');
+      const all = document.querySelector('#domainChips [data-domain="all"]');
+      if (c === all) {
+        document.querySelectorAll('#domainChips .chip').forEach(x => setChip(x, x === all));
       } else {
-        document.querySelector('[data-domain="all"]').classList.remove('selected');
-        c.classList.toggle('selected');
-        if (!document.querySelector('#domainChips .chip.selected')) {
-          document.querySelector('[data-domain="all"]').classList.add('selected');
-        }
+        setChip(all, false);
+        setChip(c, !c.classList.contains('selected'));
+        if (!document.querySelector('#domainChips .chip.selected')) setChip(all, true);
       }
+      updatePoolNote();
     };
   });
   document.querySelectorAll('[data-opt]').forEach(c => {
-    c.onclick = () => c.classList.toggle('selected');
+    setChip(c, true);
+    c.onclick = () => { setChip(c, !c.classList.contains('selected')); updatePoolNote(); };
   });
+  updatePoolNote();
   showScreen('setup');
 }
 
-function startExam() {
-  document.getElementById('loading').classList.add('active');
-  setTimeout(() => {
-    buildExam();
-    document.getElementById('loading').classList.remove('active');
-    showScreen('exam');
-    renderQuestion();
-    if (examState.timerEnabled) startExamTimer();
-  }, 1200);
+function setupPool() {
+  const picked = [...document.querySelectorAll('#domainChips .chip.selected')].map(c => c.dataset.domain);
+  const ngn = document.getElementById('ngnChip').classList.contains('selected');
+  if (examState.mode === 'cat') return QUESTION_BANK.slice();
+  if (examState.mode === 'ngn') return QUESTION_BANK.filter(q => q.ngn);
+  return QUESTION_BANK.filter(q => (ngn || !q.ngn) && (picked.includes('all') || picked.includes(q.domain)));
 }
 
-function buildExam() {
-  const selectedDomains = [...document.querySelectorAll('#domainChips .chip.selected')].map(c => c.dataset.domain);
-  const includeAll = selectedDomains.includes('all');
-  examState.tutorMode = document.getElementById('tutorChip').classList.contains('selected');
-  examState.timerEnabled = document.getElementById('timerChip').classList.contains('selected');
-  examState.ngnEnabled = document.getElementById('ngnChip').classList.contains('selected');
+function updatePoolNote() {
+  const pool = setupPool();
+  const hist = (progressData && progressData.questionHistory) || {};
+  const fresh = pool.filter(q => !hist[q.id]).length;
+  document.getElementById('poolNote').textContent =
+    `${pool.length.toLocaleString()} questions match · ${fresh.toLocaleString()} you haven't seen yet`;
+}
 
-  let pool = QUESTION_BANK.filter(q => {
-    if (!examState.ngnEnabled && q.ngn) return false;
-    if (includeAll) return true;
-    return selectedDomains.includes(q.domain);
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Approximate share of the NCLEX-RN per client-needs category: midpoints of
+// the ranges published in the NCSBN test plan (2023, carried into 2026).
+const BLUEPRINT = { management: 18, safety: 13, health: 9, psychosocial: 9,
+                    basic: 9, pharmacology: 16, reduction: 12, physio: 14 };
+const EXAM_LENGTH = 85;
+
+function startExam() {
+  const pool = shuffled(setupPool());
+  const hist = (progressData && progressData.questionHistory) || {};
+  let questions;
+  if (examState.mode === 'cat') {
+    questions = shuffled(Object.entries(BLUEPRINT).flatMap(([d, w]) =>
+      pool.filter(q => q.domain === d).slice(0, Math.round(EXAM_LENGTH * w / 100)))).slice(0, EXAM_LENGTH);
+  } else {
+    // Unseen questions first, so practice keeps covering new ground. Missed
+    // questions come back through the review queue instead.
+    pool.sort((a, b) => (hist[a.id] ? 1 : 0) - (hist[b.id] ? 1 : 0));
+    const count = examState.mode === 'practice' ? parseInt(document.getElementById('qCount').value) || 25 : 25;
+    questions = shuffled(pool.slice(0, count));
+  }
+  launchSession(questions, examState.mode, {
+    tutorMode: examState.mode !== 'cat' && document.getElementById('tutorChip').classList.contains('selected'),
+    timerEnabled: document.getElementById('timerChip').classList.contains('selected'),
   });
+}
 
-  // Shuffle
-  pool = pool.sort(() => Math.random() - 0.5);
+function launchSession(questions, mode, opts) {
+  if (!questions.length) { floatToast('No questions match that yet', ''); return; }
+  if (readSavedSession() && !confirm('You have an unfinished session saved. Start a new one and discard it?')) return;
+  resetPending();
+  Object.assign(examState, {
+    mode, questions, currentIndex: 0, answers: {}, submitted: false,
+    seed: Math.floor(Math.random() * 233280), elapsed: 0, combo: 0, bestCombo: 0,
+  }, opts);
+  openSession();
+}
 
-  let count;
-  if (examState.mode === 'cat') count = Math.min(75, pool.length);
-  else if (examState.mode === 'rapid') count = Math.min(25, pool.length);
-  else count = Math.min(parseInt(document.getElementById('qCount').value) || 25, pool.length);
+function openSession() {
+  showScreen('exam');
+  updateComboPill();
+  renderQuestion();
+  startExamTimer();
+}
 
-  examState.questions = pool.slice(0, count);
-  examState.currentIndex = 0;
-  examState.answers = {};
-  examState.flags = new Set();
-  examState.startTime = Date.now();
-  examState.submitted = false;
-  examState.questionElapsed = {};
-  examState.combo = 0;
-  examState.bestCombo = 0;
+// ─── Unfinished session: survives a refresh, a closed tab or a dead battery ──
+const SESSION_KEY = 'nclexSession';
+
+function saveSession() {
+  if (examState.submitted || !Object.keys(examState.answers).length) return;
+  const { mode, tutorMode, timerEnabled, currentIndex, answers, seed, elapsed, combo, bestCombo } = examState;
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ mode, tutorMode, timerEnabled, currentIndex, answers,
+      seed, elapsed, combo, bestCombo, ids: examState.questions.map(q => q.id) }));
+  } catch (e) {}
+}
+
+function clearSavedSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
+function readSavedSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY));
+    if (!s || !Array.isArray(s.ids) || !s.answers) return null;
+    const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+    s.questions = s.ids.map(id => byId.get(id));
+    return s.questions.length && s.questions.every(Boolean) && s.questions[s.currentIndex] ? s : null;
+  } catch (e) { return null; }
+}
+
+function resumeSession() {
+  const s = readSavedSession();
+  if (!s) { renderHome(); return; }
+  delete s.ids;
+  resetPending();
+  Object.assign(examState, s, { submitted: false });
+  openSession();
+}
+
+function discardSession() {
+  if (!confirm('Discard the unfinished session? Its answers will not be recorded.')) return;
+  clearSavedSession();
+  renderHome();
+}
+
+function saveAndExit() {
+  closeEndModal();
+  stopExamTimer();
+  saveSession();
+  const saved = Object.keys(examState.answers).length > 0;
+  showScreen('home');
+  if (saved) floatToast('Session saved. Pick it up any time.', 'good');
 }
 
 // ══════════════════════════════════════════════════════════════════
 //  TIMERS
 // ══════════════════════════════════════════════════════════════════
 let globalTimerInterval = null;
-let globalSeconds = 0;
 
+function fmtClock(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+// Time is always measured, for the pace metric; the chip only controls
+// whether the clock is on screen. Hidden tabs and other screens don't count.
 function startExamTimer() {
-  globalSeconds = 0;
+  stopExamTimer();
   const display = document.getElementById('timerDisplay');
-  display.style.display = 'block';
-  document.getElementById('qCounter').style.display = 'block';
-  if (globalTimerInterval) clearInterval(globalTimerInterval);
+  display.style.display = examState.timerEnabled ? 'block' : 'none';
+  display.textContent = fmtClock(examState.elapsed);
   globalTimerInterval = setInterval(() => {
-    globalSeconds++;
-    const m = Math.floor(globalSeconds / 60).toString().padStart(2,'0');
-    const s = (globalSeconds % 60).toString().padStart(2,'0');
-    display.textContent = `${m}:${s}`;
-    examState.totalElapsed = globalSeconds;
+    if (document.hidden || !screenActive('exam')) return;
+    examState.elapsed++;
+    display.textContent = fmtClock(examState.elapsed);
   }, 1000);
 }
 
 function stopExamTimer() {
-  if (globalTimerInterval) clearInterval(globalTimerInterval);
+  clearInterval(globalTimerInterval);
+  globalTimerInterval = null;
 }
+
+// ══════════════════════════════════════════════════════════════════
+//  OPTION ORDER
+// ══════════════════════════════════════════════════════════════════
+// In the bank as written, about 79% of multiple-choice keys sit at "B", so a
+// student could score well by position alone. Options are therefore shuffled
+// per session at display time. Answers and scoring keep using original
+// indices, so nothing stored changes. Questions whose text refers to options
+// by letter keep their written order, or the rationale would point at the
+// wrong one.
+const _LETTER_REF = /\b(?:options?|answers?|choices?)\s*\(?[A-F]\b|\([A-F]\)|\b[B-F] is\b|\bof the above\b|\bboth [A-F] and [A-F]\b/i;
+
+function optionOrder(q) {
+  const n = q.options.length;
+  const text = [q.stem, q.rationale, q.tip, ...q.options.map(optionText)].join(' ');
+  if (_LETTER_REF.test(text)) return [...Array(n).keys()];
+  return _stableOrder(n, (q.id * 7919 + examState.seed) % 233280);
+}
+
+// Most options are written "A. text"; the letter tile already shows it.
+function optionText(opt) { return String(opt).replace(/^[A-H][.)]\s+/, ''); }
 
 // ══════════════════════════════════════════════════════════════════
 //  RENDER QUESTION
 // ══════════════════════════════════════════════════════════════════
-function renderQuestion() {
-  const q = examState.questions[examState.currentIndex];
-  const total = examState.questions.length;
+function renderQuestion(keepScroll) {
   const idx = examState.currentIndex;
+  const q = examState.questions[idx];
+  const total = examState.questions.length;
   const answered = examState.answers[idx];
+  const isAnswered = answered !== undefined;
+  const locked = isAnswered || examState.submitted;
+  const reveal = locked && canReveal();
+  const examMode = examState.mode === 'cat' && !examState.submitted;
 
-  document.getElementById('qCounter').textContent = `Q ${idx+1} / ${total}`;
-  document.getElementById('progressBar').style.width = `${((idx+1)/total)*100}%`;
-
+  document.getElementById('progressBar').style.width = `${((idx + 1) / total) * 100}%`;
   updatePaletteGrid();
 
-  let html = '';
-  // Meta row
-  html += `<div class="q-meta">
-    <span class="q-num">Question ${idx+1} of ${total}</span>
-    <span class="q-category-badge">${domainLabel(q.domain)}</span>
+  const view = { locked, reveal, answer: isAnswered ? answered : (locked ? undefined : pendingFor(q)) };
+  let html = `<div class="q-meta">
+    <span class="q-num">Question ${idx + 1} of ${total}</span>
+    ${examMode ? '' : `<span class="q-category-badge">${domainLabel(q.domain)}</span>`}
     <span class="q-type-badge">${typeLabel(q.type)}</span>
-    ${q.ngn ? '<span class="ngn-badge">NGN</span>' : ''}
-    ${examState.flags.has(idx) ? '<span style="color:var(--gold);font-size:0.8rem">🚩 Flagged</span>' : ''}
+    ${isFlagged(q.id) ? '<span class="flag-note">🚩 Flagged</span>' : ''}
   </div>`;
+  if (q.caseData) html += renderCaseExhibit(q.caseData);
+  html += `<div class="q-stem" id="qStem" tabindex="-1">${escapeHtml(q.stem)}</div>`;
 
-  // Case exhibit for NGN
-  if (q.caseData) {
-    html += renderCaseExhibit(q.caseData);
-  }
+  if (q.type === 'ngn_matrix') html += renderMatrix(q, view);
+  else if (q.type === 'ngn_bowties') html += renderBowtie(q, view);
+  else html += renderOptions(q, view);
 
-  // Stem
-  html += `<div class="q-stem">${escapeHtml(q.stem)}</div>`;
-
-  // Question body by type
-  if (q.type === 'mcq') html += renderMCQ(q, idx, answered);
-  else if (q.type === 'sata') html += renderSATA(q, idx, answered);
-  else if (q.type === 'ngn_matrix') html += renderMatrix(q, idx, answered);
-  else if (q.type === 'ngn_bowties') html += renderBowtie(q, idx, answered);
-  else html += renderMCQ(q, idx, answered);
-
-  // Feedback box
-  if (answered !== undefined && examState.tutorMode) {
-    html += renderFeedback(q, answered);
-  }
-
-  // AI Insight placeholder
-  html += `<div class="ai-insight" id="aiInsight">
-    <div class="ai-insight-header">✦ Clinical Insight</div>
-    <div class="ai-insight-body" id="aiInsightBody"><div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div></div>
-  </div>`;
-
+  if (reveal) html += renderFeedback(q, answered);
+  if (!locked) html += `<div class="key-hint">${q.options ? `<kbd>1</kbd>–<kbd>${q.options.length}</kbd> choose · ` : ''}<kbd>Enter</kbd> submit · <kbd>F</kbd> flag</div>`;
   document.getElementById('examMain').innerHTML = html;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!keepScroll) {
+    window.scrollTo(0, 0);
+    // Start keyboard and screen-reader users on the new question. Without
+    // this, focus stays on the now-hidden Next button and Enter skips ahead.
+    document.getElementById('qStem').focus({ preventScroll: true });
+  }
 
-  // Show/hide nav buttons
-  const isAnswered = answered !== undefined;
-  document.getElementById('btnSubmit').style.display = isAnswered ? 'none' : 'inline-flex';
-  document.getElementById('btnNext').style.display = isAnswered ? 'inline-flex' : 'none';
+  const show = (id, on) => { document.getElementById(id).style.display = on ? 'inline-flex' : 'none'; };
+  show('btnSubmit', !locked);
+  show('btnNext', locked);
+  show('btnPrev', !examMode);          // the real exam has no way back
+  show('btnNavigator', !examMode);
   document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').textContent =
+    idx < total - 1 ? 'Next →' : (examState.submitted ? 'Back to results' : 'Finish →');
+  document.getElementById('btnEnd').textContent = examState.submitted ? 'Results' : 'End';
+  const flag = document.getElementById('btnFlag');
+  flag.classList.toggle('on', isFlagged(q.id));
+  flag.setAttribute('aria-pressed', isFlagged(q.id));
 
-  // Exhibit tabs
   document.querySelectorAll('.exhibit-tab').forEach((tab, i) => {
     tab.onclick = () => {
-      document.querySelectorAll('.exhibit-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.exhibit-content').forEach(c => c.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelectorAll('.exhibit-content')[i]?.classList.add('active');
+      document.querySelectorAll('.exhibit-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.exhibit-content').forEach((c, ci) => c.classList.toggle('active', ci === i));
     };
   });
-
-  // Load AI insight if answered
-  if (isAnswered && examState.tutorMode) {
-    loadAIInsight(q);
-  }
 }
 
 function renderCaseExhibit(data) {
@@ -3883,51 +4111,32 @@ function renderCaseExhibit(data) {
   return html;
 }
 
-function renderMCQ(q, idx, answered) {
-  const letters = ['A','B','C','D','E','F'];
-  let html = `<ul class="options-list">`;
-  q.options.forEach((opt, i) => {
-    let cls = '';
-    if (answered !== undefined) {
-      if (i === q.correct) cls = answered === i ? 'correct' : 'revealed-correct';
-      else if (answered === i && i !== q.correct) cls = 'incorrect';
-    } else if (answered === i) cls = 'selected';
-    const checkIcon = (cls === 'correct' || cls === 'revealed-correct') ? '✓' : cls === 'incorrect' ? '✗' : '';
-    const onClick = answered === undefined ? `onclick="selectMCQ(${i})"` : '';
-    html += `<li class="option-item ${cls}" ${onClick}>
-      <div class="option-letter">${letters[i]}</div>
-      <div class="option-text">${escapeHtml(opt)}</div>
-      <div class="option-check">${checkIcon}</div>
-    </li>`;
-  });
-  html += `</ul>`;
-  return html;
+// Shared by options and bow-tie items. Before reveal, only the student's own
+// pick is marked.
+function choiceClass(isPicked, isCorrect, reveal) {
+  if (!reveal) return isPicked ? 'selected' : '';
+  if (isCorrect) return isPicked ? 'correct' : 'revealed-correct';
+  return isPicked ? 'incorrect' : '';
 }
 
-function renderSATA(q, idx, answered) {
-  const letters = ['A','B','C','D','E','F'];
-  const selected = answered || [];
-  let html = `<div class="sata-note">✦ Select ALL that apply. There may be more than one correct answer.</div>`;
-  html += `<ul class="options-list">`;
-  q.options.forEach((opt, i) => {
-    let cls = '';
-    if (answered !== undefined) {
-      const isCorrect = q.correct.includes(i);
-      const isSelected = selected.includes(i);
-      if (isCorrect && isSelected) cls = 'correct';
-      else if (isCorrect && !isSelected) cls = 'revealed-correct';
-      else if (!isCorrect && isSelected) cls = 'incorrect';
-    } else if (selected.includes(i)) cls = 'selected';
-    const checkIcon = (cls === 'correct' || cls === 'revealed-correct') ? '✓' : cls === 'incorrect' ? '✗' : '';
-    const onClick = answered === undefined ? `onclick="toggleSATA(${i})"` : '';
-    html += `<li class="option-item ${cls}" ${onClick}>
-      <div class="option-letter">${letters[i]}</div>
-      <div class="option-text">${escapeHtml(opt)}</div>
-      <div class="option-check">${checkIcon}</div>
-    </li>`;
+function renderOptions(q, { locked, reveal, answer }) {
+  const multi = q.type === 'sata';
+  const picked = multi ? (answer || []) : (answer == null ? [] : [answer]);
+  const right = multi ? q.correct : [q.correct];
+  let html = multi ? `<div class="sata-note">✦ Select ALL that apply. There may be more than one correct answer.</div>` : '';
+  html += `<div class="options-list" role="${multi ? 'group' : 'radiogroup'}" aria-label="Answer options">`;
+  optionOrder(q).forEach((orig, pos) => {
+    const isPicked = picked.includes(orig);
+    const cls = choiceClass(isPicked, right.includes(orig), reveal);
+    const mark = cls === 'incorrect' ? '✗' : (cls === 'correct' || cls === 'revealed-correct') ? '✓' : '';
+    html += `<div class="option-item ${cls}" data-i="${orig}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${isPicked}"
+        ${locked ? 'aria-disabled="true"' : `tabindex="0" onclick="${multi ? 'toggleSATA' : 'selectMCQ'}(${orig})"`}>
+      <div class="option-letter">${String.fromCharCode(65 + pos)}</div>
+      <div class="option-text">${escapeHtml(optionText(q.options[orig]))}</div>
+      <div class="option-check">${mark}</div>
+    </div>`;
   });
-  html += `</ul>`;
-  return html;
+  return html + `</div>`;
 }
 
 // The bank carries two matrix shapes:
@@ -3950,32 +4159,25 @@ function matrixModel(q) {
   };
 }
 
-function renderMatrix(q, idx, answered) {
+function renderMatrix(q, { locked, reveal, answer }) {
   const m = matrixModel(q);
-  let html = `<table class="matrix-table"><thead><tr><th style="text-align:left">Nursing Action</th>`;
-  m.cols.forEach(c => html += `<th>${c}</th>`);
+  let html = `<div class="matrix-wrap"><table class="matrix-table"><thead><tr><th style="text-align:left">Finding or action</th>`;
+  m.cols.forEach(c => html += `<th>${escapeHtml(c)}</th>`);
   html += `</tr></thead><tbody>`;
   m.rows.forEach((row, ri) => {
-    html += `<tr><td>${escapeHtml(row)}</td>`;
+    const note = reveal && m.rowNotes && m.rowNotes[ri];
+    html += `<tr><td>${escapeHtml(row)}${note ? `<div class="matrix-note">${escapeHtml(note)}</div>` : ''}</td>`;
     m.cols.forEach((col, ci) => {
-      const isSelected = answered && answered[ri] === ci;
-      const isCorrect = m.correct[ri] === ci;
-      let dot_cls = isSelected ? 'selected' : '';
-      const onClick = answered === undefined ? `onclick="selectMatrix(${ri}, ${ci})"` : '';
-      let bg = '';
-      if (answered !== undefined) {
-        if (isCorrect && isSelected) bg = 'background:rgba(67,233,123,0.2);';
-        else if (isCorrect) bg = 'background:rgba(67,233,123,0.08);';
-        else if (isSelected) bg = 'background:rgba(255,107,107,0.15);';
-      }
-      html += `<td ${onClick} style="${bg}cursor:pointer">
-        <div class="matrix-radio ${dot_cls}" id="matrix_${ri}_${ci}"></div>
+      const isPicked = !!answer && answer[ri] === ci;
+      const cls = reveal ? choiceClass(isPicked, m.correct[ri] === ci, true) : '';
+      html += `<td class="matrix-cell ${cls}" ${locked ? '' : `onclick="selectMatrix(${ri}, ${ci})"`}>
+        <button class="matrix-radio ${isPicked ? 'selected' : ''}" data-r="${ri}" data-c="${ci}" role="radio"
+          aria-checked="${isPicked}" aria-label="${escapeHtml(row)}: ${escapeHtml(col)}" ${locked ? 'disabled' : ''}></button>
       </td>`;
     });
     html += `</tr>`;
   });
-  html += `</tbody></table>`;
-  return html;
+  return html + `</tbody></table></div>`;
 }
 
 // The question bank carries two bow-tie data shapes:
@@ -4028,82 +4230,84 @@ function _stableOrder(n, seed) {
   return idx;
 }
 
-function renderBowtie(q, idx, answered) {
+function renderBowtie(q, { locked, reveal, answer }) {
   const b = bowtieModel(q);
   const sections = [
-    {title: b.titles[0], items: b.causes, key:'causes', correct: b.correctCauses},
-    {title: b.titles[1], items: b.actions, key:'actions', correct: b.correctActions},
-    {title: b.titles[2], items: b.outcomes, key:'outcomes', correct: b.correctOutcomes},
+    { title: b.titles[0], items: b.causes,   key: 'causes',   correct: b.correctCauses },
+    { title: b.titles[1], items: b.actions,  key: 'actions',  correct: b.correctActions },
+    { title: b.titles[2], items: b.outcomes, key: 'outcomes', correct: b.correctOutcomes },
   ].filter(sec => sec.items && sec.items.length);
 
-  let html = '';
+  let html = `<div class="sata-note">✦ Select all that apply in each column.</div>`;
   if (b.condition) {
-    html += `<div style="background:var(--navy-mid);border:1px solid rgba(0,201,167,0.35);border-radius:10px;padding:14px 18px;margin-bottom:16px;text-align:center">
-      <div style="font-size:0.7rem;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">🩺 Client Condition</div>
-      <div style="font-size:0.95rem;color:var(--white);font-weight:600">${escapeHtml(b.condition)}</div>
-    </div>`;
+    html += `<div class="bowtie-condition"><div class="bowtie-title">🩺 Client Condition</div>
+      <strong>${escapeHtml(b.condition)}</strong></div>`;
   }
-  html += `<div style="display:grid;grid-template-columns:repeat(${sections.length},1fr);gap:16px;margin-bottom:20px">`;
+  html += `<div class="bowtie-grid">`;
   sections.forEach(sec => {
-    html += `<div style="background:var(--navy-mid);border:1px solid var(--border);border-radius:10px;padding:16px">
-      <div style="font-size:0.78rem;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">${sec.title}</div>`;
+    html += `<div class="bowtie-col" role="group" aria-label="${sec.title}"><div class="bowtie-title">${sec.title}</div>`;
     sec.items.forEach((item, i) => {
-      const ans = answered && answered[sec.key] || [];
-      const isSelected = ans.includes(i);
-      const isCorrect = sec.correct.includes(i);
-      let cls = '';
-      if (answered !== undefined) {
-        if (isCorrect && isSelected) cls = 'correct';
-        else if (isCorrect) cls = 'revealed-correct';
-        else if (isSelected) cls = 'incorrect';
-      } else if (isSelected) cls = 'selected';
-      const onClick = answered === undefined ? `onclick="toggleBowtie('${sec.key}', ${i})"` : '';
-      html += `<div class="option-item ${cls}" style="padding:10px 14px;margin-bottom:8px;gap:10px" ${onClick}>
-        <div style="font-size:0.85rem;line-height:1.5">${escapeHtml(item)}</div>
-      </div>`;
+      const isPicked = !!answer && (answer[sec.key] || []).includes(i);
+      html += `<div class="option-item bowtie-item ${choiceClass(isPicked, sec.correct.includes(i), reveal)}"
+          data-key="${sec.key}" data-i="${i}" role="checkbox" aria-checked="${isPicked}"
+          ${locked ? 'aria-disabled="true"' : `tabindex="0" onclick="toggleBowtie('${sec.key}', ${i})"`}>${escapeHtml(item)}</div>`;
     });
     html += `</div>`;
   });
-  html += `</div>`;
-  return html;
+  return html + `</div>`;
+}
+
+// How close a multi-part answer was. "Incorrect" alone hides that a student
+// had three of four right, which is a very different thing to go and study.
+function partialNote(q, answered) {
+  const tally = (picked, right) => ({
+    hit: picked.filter(i => right.includes(i)).length,
+    of: right.length,
+    extra: picked.filter(i => !right.includes(i)).length,
+  });
+  let t;
+  if (q.type === 'sata') t = tally(answered, q.correct);
+  else if (q.type === 'ngn_matrix') {
+    const right = matrixModel(q).correct;
+    t = { hit: right.filter((c, i) => answered[i] === c).length, of: right.length, extra: 0 };
+  } else if (q.type === 'ngn_bowties') {
+    const b = bowtieModel(q);
+    t = [['causes', b.correctCauses], ['actions', b.correctActions], ['outcomes', b.correctOutcomes]]
+      .map(([k, right]) => tally(answered[k] || [], right))
+      .reduce((a, x) => ({ hit: a.hit + x.hit, of: a.of + x.of, extra: a.extra + x.extra }));
+  } else return '';
+  return `${t.hit} of ${t.of} right${t.extra ? `, plus ${t.extra} that didn't belong` : ''}`;
 }
 
 function renderFeedback(q, answered) {
-  const isCorrect = checkCorrect(q, answered);
-  const cls = isCorrect ? 'correct-fb' : 'incorrect-fb';
-  const headerCls = isCorrect ? 'correct' : 'incorrect';
-  const icon = isCorrect ? '✓' : '✗';
-  const label = isCorrect ? 'Correct!' : 'Incorrect';
-  return `<div class="feedback-box ${cls}" style="display:block">
-    <div class="fb-header ${headerCls}">${icon} ${label}</div>
+  const skipped = answered === undefined;
+  const ok = !skipped && checkCorrect(q, answered);
+  const note = skipped || ok ? '' : partialNote(q, answered);
+  const rationale = q.rationale || (q.matrix && q.matrix.rationale) || 'See the highlighted answers above.';
+  return `<div class="feedback-box ${ok ? 'correct-fb' : 'incorrect-fb'}" id="feedbackBox" style="display:block">
+    <div class="fb-header ${ok ? 'correct' : 'incorrect'}">${ok ? '✓ Correct!' : skipped ? '— Not answered' : '✗ Incorrect'}
+      ${note ? `<span class="fb-partial">${note}</span>` : ''}</div>
     <div class="fb-body">
-      <div class="rationale-title">Rationale:</div>
-      <p>${escapeHtml(q.rationale)}</p>
+      <div class="rationale-title">Rationale</div>
+      <p>${escapeHtml(rationale)}</p>
       ${q.tip ? `<div class="nclex-tip"><strong>NCLEX Tip:</strong> ${escapeHtml(q.tip)}</div>` : ''}
     </div>
   </div>`;
 }
 
+function sameSet(a, b) {
+  return a.length === b.length && a.every(x => b.includes(x));
+}
+
 function checkCorrect(q, answered) {
-  if (q.type === 'sata') {
-    if (!Array.isArray(answered)) return false;
-    const sortedA = [...answered].sort().join(',');
-    const sortedC = [...q.correct].sort().join(',');
-    return sortedA === sortedC;
-  }
-  if (q.type === 'ngn_matrix') {
-    if (!answered) return false;
-    return matrixModel(q).correct.every((c, i) => answered[i] === c);
-  }
+  if (answered === undefined || answered === null) return false;
+  if (q.type === 'sata') return Array.isArray(answered) && sameSet(answered, q.correct);
+  if (q.type === 'ngn_matrix') return matrixModel(q).correct.every((c, i) => answered[i] === c);
   if (q.type === 'ngn_bowties') {
-    if (!answered) return false;
     const b = bowtieModel(q);
-    const check = (key) => {
-      const a = (answered[key] || []).sort().join(',');
-      const c = b['correct'+key.charAt(0).toUpperCase()+key.slice(1)].sort().join(',');
-      return a === c;
-    };
-    return check('causes') && check('actions') && check('outcomes');
+    return sameSet(answered.causes || [], b.correctCauses)
+        && sameSet(answered.actions || [], b.correctActions)
+        && sameSet(answered.outcomes || [], b.correctOutcomes);
   }
   return answered === q.correct;
 }
@@ -4111,127 +4315,145 @@ function checkCorrect(q, answered) {
 // ══════════════════════════════════════════════════════════════════
 //  ANSWER SELECTION
 // ══════════════════════════════════════════════════════════════════
-let pendingAnswer = null;
-let pendingSATA = [];
-let pendingMatrix = {};
-let pendingBowtie = { causes: [], actions: [], outcomes: [] };
+let pendingAnswer, pendingSATA, pendingMatrix, pendingBowtie;
+
+function resetPending() {
+  pendingAnswer = null;
+  pendingSATA = [];
+  pendingMatrix = {};
+  pendingBowtie = { causes: [], actions: [], outcomes: [] };
+}
+resetPending();
+
+function pendingFor(q) {
+  return { sata: pendingSATA, ngn_matrix: pendingMatrix, ngn_bowties: pendingBowtie }[q.type] ?? pendingAnswer;
+}
+
+function isLocked() {
+  return examState.submitted || examState.answers[examState.currentIndex] !== undefined;
+}
+
+function toggleIn(arr, i) {
+  const pos = arr.indexOf(i);
+  if (pos > -1) arr.splice(pos, 1); else arr.push(i);
+}
+
+function markPicked(selector, isPicked) {
+  document.querySelectorAll(selector).forEach(el => {
+    const on = isPicked(el.dataset);
+    el.classList.toggle('selected', on);
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+}
 
 function selectMCQ(i) {
+  if (isLocked()) return;
   buzz('tap');
-  if (examState.answers[examState.currentIndex] !== undefined) return;
   pendingAnswer = i;
-  document.querySelectorAll('.option-item').forEach((el, idx) => {
-    el.classList.toggle('selected', idx === i);
-    document.querySelectorAll('.option-letter')[idx].style.borderColor = idx === i ? 'var(--teal)' : '';
-  });
+  markPicked('.option-item', d => +d.i === i);
 }
 
 function toggleSATA(i) {
+  if (isLocked()) return;
   buzz('tap');
-  if (examState.answers[examState.currentIndex] !== undefined) return;
-  const pos = pendingSATA.indexOf(i);
-  if (pos > -1) pendingSATA.splice(pos, 1);
-  else pendingSATA.push(i);
-  document.querySelectorAll('.option-item').forEach((el, idx) => {
-    el.classList.toggle('selected', pendingSATA.includes(idx));
-  });
+  toggleIn(pendingSATA, i);
+  markPicked('.option-item', d => pendingSATA.includes(+d.i));
 }
 
 function selectMatrix(ri, ci) {
+  if (isLocked()) return;
   buzz('tap');
-  if (examState.answers[examState.currentIndex] !== undefined) return;
   pendingMatrix[ri] = ci;
-  document.querySelectorAll('.matrix-radio').forEach(r => r.classList.remove('selected'));
-  document.querySelectorAll('.matrix-table tr').forEach((row, rowIdx) => {
-    if (rowIdx === 0) return;
-    const cells = row.querySelectorAll('td');
-    cells.forEach((cell, colIdx) => {
-      if (colIdx === 0) return;
-      const radio = cell.querySelector('.matrix-radio');
-      if (radio && pendingMatrix[rowIdx-1] === colIdx-1) radio.classList.add('selected');
-    });
-  });
+  markPicked('.matrix-radio', d => pendingMatrix[d.r] === +d.c);
 }
 
 function toggleBowtie(key, i) {
+  if (isLocked()) return;
   buzz('tap');
-  if (examState.answers[examState.currentIndex] !== undefined) return;
-  const arr = pendingBowtie[key];
-  const pos = arr.indexOf(i);
-  if (pos > -1) arr.splice(pos, 1);
-  else arr.push(i);
-  renderQuestion(); // re-render to show selection
-  // Re-mount because we re-rendered — re-point pending
-  // Quick trick: restore pendingBowtie state
+  toggleIn(pendingBowtie[key], i);
+  markPicked('.bowtie-item', d => pendingBowtie[d.key].includes(+d.i));
 }
 
 // ══════════════════════════════════════════════════════════════════
 //  SUBMIT
 // ══════════════════════════════════════════════════════════════════
 function submitAnswer() {
+  if (isLocked()) return;
   const q = examState.questions[examState.currentIndex];
-  let answer;
-  if (q.type === 'mcq') {
-    if (pendingAnswer === null) { shakeSubmit(); return; }
-    answer = pendingAnswer;
-  } else if (q.type === 'sata') {
-    if (pendingSATA.length === 0) { shakeSubmit(); return; }
-    answer = [...pendingSATA];
-  } else if (q.type === 'ngn_matrix') {
-    const totalRows = matrixModel(q).rows.length;
-    if (Object.keys(pendingMatrix).length < totalRows) { shakeSubmit(); return; }
-    answer = { ...pendingMatrix };
+  const answer = pendingFor(q);
+  if (q.type === 'ngn_matrix') {
+    if (Object.keys(answer).length < matrixModel(q).rows.length) { shakeSubmit('Answer every row'); return; }
   } else if (q.type === 'ngn_bowties') {
-    answer = JSON.parse(JSON.stringify(pendingBowtie));
-  } else {
-    if (pendingAnswer === null) { shakeSubmit(); return; }
-    answer = pendingAnswer;
+    const b = bowtieModel(q);
+    if (['causes', 'actions', 'outcomes'].some(k => b[k].length && !answer[k].length)) {
+      shakeSubmit('Pick from every column'); return;
+    }
+  } else if (answer === null || (Array.isArray(answer) && !answer.length)) {
+    shakeSubmit('Select an answer'); return;
   }
 
   examState.answers[examState.currentIndex] = answer;
-  const _wasCorrect = checkCorrect(q, answer);
-  registerAnswerFeedback(_wasCorrect, _wasCorrect ? 12 : 2);
-  pendingAnswer = null; pendingSATA = []; pendingMatrix = {}; pendingBowtie = {causes:[],actions:[],outcomes:[]};
+  resetPending();
+  registerAnswerFeedback(checkCorrect(q, answer));
+  saveSession();
 
-  renderQuestion();
-  updatePaletteGrid();
+  if (!examState.tutorMode) { nextQuestion(); return; }
+  renderQuestion(true);
+  document.getElementById('btnNext').focus({ preventScroll: true });
+  // Bring the rationale into view without losing sight of the options.
+  const top = document.getElementById('feedbackBox').getBoundingClientRect().top;
+  if (top > innerHeight * 0.5) {
+    window.scrollBy({ top: top - innerHeight * 0.4, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
 }
 
-function shakeSubmit() {
+let _shakeTimer = null;
+function shakeSubmit(msg) {
   const btn = document.getElementById('btnSubmit');
   btn.style.animation = 'shake 0.3s ease';
-  btn.textContent = 'Please select an answer';
-  setTimeout(() => { btn.style.animation = ''; btn.textContent = 'Submit Answer'; }, 1500);
+  btn.textContent = msg;
+  clearTimeout(_shakeTimer);
+  _shakeTimer = setTimeout(() => { btn.style.animation = ''; btn.textContent = 'Submit Answer'; }, 1500);
 }
 
 // ══════════════════════════════════════════════════════════════════
-//  NAVIGATION
+//  MOVING BETWEEN QUESTIONS
 // ══════════════════════════════════════════════════════════════════
+function jumpTo(i) {
+  if (i !== examState.currentIndex) resetPending();   // a pick never carries over to another question
+  examState.currentIndex = i;
+  saveSession();
+  renderQuestion();
+  closePalette();
+}
+
+function unansweredCount() {
+  return examState.questions.length - Object.keys(examState.answers).length;
+}
+
 function nextQuestion() {
-  const total = examState.questions.length;
-  if (examState.currentIndex < total - 1) {
-    examState.currentIndex++;
-    pendingAnswer = null; pendingSATA = []; pendingMatrix = {};
-    renderQuestion();
-  } else {
-    endExam();
-  }
+  if (examState.currentIndex < examState.questions.length - 1) jumpTo(examState.currentIndex + 1);
+  else if (examState.submitted) showScreen('results');
+  else if (unansweredCount() > 0) { renderQuestion(true); openEndModal(); }
+  else endExam();
 }
 
 function prevQuestion() {
-  if (examState.currentIndex > 0) {
-    examState.currentIndex--;
-    pendingAnswer = null; pendingSATA = []; pendingMatrix = {};
-    renderQuestion();
-  }
+  if (examState.currentIndex > 0) jumpTo(examState.currentIndex - 1);
 }
 
+// Flags persist with your progress, so a question flagged today is still in
+// the "Flagged" list next week.
+function isFlagged(id) { return !!progressData && (progressData.bookmarks || []).includes(id); }
+
 function flagQuestion() {
-  const idx = examState.currentIndex;
-  if (examState.flags.has(idx)) examState.flags.delete(idx);
-  else examState.flags.add(idx);
-  renderQuestion();
-  updatePaletteGrid();
+  const id = examState.questions[examState.currentIndex].id;
+  if (!progressData) progressData = _progressEmpty();
+  if (!progressData.bookmarks) progressData.bookmarks = [];
+  toggleIn(progressData.bookmarks, id);
+  _autoSaveProgress();
+  renderQuestion(true);
+  floatToast(isFlagged(id) ? '🚩 Saved to your flagged list' : 'Flag removed', '');
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -4244,184 +4466,195 @@ function togglePalette() {
 function closePalette() { document.getElementById('paletteDrawer').classList.remove('open'); }
 
 function updatePaletteGrid() {
-  const grid = document.getElementById('paletteGrid');
-  if (!grid) return;
-  grid.innerHTML = examState.questions.map((q, i) => {
-    let cls = '';
-    if (i === examState.currentIndex) cls = 'current';
-    else if (examState.answers[i] !== undefined) cls = 'answered';
-    if (examState.flags.has(i)) cls = 'flagged';
-    return `<div class="palette-q ${cls}" onclick="jumpTo(${i})">${i+1}</div>`;
+  document.getElementById('paletteGrid').innerHTML = examState.questions.map((q, i) => {
+    const done = examState.answers[i] !== undefined;
+    const cls = [done && 'answered', isFlagged(q.id) && 'flagged', i === examState.currentIndex && 'current'].filter(Boolean).join(' ');
+    return `<button class="palette-q ${cls}" onclick="jumpTo(${i})" aria-label="Question ${i + 1}${done ? ', answered' : ''}">${i + 1}</button>`;
   }).join('');
-}
-
-function jumpTo(i) {
-  examState.currentIndex = i;
-  renderQuestion();
-  closePalette();
 }
 
 // ══════════════════════════════════════════════════════════════════
 //  END EXAM / RESULTS
 // ══════════════════════════════════════════════════════════════════
-function openEndModal() { document.getElementById('endModal').classList.add('active'); }
+function openEndModal() {
+  if (examState.submitted) { showScreen('results'); return; }
+  const left = unansweredCount();
+  document.getElementById('endModalBody').textContent = left
+    ? `${left} of ${examState.questions.length} questions are still unanswered. They won't count against your score. You can also save and come back later.`
+    : 'Every question is answered. Ready to see how you did?';
+  document.getElementById('endModal').classList.add('active');
+  document.getElementById('btnKeepGoing').focus();
+}
 function closeEndModal() { document.getElementById('endModal').classList.remove('active'); }
 
+function keepGoing() {
+  closeEndModal();
+  // From the last question, "keep going" means the first one left blank.
+  const onAnswered = examState.answers[examState.currentIndex] !== undefined;
+  const open = examState.questions.findIndex((_, i) => examState.answers[i] === undefined);
+  if (onAnswered && open > -1 && examState.mode !== 'cat') jumpTo(open);
+}
+
+// Records the session exactly once. Reviewing a question afterwards and
+// pressing "Next" used to land here again and count everything twice.
 function endExam() {
   closeEndModal();
+  if (examState.submitted) { showScreen('results'); return; }
   stopExamTimer();
+  clearSavedSession();
+  if (!Object.keys(examState.answers).length) {
+    showScreen('home');
+    floatToast('Nothing answered, so nothing was recorded', '');
+    return;
+  }
+  examState.submitted = true;
   showResults();
 }
 
 function showResults() {
   const _gameBefore = gameSnapshot(progressData);
-  const questions = examState.questions;
-  const answers = examState.answers;
-  let correct = 0, total = questions.length, answered = 0;
+  const { questions, answers } = examState;
+  const total = questions.length;
+  let correct = 0, answered = 0;
   const domainResults = {};
-
+  // Unanswered questions count towards nothing: they used to be recorded as
+  // wrong in the domain totals, which dragged domain accuracy down whenever
+  // a session was ended early.
   questions.forEach((q, i) => {
-    if (!domainResults[q.domain]) domainResults[q.domain] = { correct: 0, total: 0 };
-    if (answers[i] !== undefined) {
-      answered++;
-      if (checkCorrect(q, answers[i])) {
-        correct++;
-        domainResults[q.domain].correct++;
-      }
-      domainResults[q.domain].total++;
-    } else {
-      domainResults[q.domain].total++;
-    }
+    if (answers[i] === undefined) return;
+    const d = domainResults[q.domain] || (domainResults[q.domain] = { correct: 0, total: 0 });
+    answered++; d.total++;
+    if (checkCorrect(q, answers[i])) { correct++; d.correct++; }
   });
 
-  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-  const pass = pct >= 65;
-  const mins = Math.floor(examState.totalElapsed / 60);
-  const secs = examState.totalElapsed % 60;
-  const timeStr = `${mins}m ${secs}s`;
-
-  // Score ring
+  const pct = Math.round((correct / answered) * 100);
+  const timeStr = `${Math.floor(examState.elapsed / 60)}m ${examState.elapsed % 60}s`;
+  const missed = questions.filter((q, i) => answers[i] !== undefined && !checkCorrect(q, answers[i]));
   const circumference = 2 * Math.PI * 80;
-  const strokeDash = (pct / 100) * circumference;
-  const ringColor = pct >= 65 ? 'var(--teal)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
+  const ringColor = pct >= PRACTICE_GOAL ? 'var(--teal)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
 
-  let html = `<div class="results-header">
-    <div class="results-badge">${pass ? '🎉' : '📚'}</div>
-    <h2 class="results-title">${pass ? 'Outstanding Performance!' : 'Keep Studying!'}</h2>
-    <p class="results-sub">${pass ? 'You are performing at NCLEX passing level. Keep this momentum!' : 'Review the rationales below and focus on your weak areas.'}</p>
+  document.getElementById('resultsContent').innerHTML = `<div class="results-header">
+    <h2 class="results-title">${!missed.length ? 'Clean sheet! 🎉' : pct >= PRACTICE_GOAL ? 'Strong session 🎉' : 'Good reps. Now fix the misses 📚'}</h2>
+    <p class="results-sub">${!missed.length ? 'Every question you answered was right.'
+      : `You missed ${missed.length}. Going back over them now is the most useful thing you can do next.`}</p>
   </div>
 
   <div class="score-ring-wrap">
     <div class="score-ring">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="80" fill="none" stroke="var(--navy-mid)" stroke-width="14"/>
         <circle cx="100" cy="100" r="80" fill="none" stroke="${ringColor}" stroke-width="14"
-          stroke-dasharray="${strokeDash} ${circumference}" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+          stroke-dasharray="${(pct / 100) * circumference} ${circumference}" stroke-linecap="round"/>
       </svg>
       <div class="score-ring-inner">
         <div class="score-pct" style="color:${ringColor}">${pct}%</div>
-        <div class="score-pct-label">Score</div>
+        <div class="score-pct-label">${correct} of ${answered}</div>
       </div>
     </div>
+  </div>
+
+  <div id="sessionRewards"></div>
+
+  <div class="results-cta results-cta-top">
+    ${missed.length ? `<button class="btn btn-primary" onclick="startReview('session')">Redo my ${missed.length} ${missed.length === 1 ? 'miss' : 'misses'} →</button>` : ''}
+    <button class="btn ${missed.length ? 'btn-secondary' : 'btn-primary'}" onclick="startSetup('${missed.length ? 'practice' : 'rapid'}')">New session</button>
+    <button class="btn btn-secondary" onclick="showProgressDashboard()">My progress</button>
+    <button class="btn btn-secondary" onclick="showScreen('home')">Home</button>
   </div>
 
   <div class="score-cards">
     <div class="score-card correct"><div class="score-card-num">${correct}</div><div class="score-card-lbl">Correct</div></div>
     <div class="score-card incorrect"><div class="score-card-num">${answered - correct}</div><div class="score-card-lbl">Incorrect</div></div>
-    <div class="score-card"><div class="score-card-num">${total - answered}</div><div class="score-card-lbl">Skipped</div></div>
-    <div class="score-card time"><div class="score-card-num">${timeStr}</div><div class="score-card-lbl">Time Used</div></div>
-  </div>
-
-  <div id="sessionRewards"></div>
-
-  <div class="ncsbn-bar">
-    <div class="ncsbn-icon">ℹ️</div>
-    <div class="ncsbn-text">The real NCLEX uses the <strong>NCSBN Next Gen NCLEX (NGN)</strong> computerized adaptive testing (CAT) model. You need to demonstrate clinical judgment above the passing standard. A score of <strong>≥65%</strong> in practice generally indicates readiness. Focus on domains below 60%.</div>
+    <div class="score-card"><div class="score-card-num">${total - answered}</div><div class="score-card-lbl">Unanswered</div></div>
+    <div class="score-card time"><div class="score-card-num">${timeStr}</div><div class="score-card-lbl">Time</div></div>
   </div>
 
   <div class="domain-breakdown">
-    <div class="domain-title">Performance by Clinical Domain</div>
-    ${Object.entries(domainResults).map(([domain, data]) => {
-      const dpct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
-      const barColor = dpct >= 70 ? 'linear-gradient(90deg,var(--teal),var(--sky))' : dpct >= 50 ? 'linear-gradient(90deg,var(--gold),#ffaa00)' : 'linear-gradient(90deg,var(--red),#ff9999)';
-      return `<div class="domain-row">
-        <div class="domain-name">${domainLabel(domain)}</div>
-        <div class="domain-bar-wrap"><div class="domain-bar" style="width:${dpct}%;background:${barColor}"></div></div>
-        <div class="domain-pct">${dpct}% (${data.correct}/${data.total})</div>
-      </div>`;
+    <div class="domain-title">This session by domain</div>
+    ${Object.entries(domainResults).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total).map(([d, v]) => {
+      const p = Math.round((v.correct / v.total) * 100);
+      return `<div class="domain-row"><div class="domain-name">${domainLabel(d)}</div>
+        <div class="domain-bar-wrap"><div class="domain-bar" style="width:${p}%"></div></div>
+        <div class="domain-pct">${v.correct}/${v.total}</div></div>`;
     }).join('')}
   </div>
 
-  <div class="review-section">
-    <div class="domain-title">Question Review</div>
+  <div class="review-section${missed.length ? ' only-missed' : ''}" id="reviewSection">
+    <div class="review-head"><div class="domain-title">Question review</div>
+      ${missed.length ? `<div class="chip-group">
+        <button class="chip selected" aria-pressed="true" onclick="filterReview(this, true)">Missed (${missed.length})</button>
+        <button class="chip" aria-pressed="false" onclick="filterReview(this, false)">All (${total})</button></div>` : ''}
+    </div>
     ${questions.map((q, i) => {
       const ans = answers[i];
-      const isCorrect = ans !== undefined && checkCorrect(q, ans);
-      const statusCls = ans === undefined ? '' : (isCorrect ? 'correct' : 'incorrect');
-      const statusLabel = ans === undefined ? '—' : (isCorrect ? '✓ Correct' : '✗ Incorrect');
-      return `<div class="review-item" onclick="reviewItem(${i})">
-        <div class="review-item-header">
-          <div class="review-status ${statusCls}"></div>
-          <strong style="font-size:0.82rem;color:var(--muted)">Q${i+1}</strong>
-          <span class="q-category-badge" style="font-size:0.7rem;padding:2px 8px">${domainLabel(q.domain)}</span>
-          <span style="font-size:0.78rem;color:${isCorrect?'var(--green)':'var(--red)'};margin-left:auto">${statusLabel}</span>
-        </div>
-        <div class="review-q-text">${escapeHtml(q.stem.substring(0, 120))}${q.stem.length > 120 ? '…' : ''}</div>
-        ${!isCorrect && ans !== undefined ? `<div class="review-answer">
-          <span class="correct-ans">✓ Correct: ${escapeHtml(getCorrectLabel(q))}</span>
-        </div>` : ''}
-      </div>`;
+      const status = ans === undefined ? 'skipped' : checkCorrect(q, ans) ? 'correct' : 'incorrect';
+      return `<button class="review-item ${status}" onclick="reviewItem(${i})">
+        <span class="review-item-header">
+          <span class="review-status ${status}"></span>
+          <strong>Q${i + 1}</strong>
+          <span class="q-category-badge">${domainLabel(q.domain)}</span>
+          <span class="review-label">${{ skipped: '— Unanswered', correct: '✓ Correct', incorrect: '✗ Incorrect' }[status]}</span>
+        </span>
+        <span class="review-q-text">${escapeHtml(q.stem.length > 160 ? q.stem.slice(0, 160) + '…' : q.stem)}</span>
+        ${status === 'incorrect' ? `<span class="review-answer">✓ ${escapeHtml(getCorrectLabel(q))}</span>` : ''}
+      </button>`;
     }).join('')}
-  </div>
+  </div>`;
 
-  <div class="results-cta">
-    <button class="btn btn-primary" onclick="startSetup('practice')">Retake Practice ↻</button>
-    <button class="btn btn-secondary" onclick="showScreen('home')">← Back to Home</button>
-    <button class="btn btn-secondary" onclick="startSetup('cat')">Try CAT Simulation →</button>
-  </div>
-  <div style="height:60px"></div>
-  `;
-
-  document.getElementById('resultsContent').innerHTML = html;
-  showScreen('results');
-  stopExamTimer();
   saveSessionToProgress(questions, answers, domainResults, correct, answered, pct, examState.mode, timeStr);
-
   const _gameAfter = gameSnapshot(progressData);
-  const _rewards = document.getElementById('sessionRewards');
-  if (_rewards) _rewards.innerHTML = renderSessionRewards(_gameBefore, _gameAfter);
-  const _rankedUp = _gameAfter.rank.index > _gameBefore.rank.index;
-  const _newBadges = _gameAfter.badges.length - _gameBefore.badges.length;
-  if (_rankedUp) { buzz('rankup'); celebrate('big'); }
-  else if (_newBadges > 0) { buzz('unlock'); celebrate('small'); }
-  else if (dailyProgress(progressData).met) { buzz('goal'); }
+  document.getElementById('sessionRewards').innerHTML = renderSessionRewards(_gameBefore, _gameAfter);
+  showScreen('results');
+
+  if (_gameAfter.rank.index > _gameBefore.rank.index) { buzz('rankup'); celebrate('big'); }
+  else if (_gameAfter.badges.length > _gameBefore.badges.length) { buzz('unlock'); celebrate('small'); }
+  else if (_gameAfter.stats.questsDone > _gameBefore.stats.questsDone) buzz('goal');
 }
 
+function filterReview(btn, onlyMissed) {
+  btn.parentElement.querySelectorAll('.chip').forEach(c => setChip(c, c === btn));
+  document.getElementById('reviewSection').classList.toggle('only-missed', onlyMissed);
+}
+
+// Full text, not a letter: option order differs from session to session.
 function getCorrectLabel(q) {
-  if (q.type === 'sata') return q.options.filter((_,i) => q.correct.includes(i)).map((o,i) => `${String.fromCharCode(65+q.correct[i])}`).join(', ');
-  if (q.type === 'mcq') return `Option ${String.fromCharCode(65 + q.correct)}: ${q.options[q.correct].substring(0,50)}`;
-  return 'See rationale';
+  if (!q.options) return 'Open to see the full answer';
+  return [].concat(q.correct).map(i => optionText(q.options[i])).join(' • ');
 }
 
 function reviewItem(i) {
-  examState.currentIndex = i;
   showScreen('exam');
-  renderQuestion();
+  jumpTo(i);
 }
 
 // ══════════════════════════════════════════════════════════════════
-//  AI INSIGHT
+//  KEYBOARD
 // ══════════════════════════════════════════════════════════════════
-// Renders the built-in clinical rationale (q.tip) for the current question.
-// Insights are static, curated rationales bundled with each question — no
-// network call is made (a browser-side API key would be exposed publicly).
-function loadAIInsight(q) {
-  const panel = document.getElementById('aiInsight');
-  const body = document.getElementById('aiInsightBody');
-  if (!panel || !body) return;
-  panel.classList.add('visible');
-  body.textContent = q.tip || 'Review the rationale and key concepts above.';
-}
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, role = t.getAttribute && t.getAttribute('role');
+  if (e.key === 'Escape') { closeEndModal(); closePalette(); return; }
+
+  // Native buttons, selects and inputs already handle Enter and Space.
+  const native = /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t.tagName);
+  const press = e.key === 'Enter' || e.key === ' ';
+  if (press && native) return;
+  if (press && /^(button|radio|checkbox)$/.test(role || '')) {
+    // Enter on an option that is already chosen falls through to submit.
+    if (!(e.key === 'Enter' && t.classList.contains('selected'))) { e.preventDefault(); t.click(); return; }
+  }
+
+  if (!screenActive('exam') || document.getElementById('endModal').classList.contains('active')
+      || document.getElementById('paletteDrawer').classList.contains('open')) return;
+  const q = examState.questions[examState.currentIndex];
+  if (/^[1-9]$/.test(e.key) && q.options) {
+    const orig = optionOrder(q)[+e.key - 1];
+    if (orig !== undefined) (q.type === 'sata' ? toggleSATA : selectMCQ)(orig);
+  } else if (e.key === 'Enter') { e.preventDefault(); if (isLocked()) nextQuestion(); else submitAnswer(); }
+  else if (e.key === 'f' || e.key === 'F') flagQuestion();
+  else if (e.key === 'ArrowRight' && isLocked()) nextQuestion();
+  else if (e.key === 'ArrowLeft' && (examState.mode !== 'cat' || examState.submitted)) prevQuestion();
+});
 
 // ══════════════════════════════════════════════════════════════════
 //  HELPERS
@@ -4971,7 +5204,7 @@ function initMantra() {
   setInterval(showMantra, 6000);
 }
 
-document.addEventListener('DOMContentLoaded', () => { initMemes(); initMantra(); initMnemonics(); initProgress(); initHaptics(); initServiceWorker(); initInstallHint(); });
+document.addEventListener('DOMContentLoaded', () => { initMemes(); initMantra(); initMnemonics(); initProgress(); initHaptics(); initVizTips(); initServiceWorker(); initInstallHint(); });
 
 // ══════════════════════════════════════════════════════════════════
 //  PROGRESS TRACKING
@@ -4979,8 +5212,14 @@ document.addEventListener('DOMContentLoaded', () => { initMemes(); initMantra();
 const _DOMAINS_ALL = ['management','safety','health','psychosocial','basic','pharmacology','reduction','physio'];
 let progressData = null;
 
+// Local calendar date. toISOString() is UTC, so an evening session in the US
+// used to be filed under tomorrow, which could break a real streak.
+function localDate(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function _progressEmpty() {
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDate();
   return {
     version: '1.0',
     createdAt: today,
@@ -4989,15 +5228,56 @@ function _progressEmpty() {
     totalCorrect: 0,
     sessions: [],
     domainTotals: Object.fromEntries(_DOMAINS_ALL.map(d => [d, {correct:0, total:0}])),
-    questionHistory: {}
+    questionHistory: {},
+    bookmarks: []
   };
+}
+
+// Rebuilds a progress object from untrusted JSON (an imported file or old
+// localStorage), keeping only known fields with the expected types. Anything
+// a file leaves out degrades to zero, so exports of any age still load.
+function normalizeProgress(raw) {
+  if (!raw || !raw.version || !Array.isArray(raw.sessions)) throw new Error('Invalid format');
+  const num = v => (Number.isFinite(+v) && +v > 0 ? +v : 0);
+  const date = v => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+  const tallies = src => {
+    const out = {};
+    Object.entries(src || {}).forEach(([k, v]) => {
+      const d = k === 'psycho' ? 'psychosocial' : k;    // legacy key
+      if (!_DOMAINS_ALL.includes(d) || !v) return;
+      const t = out[d] || (out[d] = { correct: 0, total: 0 });
+      t.correct += num(v.correct); t.total += num(v.total);
+    });
+    return out;
+  };
+  const p = _progressEmpty();
+  p.createdAt = date(raw.createdAt) || p.createdAt;
+  p.lastUpdated = date(raw.lastUpdated) || p.lastUpdated;
+  p.totalAnswered = num(raw.totalAnswered);
+  p.totalCorrect = num(raw.totalCorrect);
+  Object.assign(p.domainTotals, tallies(raw.domainTotals));
+  p.sessions = raw.sessions.filter(s => s && date(s.date)).map(s => {
+    const out = { date: s.date, mode: String(s.mode || 'practice').slice(0, 20), answered: num(s.answered),
+      correct: num(s.correct), pct: num(s.pct), time: String(s.time || '').slice(0, 12),
+      bestCombo: num(s.bestCombo), domains: tallies(s.domains) };
+    ['secs', 'fixed', 'ngn'].forEach(k => { if (s[k] !== undefined) out[k] = num(s[k]); });
+    return out;
+  });
+  Object.entries(raw.questionHistory || {}).forEach(([id, h]) => {
+    if (!/^\d+$/.test(id) || !h) return;
+    p.questionHistory[id] = { seen: num(h.seen), correct: num(h.correct), lastSeen: date(h.lastSeen) };
+    if (h.box !== undefined) p.questionHistory[id].box = num(h.box);
+  });
+  p.bookmarks = [...new Set((Array.isArray(raw.bookmarks) ? raw.bookmarks : []).filter(Number.isInteger))];
+  return p;
 }
 
 function initProgress() {
   try {
     const stored = localStorage.getItem('nclexProgress');
-    if (stored) { progressData = JSON.parse(stored); updateProgressBadge(); }
+    if (stored) progressData = normalizeProgress(JSON.parse(stored));
   } catch(e) { progressData = null; }
+  renderHome();
 }
 
 function _autoSaveProgress() {
@@ -5005,20 +5285,57 @@ function _autoSaveProgress() {
   try { localStorage.setItem('nclexProgress', JSON.stringify(progressData)); } catch(e) {}
 }
 
+function hasProgress() { return !!progressData && progressData.totalAnswered > 0; }
+
 function updateProgressBadge() {
   const badge = document.getElementById('progressBadge');
-  const text = document.getElementById('progressBadgeText');
   updateRankPill();
-  if (!badge || !text) return;
-  if (!progressData || progressData.totalAnswered === 0) { badge.style.display = 'none'; return; }
+  if (!hasProgress()) { badge.style.display = 'none'; return; }
   const pct = Math.round((progressData.totalCorrect / progressData.totalAnswered) * 100);
-  text.textContent = `${progressData.totalAnswered} answered · ${pct}% overall`;
+  document.getElementById('progressBadgeText').textContent =
+    `${progressData.totalAnswered.toLocaleString()} answered · ${pct}% overall`;
   badge.style.display = 'flex';
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  REVIEW QUEUE — missed questions, spaced out
+// ══════════════════════════════════════════════════════════════════
+// A missed question is due straight away. Each later correct answer moves it
+// up a box and pushes it further out; another miss sends it back to box 0.
+// After the last box it leaves the queue. Only questions that were missed at
+// least once are ever queued.
+const REVIEW_GAPS = [0, 1, 3, 7, 16];   // days until due, per box
+
+function isDue(h, today) {
+  if (!h || h.correct >= h.seen) return false;
+  const box = h.box || 0;               // absent in older exports: treat as just missed
+  return box < REVIEW_GAPS.length && (!h.lastSeen || _dayGap(h.lastSeen, today) >= REVIEW_GAPS[box]);
+}
+
+function dueQuestions() {
+  if (!progressData) return [];
+  const today = localDate(), hist = progressData.questionHistory;
+  return QUESTION_BANK.filter(q => isDue(hist[q.id], today))
+    .sort((a, b) => (hist[a.id].box || 0) - (hist[b.id].box || 0)
+      || (hist[a.id].correct / hist[a.id].seen) - (hist[b.id].correct / hist[b.id].seen));
+}
+
+function flaggedQuestions() { return QUESTION_BANK.filter(q => isFlagged(q.id)); }
+
+function startReview(kind) {
+  let questions;
+  if (kind === 'session') {
+    questions = examState.questions.filter((q, i) =>
+      examState.answers[i] !== undefined && !checkCorrect(q, examState.answers[i]));
+  } else {
+    questions = (kind === 'flagged' ? flaggedQuestions() : dueQuestions()).slice(0, 20);
+  }
+  launchSession(shuffled(questions), 'review', { tutorMode: true, timerEnabled: false });
 }
 
 function saveSessionToProgress(questions, answers, domainResults, correct, answered, pct, mode, timeStr) {
   if (!progressData) progressData = _progressEmpty();
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDate();
   progressData.lastUpdated = today;
   progressData.totalAnswered += answered;
   progressData.totalCorrect += correct;
@@ -5029,18 +5346,23 @@ function saveSessionToProgress(questions, answers, domainResults, correct, answe
     progressData.domainTotals[domain].total += data.total;
   });
 
+  let fixed = 0, ngn = 0;
   questions.forEach((q, i) => {
-    const ans = answers[i];
-    if (ans === undefined) return;
-    const id = String(q.id);
-    if (!progressData.questionHistory[id]) progressData.questionHistory[id] = {seen:0, correct:0, lastSeen:null};
-    progressData.questionHistory[id].seen++;
-    if (checkCorrect(q, ans)) progressData.questionHistory[id].correct++;
-    progressData.questionHistory[id].lastSeen = today;
+    if (answers[i] === undefined) return;
+    const h = progressData.questionHistory[q.id] || (progressData.questionHistory[q.id] = {seen:0, correct:0, lastSeen:null});
+    const wasDue = isDue(h, today), wasMissed = h.correct < h.seen;
+    if (q.ngn) ngn++;
+    h.seen++;
+    if (checkCorrect(q, answers[i])) {
+      h.correct++;
+      if (wasDue) { h.box = (h.box || 0) + 1; fixed++; }
+      else if (wasMissed) h.box = h.box || 0;     // answered early: no promotion
+    } else h.box = 0;
+    h.lastSeen = today;
   });
 
   progressData.sessions.push({ date: today, mode, answered, correct, pct, time: timeStr,
-    bestCombo: (typeof examState !== 'undefined' && examState.bestCombo) || 0,
+    secs: examState.elapsed, bestCombo: examState.bestCombo || 0, fixed, ngn,
     domains: Object.fromEntries(Object.entries(domainResults).map(([d,v]) => [d,{correct:v.correct,total:v.total}]))
   });
 
@@ -5049,20 +5371,55 @@ function saveSessionToProgress(questions, answers, domainResults, correct, answe
 }
 
 function exportProgress() {
-  if (!progressData || progressData.totalAnswered === 0) {
-    alert('No progress to export yet. Complete at least one session first!'); return;
+  if (!hasProgress()) {
+    floatToast('Nothing to export yet. Finish a session first.', ''); return;
   }
-  progressData.lastUpdated = new Date().toISOString().slice(0,10);
   const blob = new Blob([JSON.stringify(progressData, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `nclex-progress-${progressData.lastUpdated}.json`;
+  a.download = `nclex-progress-${localDate()}.json`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function triggerImport() {
   document.getElementById('progressFileInput').click();
+}
+
+// Merges a loaded file into current progress. Sessions already present are
+// skipped, so loading the same backup twice no longer doubles every number.
+function mergeProgress(cur, loaded) {
+  const sig = s => [s.date, s.mode, s.answered, s.correct, s.time].join('|');
+  const have = {};
+  cur.sessions.forEach(s => { have[sig(s)] = (have[sig(s)] || 0) + 1; });
+  const fresh = loaded.sessions.filter(s => (have[sig(s)] ? (have[sig(s)]--, false) : true));
+  const overlap = loaded.sessions.length > fresh.length;
+
+  const add = (t, v) => { t.correct += v.correct; t.total += v.total; };
+  if (overlap) {
+    fresh.forEach(s => {
+      cur.totalAnswered += s.answered;
+      cur.totalCorrect += s.correct;
+      Object.entries(s.domains).forEach(([d, v]) => add(cur.domainTotals[d], v));
+    });
+  } else {
+    cur.totalAnswered += loaded.totalAnswered;
+    cur.totalCorrect += loaded.totalCorrect;
+    Object.entries(loaded.domainTotals).forEach(([d, v]) => add(cur.domainTotals[d], v));
+  }
+  Object.entries(loaded.questionHistory).forEach(([id, v]) => {
+    const h = cur.questionHistory[id];
+    if (!h) { cur.questionHistory[id] = v; return; }
+    const newer = (v.lastSeen || '') > (h.lastSeen || '') ? v : h;
+    // Shared history can't be split per session, so keep the fuller record.
+    const base = overlap ? (v.seen > h.seen ? v : h) : { seen: h.seen + v.seen, correct: h.correct + v.correct };
+    cur.questionHistory[id] = { seen: base.seen, correct: base.correct, lastSeen: newer.lastSeen,
+      ...(newer.box !== undefined && { box: newer.box }) };
+  });
+  cur.sessions = [...cur.sessions, ...fresh].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  cur.bookmarks = [...new Set([...cur.bookmarks, ...loaded.bookmarks])];
+  cur.lastUpdated = localDate();
+  return fresh.length;
 }
 
 function importProgressFile(event) {
@@ -5071,31 +5428,17 @@ function importProgressFile(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      const loaded = JSON.parse(e.target.result);
-      if (!loaded.version || !Array.isArray(loaded.sessions)) throw new Error('Invalid format');
-      if (progressData && progressData.totalAnswered > 0) {
-        progressData.totalAnswered += loaded.totalAnswered || 0;
-        progressData.totalCorrect += loaded.totalCorrect || 0;
-        progressData.sessions = [...(loaded.sessions || []), ...progressData.sessions]
-          .sort((a,b) => a.date < b.date ? -1 : 1);
-        Object.entries(loaded.domainTotals || {}).forEach(([d,v]) => {
-          if (!progressData.domainTotals[d]) progressData.domainTotals[d] = {correct:0, total:0};
-          progressData.domainTotals[d].correct += v.correct || 0;
-          progressData.domainTotals[d].total += v.total || 0;
-        });
-        Object.entries(loaded.questionHistory || {}).forEach(([id,v]) => {
-          if (!progressData.questionHistory[id]) progressData.questionHistory[id] = {seen:0, correct:0, lastSeen:null};
-          progressData.questionHistory[id].seen += v.seen || 0;
-          progressData.questionHistory[id].correct += v.correct || 0;
-          progressData.questionHistory[id].lastSeen = v.lastSeen || progressData.questionHistory[id].lastSeen;
-        });
-        progressData.lastUpdated = new Date().toISOString().slice(0,10);
-      } else {
+      const loaded = normalizeProgress(JSON.parse(e.target.result));
+      let added = loaded.sessions.length;
+      if (hasProgress()) added = mergeProgress(progressData, loaded);
+      else {
+        loaded.bookmarks = [...new Set([...loaded.bookmarks, ...((progressData && progressData.bookmarks) || [])])];
         progressData = loaded;
       }
       _autoSaveProgress();
       updateProgressBadge();
       showProgressDashboard();
+      floatToast(added ? `Loaded ${added} session${added === 1 ? '' : 's'}` : 'Already up to date, nothing new in that file', 'good');
     } catch(err) {
       alert('Could not load progress file. Make sure it\'s a valid NCLEX Pro progress JSON.');
     }
@@ -5105,127 +5448,304 @@ function importProgressFile(event) {
 }
 
 function clearProgress() {
-  if (!confirm('Clear all progress data? This cannot be undone.')) return;
+  if (!confirm('Clear all progress data, including flagged questions? This cannot be undone.')) return;
   progressData = null;
   localStorage.removeItem('nclexProgress');
-  updateProgressBadge();
   showScreen('home');
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  METRICS — all derived from progressData
+// ══════════════════════════════════════════════════════════════════
+const PRACTICE_GOAL = 65;     // this app's own practice target, not an NCSBN pass mark
+const MIN_SAMPLE = 10;        // below this a percentage is mostly luck
+
+let _bankById = null;
+function bankById() { return _bankById || (_bankById = new Map(QUESTION_BANK.map(q => [String(q.id), q]))); }
+
+// Tallies question history by any question attribute.
+function historyBy(data, keyFn) {
+  const out = {};
+  Object.entries(data.questionHistory || {}).forEach(([id, h]) => {
+    const q = bankById().get(id);
+    if (!q) return;
+    const t = out[keyFn(q)] || (out[keyFn(q)] = { correct: 0, total: 0 });
+    t.correct += h.correct; t.total += h.seen;
+  });
+  return out;
+}
+
+// Stored domainTotals from older versions counted unanswered questions as
+// wrong. When the per-question history is complete it gives the true figure,
+// so prefer it; that also repairs existing users' numbers.
+function domainTallies(data) {
+  const seen = Object.values(data.questionHistory || {}).reduce((a, h) => a + h.seen, 0);
+  return seen === data.totalAnswered ? historyBy(data, q => q.domain) : data.domainTotals;
+}
+
+const pctOf = t => Math.round((t.correct / t.total) * 100);
+
+// Weakest first. Domains with too few answers to judge go last.
+function domainRanking(data) {
+  return Object.entries(domainTallies(data)).filter(([, v]) => v.total > 0)
+    .map(([domain, v]) => ({ domain, ...v, pct: pctOf(v), early: v.total < MIN_SAMPLE }))
+    .sort((a, b) => a.early - b.early || a.pct - b.pct);
+}
+
+function sessionSecs(s) {
+  if (s.secs !== undefined) return s.secs;
+  const m = /^(\d+)m (\d+)s$/.exec(s.time || '');
+  return m ? +m[1] * 60 + +m[2] : 0;
+}
+
+// Accuracy over the latest ~100 answers, and over the ~100 before those.
+function recentAccuracy(sessions) {
+  const windows = [{ correct: 0, total: 0 }, { correct: 0, total: 0 }];
+  let w = 0;
+  for (let i = sessions.length - 1; i >= 0 && w < 2; i--) {
+    windows[w].correct += sessions[i].correct;
+    windows[w].total += sessions[i].answered;
+    if (windows[w].total >= 100) w++;
+  }
+  return { now: windows[0], before: windows[1].total >= 50 ? windows[1] : null };
+}
+
+function metrics(data) {
+  const doms = domainTallies(data);
+  const judged = _DOMAINS_ALL.filter(d => doms[d] && doms[d].total >= MIN_SAMPLE);
+  const timed = data.sessions.filter(s => sessionSecs(s) > 0 && s.answered > 0);
+  const secs = timed.reduce((a, s) => a + sessionSecs(s), 0);
+  const seen = Object.keys(data.questionHistory).filter(id => bankById().has(id)).length;
+  return {
+    recent: recentAccuracy(data.sessions),
+    weighted: judged.length === 8
+      ? Math.round(judged.reduce((a, d) => a + BLUEPRINT[d] * doms[d].correct / doms[d].total, 0)) : null,
+    judged: judged.length,
+    pace: timed.length ? Math.round(secs / timed.reduce((a, s) => a + s.answered, 0)) : null,
+    seen,
+  };
+}
+
+function kpiTile(label, value, note) {
+  return `<div class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-note">${note}</div></div>`;
+}
+
+function renderKpis(data) {
+  const m = metrics(data);
+  const { now, before } = m.recent;
+  let delta = `last ${now.total} answers`;
+  if (before) {
+    const d = pctOf(now) - pctOf(before);
+    delta = d === 0 ? `level with the ${before.total} before`
+      : `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)} pts</span> vs the ${before.total} before`;
+  }
+  return `<div class="kpi-row">
+    ${kpiTile('Recent accuracy', `${pctOf(now)}%`, delta)}
+    ${kpiTile('Test-plan weighted', m.weighted === null ? '–' : `${m.weighted}%`, m.weighted === null
+        ? `needs ${MIN_SAMPLE}+ answers in every domain, ${m.judged} of 8 so far` : 'domains weighted roughly like the NCLEX-RN')}
+    ${kpiTile('Bank covered', `${Math.round(m.seen / QUESTION_BANK.length * 100)}%`, `${m.seen.toLocaleString()} of ${QUESTION_BANK.length.toLocaleString()} questions`)}
+    ${kpiTile('Average pace', m.pace === null ? '–' : m.pace >= 60 ? `${Math.floor(m.pace / 60)}m ${m.pace % 60}s` : `${m.pace}s`,
+        'per question. The real exam allows about 2 minutes.')}
+  </div>`;
+}
+
+function panel(title, body, sub) {
+  return `<section class="panel"><h3 class="panel-title">${title}</h3>${sub ? `<p class="panel-sub">${sub}</p>` : ''}${body}</section>`;
+}
+
+function fmtDay(iso) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function sessionsByDay(sessions) {
+  const days = {};
+  sessions.forEach(s => { (days[s.date] || (days[s.date] = [])).push(s); });
+  return days;
+}
+
+// Accuracy per study day. Days with fewer than 5 answers are left out: one
+// question scoring 0% or 100% would swamp the line.
+function renderTrend(data) {
+  const days = Object.entries(sessionsByDay(data.sessions)).map(([date, list]) => ({
+    date, correct: list.reduce((a, s) => a + s.correct, 0), total: list.reduce((a, s) => a + s.answered, 0),
+  })).filter(d => d.total >= 5).sort((a, b) => (a.date < b.date ? -1 : 1)).slice(-20);
+  if (days.length < 2) {
+    return panel('Accuracy by study day', `<p class="panel-empty">Your trend line appears after two study days of 5 or more questions.</p>`);
+  }
+  // Drawn at the real container width so text never scales down on phones.
+  const W = Math.min(document.documentElement.clientWidth - 40, 720) - 42, H = 190;
+  const L = 34, R = 44, T = 12, B = 26;
+  const x = i => L + (W - L - R) * (i / (days.length - 1));
+  const y = p => T + (H - T - B) * (1 - p / 100);
+  const step = (W - L - R) / (days.length - 1);
+  const last = days[days.length - 1];
+  const line = days.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(pctOf(d)).toFixed(1)}`).join('');
+  const svg = `<svg class="trend" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Accuracy by study day, latest ${pctOf(last)}%">
+    ${[0, 50, 100].map(p => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end">${p}%</text>`).join('')}
+    <line class="ref" x1="${L}" x2="${W - R}" y1="${y(PRACTICE_GOAL)}" y2="${y(PRACTICE_GOAL)}"/>
+    <text x="${L - 8}" y="${y(PRACTICE_GOAL) + 4}" text-anchor="end">${PRACTICE_GOAL}%</text>
+    <path class="line" d="${line}"/>
+    <text class="end" x="${W - R + 9}" y="${y(pctOf(last)) + 4}">${pctOf(last)}%</text>
+    <text x="${L}" y="${H - 6}">${fmtDay(days[0].date)}</text>
+    <text x="${W - R}" y="${H - 6}" text-anchor="end">${fmtDay(last.date)}</text>
+    ${days.map((d, i) => `<g class="pt" tabindex="0" role="img" aria-label="${fmtDay(d.date)}: ${pctOf(d)}%, ${d.correct} of ${d.total}"
+        data-tip="${pctOf(d)}%|${fmtDay(d.date)} · ${d.correct} of ${d.total} right">
+      <rect x="${x(i) - step / 2}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent"/>
+      <line class="cross" x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}"/>
+      <circle cx="${x(i)}" cy="${y(pctOf(d))}" r="${i === days.length - 1 ? 5 : 4}"/></g>`).join('')}
+  </svg>`;
+  return panel('Accuracy by study day', svg, `Dashed line: the ${PRACTICE_GOAL}% practice goal. That is this app's own target, not a pass mark.`);
+}
+
+// Twelve weeks of activity, one column per week.
+function renderActivity(data) {
+  const days = sessionsByDay(data.sessions);
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  const cells = [];
+  let active = 0, answered = 0;
+  for (let back = 77 + now.getDay(); back >= 0; back--) {
+    const d = new Date(now); d.setDate(now.getDate() - back);
+    const iso = localDate(d);
+    const n = (days[iso] || []).reduce((a, s) => a + s.answered, 0);
+    if (n) { active++; answered += n; }
+    const lvl = n === 0 ? 0 : n < 10 ? 1 : n < DAILY_GOAL ? 2 : n < 50 ? 3 : 4;
+    cells.push(`<i class="heat l${lvl}" data-tip="${n} question${n === 1 ? '' : 's'}|${fmtDay(iso)}"></i>`);
+  }
+  return panel('Last 12 weeks', `<div class="heat-grid" role="img" aria-label="${active} study days and ${answered} questions in the last 12 weeks">${cells.join('')}</div>
+    <div class="heat-foot"><span>${active} study day${active === 1 ? '' : 's'} · ${answered.toLocaleString()} questions</span>
+    <span class="heat-key">None ${[0, 1, 2, 3, 4].map(l => `<i class="heat l${l}"></i>`).join('')} 50+</span></div>`);
+}
+
+function levelFor(d) {
+  if (d.early) return ['early', '○', 'Early data'];
+  if (d.pct >= 80) return ['strong', '✓', 'Strong'];
+  if (d.pct >= PRACTICE_GOAL) return ['ok', '↗', 'On track'];
+  return ['focus', '!', 'Focus here'];
+}
+
+function renderDomains(data) {
+  const ranked = domainRanking(data);
+  const untouched = _DOMAINS_ALL.filter(d => !ranked.some(r => r.domain === d));
+  const row = (d, bar, value, lvl) => `<button class="focus-row" onclick="practiceDomain('${d}')">
+    <span class="fr-name">${domainLabel(d)}</span>
+    <span class="fr-level ${lvl[0]}">${lvl[1]} ${lvl[2]}</span>
+    <span class="fr-bar"><span style="width:${bar}%"></span></span>
+    <span class="fr-val">${value}</span><span class="focus-go" aria-hidden="true">→</span></button>`;
+  return panel('Clinical domains', ranked.map(d => row(d.domain, d.pct, `${d.pct}% <small>${d.correct}/${d.total}</small>`, levelFor(d))).join('')
+    + untouched.map(d => row(d, 0, '–', ['early', '○', 'Not started'])).join(''),
+    `Weakest first. Tap one to practice it. Fewer than ${MIN_SAMPLE} answers is too few to judge.`);
+}
+
+function renderTypes(data) {
+  const t = historyBy(data, q => q.type);
+  const rows = ['mcq', 'sata', 'ngn_matrix', 'ngn_bowties'].filter(k => t[k]);
+  if (!rows.length) return '';
+  return panel('Question formats', rows.map(k => `<div class="focus-row static">
+    <span class="fr-name">${typeLabel(k)}</span>
+    <span class="fr-bar"><span style="width:${pctOf(t[k])}%"></span></span>
+    <span class="fr-val">${pctOf(t[k])}% <small>${t[k].correct}/${t[k].total}</small></span></div>`).join(''),
+    'Multi-part questions count as right only when every part is right.');
+}
+
+function renderHistory(data) {
+  const modes = { cat: 'Exam', ngn: 'Next Gen', rapid: 'Rapid', review: 'Review', practice: 'Practice' };
+  const rows = [...data.sessions].reverse().map(s => `<tr><td>${fmtDay(s.date)}</td><td>${escapeHtml(modes[s.mode] || s.mode)}</td>
+    <td>${s.answered}</td><td><strong>${s.pct}%</strong></td><td>${sessionSecs(s) ? escapeHtml(s.time) : '–'}</td></tr>`);
+  const table = r => `<table class="hist"><thead><tr><th>Date</th><th>Mode</th><th>Answered</th><th>Score</th><th>Time</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
+  return panel(`Sessions (${rows.length})`, rows.length <= 8 ? table(rows)
+    : table(rows.slice(0, 8)) + `<details><summary>Show ${rows.length - 8} older</summary>${table(rows.slice(8))}</details>`);
 }
 
 function showProgressDashboard() {
   const el = document.getElementById('progressContent');
-  if (!progressData || progressData.totalAnswered === 0) {
-    el.innerHTML = `<div style="text-align:center;padding:80px 20px;color:var(--muted)">
-      <div style="font-size:3rem;margin-bottom:16px">📊</div>
-      <h2 style="font-family:'Fraunces',serif;color:var(--white);margin-bottom:12px">No Progress Yet</h2>
-      <p>Complete your first practice session to start tracking your progress.</p>
-      <button class="btn btn-primary" onclick="showScreen('home')" style="margin-top:28px">Start Practicing →</button>
-    </div>`;
+  if (!hasProgress()) {
+    el.innerHTML = `<div class="dash" style="text-align:center;padding-top:80px">
+      <h2 class="dash-title">No progress yet</h2>
+      <p class="panel-sub">Finish one session and your trends, domains and badges show up here.</p>
+      <div class="results-cta">
+        <button class="btn btn-primary" onclick="startSetup('rapid')">Start 25 questions →</button>
+        <button class="btn btn-secondary" onclick="triggerImport()">📂 Load a backup</button>
+      </div></div>`;
     showScreen('progress'); return;
   }
-
-  const _snap = gameSnapshot(progressData);
-  const totalPct = Math.round((progressData.totalCorrect / progressData.totalAnswered) * 100);
-  const sessCount = progressData.sessions.length;
-  const uniqueQ = Object.keys(progressData.questionHistory).length;
-  const pctColor = totalPct >= 65 ? 'var(--teal)' : totalPct >= 50 ? 'var(--gold)' : 'var(--red)';
-
-  const domainArr = Object.entries(progressData.domainTotals)
-    .filter(([,v]) => v.total > 0)
-    .map(([d,v]) => ({domain:d, pct:Math.round((v.correct/v.total)*100), correct:v.correct, total:v.total}))
-    .sort((a,b) => a.pct - b.pct);
-
-  const weakest = domainArr.slice(0, 3);
-
-  const barColor = p => p >= 70 ? 'linear-gradient(90deg,var(--teal),var(--sky))' : p >= 50 ? 'linear-gradient(90deg,var(--gold),#ffaa00)' : 'linear-gradient(90deg,var(--red),#ff9999)';
-  const scoreColor = p => p >= 65 ? 'var(--teal)' : p >= 50 ? 'var(--gold)' : 'var(--red)';
-
-  el.innerHTML = `<div style="max-width:720px;margin:0 auto;padding:40px 20px 80px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px">
-      <h2 style="font-family:'Fraunces',serif;font-size:1.8rem;color:var(--white)">My Progress</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="prog-btn primary" onclick="exportProgress()">💾 Export JSON</button>
-        <button class="prog-btn" onclick="triggerImport()">📂 Load JSON</button>
-        <button class="prog-btn" onclick="clearProgress()" style="color:var(--red);border-color:rgba(255,107,107,0.3)">🗑 Clear</button>
-      </div>
-    </div>
-
-    ${renderDailyCard(progressData)}
-
-    ${renderRankCard(_snap)}
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px">
-      ${[
-        {num: progressData.totalAnswered, lbl: 'Total Answered', color: 'var(--teal)'},
-        {num: `${totalPct}%`, lbl: 'Overall Accuracy', color: pctColor},
-        {num: sessCount, lbl: 'Sessions', color: 'var(--sky)'},
-        {num: uniqueQ, lbl: 'Unique Questions', color: 'var(--gold)'},
-      ].map(s => `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center">
-        <div style="font-family:'Fraunces',serif;font-size:2rem;color:${s.color}">${s.num}</div>
-        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:4px">${s.lbl}</div>
-      </div>`).join('')}
-    </div>
-
-    ${weakest.length > 0 ? `<div style="background:rgba(255,107,107,0.05);border:1px solid rgba(255,107,107,0.2);border-radius:12px;padding:20px 24px;margin-bottom:20px">
-      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--red);margin-bottom:14px">⚠ Focus Areas — Weakest Domains</div>
-      <div style="font-size:0.75rem;color:var(--muted);margin:-6px 0 12px">Tap a domain to practise it right now.</div>
-      ${weakest.map(w => `<button class="focus-row" onclick="practiceDomain('${w.domain}')">
-        <span style="min-width:150px;font-size:0.83rem;color:var(--white)">${domainLabel(w.domain)}</span>
-        <div style="flex:1;min-width:0;height:6px;background:var(--navy-mid);border-radius:3px">
-          <div style="height:100%;width:${w.pct}%;background:${barColor(w.pct)};border-radius:3px"></div>
-        </div>
-        <span style="font-size:0.8rem;color:var(--muted);min-width:72px;text-align:right">${w.pct}% (${w.correct}/${w.total})</span>
-        <span class="focus-go">Practise →</span>
-      </button>`).join('')}
-    </div>` : ''}
-
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px">
-      ${renderBadgeCase(_snap)}
-    </div>
-
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px">
-      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);margin-bottom:16px">All Domains — Cumulative Performance</div>
-      ${domainArr.map(w => `<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-        <span style="min-width:190px;font-size:0.83rem;color:var(--white)">${domainLabel(w.domain)}</span>
-        <div style="flex:1;height:8px;background:var(--navy-mid);border-radius:4px">
-          <div style="height:100%;width:${w.pct}%;background:${barColor(w.pct)};border-radius:4px;transition:width 0.8s ease"></div>
-        </div>
-        <span style="font-size:0.8rem;color:var(--muted);min-width:80px;text-align:right">${w.pct}% (${w.correct}/${w.total})</span>
-      </div>`).join('')}
-    </div>
-
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:28px">
-      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);margin-bottom:16px">Session History (${sessCount})</div>
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:0.82rem">
-          <thead><tr style="color:var(--muted);font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)">
-            <th style="padding:8px 6px;text-align:left">Date</th>
-            <th style="padding:8px 6px;text-align:left">Mode</th>
-            <th style="padding:8px 6px;text-align:center">Answered</th>
-            <th style="padding:8px 6px;text-align:center">Score</th>
-            <th style="padding:8px 6px;text-align:right">Time</th>
-          </tr></thead>
-          <tbody>${[...progressData.sessions].reverse().map(s => `
-            <tr style="border-bottom:1px solid rgba(100,180,255,0.06)">
-              <td style="padding:10px 6px;color:var(--muted)">${s.date}</td>
-              <td style="padding:10px 6px;color:var(--white);text-transform:capitalize">${s.mode}</td>
-              <td style="padding:10px 6px;text-align:center;color:var(--white)">${s.answered}</td>
-              <td style="padding:10px 6px;text-align:center"><strong style="color:${scoreColor(s.pct)}">${s.pct}%</strong></td>
-              <td style="padding:10px 6px;text-align:right;color:var(--muted)">${s.time}</td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="showScreen('home')">← Back to Home</button>
-      <button class="btn btn-secondary" onclick="startSetup('practice')">Continue Practicing →</button>
-    </div>
+  const snap = gameSnapshot(progressData);
+  el.innerHTML = `<div class="dash">
+    <h2 class="dash-title">My Progress</h2>
+    ${renderTodayCard()}
+    ${renderKpis(progressData)}
+    ${renderTrend(progressData)}
+    ${renderDomains(progressData)}
+    ${renderActivity(progressData)}
+    ${renderTypes(progressData)}
+    ${renderRankCard(snap)}
+    ${renderBadgeCase(snap)}
+    ${renderHistory(progressData)}
+    ${panel('Your data', `<div class="progress-action-btns">
+        <button class="prog-btn primary" onclick="exportProgress()">💾 Export backup</button>
+        <button class="prog-btn" onclick="triggerImport()">📂 Load backup</button>
+        <button class="prog-btn danger" onclick="clearProgress()">🗑 Clear</button></div>`,
+      'Progress lives only in this browser. Export a backup now and then.')}
   </div>`;
-
   showScreen('progress');
 }
+
+// ─── Chart tooltip: any element with data-tip="value|label" ───────
+function initVizTips() {
+  const tip = document.createElement('div');
+  tip.className = 'viz-tip';
+  document.body.appendChild(tip);
+  const show = e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { tip.classList.remove('on'); return; }
+    const [value, label] = el.dataset.tip.split('|');
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    tip.replaceChildren(strong, document.createTextNode(label));
+    tip.classList.add('on');
+    const r = (el.querySelector('circle') || el).getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
+    tip.style.top = `${r.top - tip.offsetHeight - 10}px`;
+  };
+  document.addEventListener('pointerover', show);
+  document.addEventListener('focusin', show);
+  addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  HOME — "today" panel for returning students
+// ══════════════════════════════════════════════════════════════════
+function renderHome() {
+  updateProgressBadge();
+  const saved = readSavedSession();
+  const flagged = flaggedQuestions().length;
+  const returning = hasProgress() || !!saved || flagged > 0;
+  document.getElementById('home').classList.toggle('returning', returning);
+  const el = document.getElementById('todayPanel');
+  if (!returning) { el.innerHTML = ''; return; }
+
+  const names = { cat: 'Exam simulation', ngn: 'Next Gen', rapid: 'Rapid review', review: 'Review' };
+  let html = '';
+  if (saved) {
+    const done = Object.keys(saved.answers).length;
+    html += `<div class="resume-card"><div><strong>${names[saved.mode] || 'Practice'} in progress</strong>
+      <span>${done} of ${saved.questions.length} answered</span></div>
+      <button class="btn btn-primary" onclick="resumeSession()">Resume →</button>
+      <button class="link-btn" onclick="discardSession()">Discard</button></div>`;
+  }
+  html += renderTodayCard();
+  const due = dueQuestions().length;
+  const weak = hasProgress() ? domainRanking(progressData).find(d => !d.early && d.pct < 80) : null;
+  const action = (icon, title, sub, click) => `<button class="quick" onclick="${click}"><span class="quick-icon">${icon}</span>
+    <span><strong>${title}</strong><small>${sub}</small></span></button>`;
+  const actions = [
+    due && action('🔁', `Review ${Math.min(due, 20)} missed`, `${due} due now`, `startReview('due')`),
+    weak && action('🎯', `Work on ${domainLabel(weak.domain)}`, `your weakest, at ${weak.pct}%`, `practiceDomain('${weak.domain}')`),
+    flagged && action('🚩', `Flagged questions`, `${flagged} saved`, `startReview('flagged')`),
+  ].filter(Boolean);
+  if (actions.length) html += `<div class="quick-row">${actions.join('')}</div>`;
+  el.innerHTML = html;
+}
+
 // ══════════════════════════════════════════════════════════════════
 //  GAMIFICATION — RANKS, STREAKS, BADGES
 // ══════════════════════════════════════════════════════════════════
@@ -5262,9 +5782,9 @@ const BADGES = [
   { id:'perfect',       icon:'🎯', name:'Flawless',         desc:'Score 100% on a session of 10+',
     test: s => s.bestPerfect },
   { id:'passing',       icon:'✅', name:'Above the Line',   desc:'Hold 65%+ overall after 100 questions',
-    test: s => s.answered >= 100 && s.overallPct >= 65,  progress: s => [Math.min(s.answered, 100), 100] },
+    test: s => s.answered >= 100 && s.overallPct >= 65,  progress: s => s.answered < 100 ? [s.answered, 100] : [s.overallPct, 65] },
   { id:'sharp',         icon:'🔬', name:'Sharp Practice',   desc:'Hold 80%+ overall after 200 questions',
-    test: s => s.answered >= 200 && s.overallPct >= 80,  progress: s => [Math.min(s.answered, 200), 200] },
+    test: s => s.answered >= 200 && s.overallPct >= 80,  progress: s => s.answered < 200 ? [s.answered, 200] : [s.overallPct, 80] },
   { id:'combo15',       icon:'⚡', name:'Combo Master',     desc:'15 correct in a row in one session',
     test: s => s.bestCombo >= 15,          progress: s => [s.bestCombo, 15] },
   { id:'streak3',       icon:'🔥', name:'On a Roll',        desc:'Study 3 days in a row',
@@ -5281,6 +5801,10 @@ const BADGES = [
     test: s => s.longestSession >= 75,     progress: s => [s.longestSession, 75] },
   { id:'dedicated',     icon:'🌱', name:'Dedicated',        desc:'Complete 25 sessions',
     test: s => s.sessions >= 25,           progress: s => [s.sessions, 25] },
+  { id:'fixer',         icon:'🔁', name:'Second Look',      desc:'Fix 25 questions you once missed',
+    test: s => s.fixed >= 25,              progress: s => [s.fixed, 25] },
+  { id:'quester',       icon:'📜', name:'Quest Log',        desc:'Complete 15 daily quests',
+    test: s => s.questsDone >= 15,         progress: s => [s.questsDone, 15] },
   { id:'comeback',      icon:'📈', name:'Comeback',         desc:'Follow a sub-50% session with an 80%+ one',
     test: s => s.comeback },
 ];
@@ -5291,11 +5815,12 @@ const _DOMAIN_MASTERY_PCT = 80;
 function gameStats(data) {
   const empty = { answered:0, correct:0, overallPct:0, sessions:0, uniqueQuestions:0,
                   currentStreak:0, bestStreak:0, domainsTouched:0, masteredDomains:0,
-                  longestSession:0, bestCombo:0, bestPerfect:false, comeback:false, studyDays:0 };
+                  longestSession:0, bestCombo:0, bestPerfect:false, comeback:false, studyDays:0,
+                  fixed:0, questsDone:0 };
   if (!data || !data.totalAnswered) return empty;
 
   const sessions = Array.isArray(data.sessions) ? data.sessions : [];
-  const domains = Object.values(data.domainTotals || {});
+  const domains = Object.values(domainTallies(data));
   const dates = [...new Set(sessions.map(s => s.date).filter(Boolean))].sort();
 
   let bestStreak = 0, run = 0, prev = null;
@@ -5306,7 +5831,7 @@ function gameStats(data) {
   });
 
   // The current streak only counts if the last study day was today or yesterday.
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDate();
   let currentStreak = 0;
   if (dates.length) {
     const gapToNow = _dayGap(dates[dates.length - 1], today);
@@ -5337,6 +5862,9 @@ function gameStats(data) {
     bestCombo: sessions.reduce((m, s) => Math.max(m, s.bestCombo || 0), 0),
     bestPerfect: sessions.some(s => s.pct === 100 && s.answered >= 10),
     comeback,
+    fixed: sessions.reduce((n, s) => n + (s.fixed || 0), 0),
+    questsDone: Object.entries(sessionsByDay(sessions))
+      .reduce((n, [date, list]) => n + questsFor(date, list).filter(q => q.done).length, 0),
   };
 }
 
@@ -5351,7 +5879,8 @@ function gameXP(stats) {
   return stats.correct * 10
        + stats.answered * 2
        + earnedBadges(stats).length * 150
-       + stats.studyDays * 25;
+       + stats.studyDays * 25
+       + stats.questsDone * QUEST_XP;
 }
 
 function earnedBadges(stats) {
@@ -5403,11 +5932,11 @@ function renderSessionRewards(before, after) {
   if (after.stats.currentStreak > 0) {
     html += `<div class="xp-earned-chip">🔥 <strong>${after.stats.currentStreak}</strong>-day streak</div>`;
   }
-  if (typeof examState !== 'undefined' && examState.bestCombo >= 3) {
+  if (examState.bestCombo >= 3) {
     html += `<div class="xp-earned-chip">⚡ best run of <strong>${examState.bestCombo}</strong> in a row</div>`;
   }
-  const _daily = dailyProgress(progressData);
-  html += `<div class="xp-earned-chip">${_daily.met ? '✅' : '🎯'} <strong>${_daily.answered}</strong>/${_daily.goal} today</div>`;
+  const quests = todaysQuests();
+  html += `<div class="xp-earned-chip">📜 <strong>${quests.filter(q => q.done).length}</strong>/3 quests today</div>`;
   html += `</div>`;
 
   if (levelUp || fresh.length) {
@@ -5469,27 +5998,23 @@ function renderRankCard(snap) {
 
 function renderBadgeCase(snap) {
   const earned = new Set(snap.badges.map(b => b.id));
-  return `<div class="domain-title" style="margin-bottom:12px">
-      Badges <span style="color:var(--muted);font-weight:400">— ${earned.size} of ${BADGES.length} earned</span>
-    </div>
-    <div class="badge-grid">${BADGES.map(b => {
-      const has = earned.has(b.id);
-      let bar = '', close = false;
-      if (!has && b.progress) {
-        const [cur, target] = b.progress(snap.stats);
-        const pct = Math.min(100, Math.round((cur / target) * 100));
-        close = pct >= 60;
-        bar = `<div class="badge-prog"><div class="badge-prog-fill" style="width:${pct}%"></div></div>
-               <div class="badge-prog-lbl">${cur.toLocaleString()} / ${target.toLocaleString()}</div>`;
-      }
-      return `<div class="badge-tile${has ? ' earned' : (close ? ' close' : '')}" title="${escapeHtml(b.desc)}">
-        <div class="badge-icon">${b.icon}</div>
-        <div class="badge-name">${escapeHtml(b.name)}</div>
-        <div class="badge-desc">${escapeHtml(b.desc)}</div>
-        ${bar}
-      </div>`;
-    }).join('')}
+  const tile = ({ b, has, cur, target, pct }) => `<div class="badge-tile${has ? ' earned' : (pct >= 60 ? ' close' : '')}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-name">${escapeHtml(b.name)}</div>
+      <div class="badge-desc">${escapeHtml(b.desc)}</div>
+      ${!has && target ? `<div class="badge-prog"><div class="badge-prog-fill" style="width:${pct}%"></div></div>
+        <div class="badge-prog-lbl">${cur.toLocaleString()} / ${target.toLocaleString()}</div>` : ''}
     </div>`;
+  const all = BADGES.map(b => {
+    const [cur, target] = b.progress ? b.progress(snap.stats) : [0, 0];
+    return { b, has: earned.has(b.id), cur, target, pct: target ? Math.min(100, Math.round((cur / target) * 100)) : 0 };
+  });
+  const locked = all.filter(x => !x.has).sort((a, b) => b.pct - a.pct);
+  const grid = list => `<div class="badge-grid">${list.map(tile).join('')}</div>`;
+  return panel(`Badges (${earned.size} of ${BADGES.length})`,
+    (locked.length ? `<p class="panel-sub">Closest to unlocking</p>${grid(locked.slice(0, 4))}` : '')
+    + (earned.size ? `<p class="panel-sub" style="margin-top:18px">Earned</p>${grid(all.filter(x => x.has))}` : '')
+    + (locked.length > 4 ? `<details><summary>Show ${locked.length - 4} more to earn</summary>${grid(locked.slice(4))}</details>` : ''));
 }
 // ══════════════════════════════════════════════════════════════════
 //  HAPTICS
@@ -5541,11 +6066,8 @@ function renderHapticBtn() {
   const btn = document.getElementById('hapticBtn');
   if (!btn) return;
   if (!hapticsSupported()) {
-    // Be honest rather than showing a control that silently does nothing.
-    btn.classList.add('off');
-    btn.textContent = '📳 Haptics n/a';
-    btn.title = 'This device or browser has no web vibration support (iOS Safari does not implement it).';
-    btn.disabled = true;
+    // No control at all is clearer than one that can never do anything.
+    btn.style.display = 'none';
     return;
   }
   btn.classList.toggle('off', !hapticsEnabled);
@@ -5578,7 +6100,7 @@ function prefersReducedMotion() {
 function updateComboPill() {
   const pill = document.getElementById('comboPill');
   if (!pill) return;
-  const c = examState.combo || 0;
+  const c = examState.tutorMode ? examState.combo : 0;
   if (c < 2) { pill.classList.remove('live', 'hot'); pill.textContent = ''; return; }
   pill.classList.add('live');
   pill.classList.toggle('hot', c >= 10);
@@ -5594,7 +6116,12 @@ function bumpComboPill() {
 }
 
 // Records the result of one answer and fires the matching feedback.
-function registerAnswerFeedback(isCorrect, xpGained) {
+function registerAnswerFeedback(isCorrect) {
+  if (!examState.tutorMode) {      // exam conditions: count the run, reveal nothing
+    examState.combo = isCorrect ? examState.combo + 1 : 0;
+    examState.bestCombo = Math.max(examState.bestCombo, examState.combo);
+    return;
+  }
   if (isCorrect) {
     examState.combo = (examState.combo || 0) + 1;
     examState.bestCombo = Math.max(examState.bestCombo || 0, examState.combo);
@@ -5604,7 +6131,7 @@ function registerAnswerFeedback(isCorrect, xpGained) {
       floatToast(`${examState.combo >= 10 ? '🔥' : '⚡'} ${milestone.msg}`, 'good');
     } else {
       buzz('correct');
-      floatToast(`✓ +${xpGained} XP`, 'good');
+      floatToast('✓ +12 XP', 'good');
     }
   } else {
     const lost = examState.combo || 0;
@@ -5660,42 +6187,74 @@ function celebrate(intensity) {
 }
 
 // ══════════════════════════════════════════════════════════════════
-//  DAILY GOAL
+//  DAILY QUESTS
 // ══════════════════════════════════════════════════════════════════
-// The streak counts days, but "a day" needed a concrete target. 20 questions
-// is roughly a 15-minute sitting — small enough to do on a clinical day.
+// Three a day: the question goal plus two drawn by calendar date. Each is a
+// pure test over that day's sessions, so nothing about quests is stored and
+// past days score themselves. None of them rewards speed.
 const DAILY_GOAL = 20;
+const QUEST_XP = 30;
+const QUEST_GOAL = { icon: '📚', name: `Answer ${DAILY_GOAL} questions`, target: DAILY_GOAL, value: d => d.answered };
+const QUEST_POOL = [
+  { icon: '🧭', name: 'Cover 4 different domains',             target: 4,  value: d => d.domains },
+  { icon: '⚡', name: 'Get 5 right in a row',                  target: 5,  value: d => d.bestCombo },
+  { icon: '🔁', name: 'Fix 3 questions you missed before',     target: 3,  value: d => d.fixed },
+  { icon: '🧠', name: 'Answer 2 Next Gen questions',           target: 2,  value: d => d.ngn },
+  { icon: '✅', name: 'Score 70%+ on a session of 10 or more', target: 1,  value: d => d.solid },
+];
 
-function dailyProgress(data) {
-  const today = new Date().toISOString().slice(0, 10);
-  const answered = ((data && data.sessions) || [])
-    .filter(s => s.date === today)
-    .reduce((a, s) => a + (s.answered || 0), 0);
-  return { answered, goal: DAILY_GOAL, pct: Math.min(100, Math.round((answered / DAILY_GOAL) * 100)),
-           met: answered >= DAILY_GOAL };
+function dayRollup(list) {
+  const sum = k => list.reduce((a, s) => a + (s[k] || 0), 0);
+  return {
+    answered: sum('answered'), fixed: sum('fixed'), ngn: sum('ngn'),
+    bestCombo: Math.max(0, ...list.map(s => s.bestCombo || 0)),
+    domains: new Set(list.flatMap(s => Object.keys(s.domains || {}))).size,
+    solid: list.some(s => s.answered >= 10 && s.pct >= 70) ? 1 : 0,
+  };
 }
 
-function renderDailyCard(data) {
-  const d = dailyProgress(data);
+function questsFor(date, list) {
+  const day = dayRollup(list || []);
+  const picks = _stableOrder(QUEST_POOL.length, _dayGap('2020-01-01', date)).slice(0, 2).map(i => QUEST_POOL[i]);
+  return [QUEST_GOAL, ...picks].map(q => {
+    const cur = Math.min(q.value(day), q.target);
+    return { ...q, cur, done: cur >= q.target };
+  });
+}
+
+function todaysQuests() {
+  const today = localDate();
+  return questsFor(today, ((progressData && progressData.sessions) || []).filter(s => s.date === today));
+}
+
+function renderTodayCard() {
+  const quests = todaysQuests();
+  const goal = quests[0], done = quests.filter(q => q.done).length;
+  const { currentStreak } = gameStats(progressData);
+  const studied = goal.cur > 0;
   const r = 32, circ = 2 * Math.PI * r;
-  const colour = d.met ? 'var(--green)' : 'var(--teal)';
-  return `<div class="daily-card">
-    <div class="daily-ring">
-      <svg viewBox="0 0 78 78" aria-hidden="true">
-        <circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--navy-mid)" stroke-width="7"/>
-        <circle cx="39" cy="39" r="${r}" fill="none" stroke="${colour}" stroke-width="7"
-          stroke-linecap="round" stroke-dasharray="${(d.pct / 100) * circ} ${circ}"/>
-      </svg>
-      <div class="daily-ring-inner" style="color:${colour}">${d.met ? '✓' : d.answered}</div>
+  const streakLine = studied ? `🔥 ${currentStreak}-day streak, safe for today`
+    : currentStreak ? `🔥 ${currentStreak}-day streak. Any session today keeps it going.`
+    : 'Any session today starts a streak.';
+  return `<div class="today-card">
+    <div class="today-top">
+      <div class="daily-ring" role="img" aria-label="${goal.cur} of ${goal.target} questions today">
+        <svg viewBox="0 0 78 78" aria-hidden="true">
+          <circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--navy-mid)" stroke-width="7"/>
+          <circle cx="39" cy="39" r="${r}" fill="none" stroke-opacity="${goal.cur ? 1 : 0}" stroke="${goal.done ? 'var(--green)' : 'var(--teal)'}" stroke-width="7"
+            stroke-linecap="round" stroke-dasharray="${(goal.cur / goal.target) * circ} ${circ}"/>
+        </svg>
+        <div class="daily-ring-inner">${goal.done ? '✓' : goal.cur}</div>
+      </div>
+      <div class="daily-copy">
+        <div class="daily-title">${done === 3 ? 'All three quests done 🎉' : 'Today'}</div>
+        <div class="daily-sub">${streakLine}</div>
+      </div>
+      <button class="btn btn-primary" onclick="startSetup('rapid')">${goal.done ? 'Keep going' : 'Practice'} →</button>
     </div>
-    <div class="daily-copy">
-      <div class="daily-title">${d.met ? "Today's goal met 🎉" : "Today's goal"}</div>
-      <div class="daily-sub">${d.met
-        ? `${d.answered} questions today. Your streak is safe — anything more is a bonus.`
-        : `${d.answered} of ${DAILY_GOAL} questions. ${DAILY_GOAL - d.answered} more keeps the streak alive.`}</div>
-    </div>
-    <button class="btn btn-primary" style="padding:10px 18px;font-size:0.82rem"
-      onclick="startSetup('rapid')">${d.met ? 'Another round' : 'Practice now'} →</button>
+    <ul class="quest-list">${quests.map(q => `<li class="${q.done ? 'done' : ''}">
+      <span class="quest-icon">${q.done ? '✓' : q.icon}</span><span class="quest-name">${q.name}</span>
+      <span class="quest-val">${q.done ? `+${QUEST_XP} XP` : `${q.cur}/${q.target}`}</span></li>`).join('')}</ul>
   </div>`;
 }
 
@@ -5704,10 +6263,8 @@ function renderDailyCard(data) {
 // ══════════════════════════════════════════════════════════════════
 function practiceDomain(domain) {
   startSetup('practice');
-  document.querySelectorAll('#domainChips .chip').forEach(c =>
-    c.classList.toggle('selected', c.dataset.domain === domain));
-  showScreen('setup');
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  document.querySelectorAll('#domainChips .chip').forEach(c => setChip(c, c.dataset.domain === domain));
+  updatePoolNote();
   floatToast(`🎯 Focused on ${domainLabel(domain)}`, 'good');
 }
 // ══════════════════════════════════════════════════════════════════
@@ -5733,7 +6290,7 @@ function initServiceWorker() {
     // Precache this page and its icons now, so the very first offline launch
     // works even if the user adds it to the home screen straight away.
     if (!('caches' in window)) return;
-    return caches.open('nclex-pro-v1').then(cache => cache.addAll([
+    return caches.open('nclex-pro-v2').then(cache => cache.addAll([
       location.pathname,
       'icons/icon-180.png',
       'icons/icon-192.png',
