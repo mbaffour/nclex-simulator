@@ -38,26 +38,27 @@ no build step and no new dependencies.
   `itemScore()`, `startCase()` and `buildExam()`.
 - **Even option lengths** — the key was the longest option in 82% of
   multiple-choice questions; now 20%. The validator reports the share.
+- **Exam date** — a countdown and daily pace on the home screen. See `examPlan()`.
+- **Notes** — a line in your own words under any explanation, kept in backups. See
+  `renderNote()` and `mergeNotes()`.
+- **Find a question** — search the bank by topic and practice the matches. See
+  `findMatches()`.
+- **Report a question** — a link under each explanation opens a GitHub issue with the
+  question number filled in. Nothing else is sent. See `ISSUES_URL`.
+- **Print stats** — the Stats page prints in a light theme. See the `beforeprint` handler.
 - **Badge progress bars** — locked badges show `cur / target` instead of being
   binary.
 
 ---
 
-## 1. Printable / shareable score summary
-
-Add a "Print summary" button on the results screen that opens `window.print()`
-against a print-optimized stylesheet (`@media print`). No new data or storage —
-just CSS plus one button — giving students a clean PDF of their score breakdown
-and badge case for study logs or tutors.
-
-## 2. Daily challenge
+## 1. Daily challenge
 
 The daily *goal* (20 questions) now exists; a daily *challenge* would be the next
 step — a fixed 10-question set seeded by the calendar date, so everyone studying
 that day gets the same questions and can compare. `_stableOrder()` already
 provides the deterministic seeded shuffle to build it from.
 
-## 3. Source and review date per question
+## 2. Source and review date per question
 
 `CONTRIBUTING.md` now asks authors to name the guideline and year behind any
 question that turns on a threshold, age or drug regimen. Making that a structured
@@ -65,7 +66,7 @@ field — `source: "USPSTF 2021"`, `reviewed: "2026-09"` — would let the valid
 flag questions that haven't been rechecked in N years, and surface the citation in
 the rationale panel. The highest-value idea on this list for long-term accuracy.
 
-## 4. Real adaptive testing
+## 3. Real adaptive testing
 
 Needs a difficulty rating per question, which the bank doesn't have yet. Until
 then the exam mode is labelled a simulation, not CAT.

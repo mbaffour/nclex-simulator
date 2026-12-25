@@ -93,8 +93,12 @@ warrants evaluation, but it is no longer the diagnostic threshold.
 All 1,800 original questions were audited. Multiple-choice and select-all questions
 were answered again without sight of the key, and each disagreement was researched;
 grid and bow-tie questions were checked with the key in view. Nearly every key sat at the same position in the source
-file, which can make a blind check look better than it is, so 193 of them (from q1454
-on) were answered once more with the options shuffled; all 193 matched. The review was
+file, which can make a blind check look better than it is, so all 1,784
+multiple-choice and select-all questions were answered once more with the options
+shuffled: 1,781 matched. The other three were select-all questions with a debatable
+option (q6, q40, q1745), now reworded. That pass also led to clearer or more current
+wording in about 70 others; the reworded ones were answered blind again and their
+explanations checked. The review was
 done **with AI help, and no nurse has signed it off yet**. Many citations came from a
 search summary or from general knowledge and were not opened at the source.
 
