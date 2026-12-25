@@ -514,6 +514,10 @@ addEventListener('click', e => {
   .find-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
   .find-row { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:10px 0; text-align:left; line-height:1.4; } .find-row + .find-row { border-top:2px solid var(--line); }
   .find-row > span:last-child { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } #findResults .muted { margin-top:10px; font-size:0.9rem; }
+  .marks { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; } .marks i { aspect-ratio:1; border-radius:8px; background:var(--track); display:grid; place-items:center; }
+  .marks .hit { background:var(--good); color:var(--on-state); } .marks .miss { background:var(--bad); color:var(--on-state); } .marks .ic { width:62%; height:62%; }
+  .daily h2 { margin:0; } #resultsContent .daily { text-align:center; } #resultsContent .marks { max-width:380px; margin:0 auto; } #resultsContent .daily p { margin:12px 0 14px; }
+  .copy-box { width:100%; padding:10px; border:2px solid var(--control); border-radius:12px; background:var(--surface); color:var(--text); font:inherit; font-size:0.9rem; }
   .with-act { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   @media print { .tabs, .no-print, .opening .btn, .float-toast { display:none !important; } body { background:#fff !important; padding:0 !important; } .card { break-inside:avoid; box-shadow:none !important; } * { animation:none !important; } }
 
@@ -3596,7 +3600,7 @@ function launchSession(questions, mode, opts) {
   resetPending();
   Object.assign(examState, {
     mode, questions, currentIndex: 0, answers: {}, submitted: false,
-    seed: Math.floor(Math.random() * 233280), elapsed: 0, combo: 0, bestCombo: 0,
+    seed: Math.floor(Math.random() * 233280), elapsed: 0, combo: 0, bestCombo: 0, daily: null,
   }, opts);
   openSession();
 }
@@ -3614,10 +3618,10 @@ const SESSION_KEY = 'nclexSession';
 
 function saveSession() {
   if (examState.submitted || !Object.keys(examState.answers).length) return;
-  const { mode, tutorMode, timerEnabled, currentIndex, answers, seed, elapsed, combo, bestCombo } = examState;
+  const { mode, tutorMode, timerEnabled, currentIndex, answers, seed, elapsed, combo, bestCombo, daily } = examState;
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify({ mode, tutorMode, timerEnabled, currentIndex, answers,
-      seed, elapsed, combo, bestCombo, ids: examState.questions.map(q => q.id) }));
+      seed, elapsed, combo, bestCombo, daily, ids: examState.questions.map(q => q.id) }));
   } catch (e) {}
 }
 
@@ -3638,7 +3642,7 @@ function resumeSession() {
   if (!s) { renderHome(); return; }
   delete s.ids;
   resetPending();
-  Object.assign(examState, s, { submitted: false });
+  Object.assign(examState, { daily: null }, s, { submitted: false });
   openSession();
 }
 
@@ -4512,7 +4516,8 @@ function showResults() {
   const { currentStreak } = after.stats;
 
   const exam = examState.mode === 'cat', score = itemPoints(questions, answers);
-  const title = exam ? (answered === total ? 'You finished an exam.' : 'Exam ended early')
+  const daily = examState.mode === 'daily' && progressData.daily[examState.daily] ? examState.daily : null;
+  const title = daily ? 'Daily challenge done!' : exam ? (answered === total ? 'You finished an exam.' : 'Exam ended early')
     : answered < 5 ? 'Short and sweet'
     : !missed ? (answered >= 10 ? 'Clean sheet!' : 'Every one right')
     : pct >= PRACTICE_GOAL ? 'Strong session!' : 'Good reps. Now fix the misses.';
@@ -4537,6 +4542,7 @@ function showResults() {
       ${tile('Streak', currentStreak, currentStreak === 1 ? 'day' : 'days', 'var(--primary)', 'var(--on)')}`}
   </div>
   ${exam ? '<p class="muted" style="text-align:center;margin-bottom:18px">This is practice accuracy, not a prediction of your NCLEX result.</p>' : ''}
+  ${daily ? renderDailyResult(daily) : ''}
   ${renderUnlocks(before, after)}
   <div class="btn-row" style="margin:22px 0">
     ${missed ? `<button class="btn" onclick="startReview('session')">Redo my ${missed} ${missed === 1 ? 'miss' : 'misses'}</button>` : ''}
@@ -5106,6 +5112,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.appReady = true;
   const note = document.getElementById('earlyNote');
   if (note) note.remove();
+  if (location.hash === '#daily') {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    if (!window.earlyTap && !dailyMarks(localDate())) startDaily();
+  }
   if (window.earlyTap) (earlyTap.isConnected ? earlyTap : document.querySelector('#hero .btn')).click();
   document.querySelectorAll('[aria-busy]').forEach(b => b.removeAttribute('aria-busy'));
 });
@@ -5132,6 +5142,7 @@ function _progressEmpty() {
     totalCorrect: 0,
     examDate: null,
     notes: {},
+    daily: {},
     sessions: [],
     domainTotals: Object.fromEntries(_DOMAINS_ALL.map(d => [d, {correct:0, total:0}])),
     questionHistory: {},
@@ -5175,6 +5186,7 @@ function normalizeProgress(raw) {
     if (h.box !== undefined) p.questionHistory[id].box = num(h.box);
   });
   p.examDate = date(raw.examDate);
+  Object.entries(raw.daily || {}).forEach(([d, m]) => { if (date(d) && /^[01-]{10}$/.test(m)) p.daily[d] = m; });
   Object.entries(raw.notes || {}).forEach(([id, t]) => {
     if (/^\d+$/.test(id) && typeof t === 'string' && t.trim()) p.notes[id] = t.slice(0, NOTE_MAX);
   });
@@ -5220,13 +5232,15 @@ function saveNote(id, text) {
   _autoSaveProgress();
 }
 
-// Two different notes on one question are both kept.
-function mergeNotes(into, from) {
+// Notes, exam date and daily results from a loaded backup. Two different notes on
+// one question are both kept.
+function mergeExtras(into, from) {
   Object.entries(from.notes).forEach(([id, t]) => {
     const mine = into.notes[id];
     into.notes[id] = (!mine || t.includes(mine) ? t : mine.includes(t) ? mine : `${mine}\n${t}`).slice(0, NOTE_MAX);
   });
   into.examDate = into.examDate || from.examDate;
+  into.daily = { ...from.daily, ...into.daily };
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -5278,6 +5292,66 @@ function renderExamSetting() {
     <p class="card-sub" id="examNote">${plan && plan.days >= 0 ? `${plan.days === 0 ? 'That\'s today.' : `${plan.days} ${plan.days === 1 ? 'day' : 'days'} to go.`} ${plan.days ? paceText(plan) : ''}` : 'Get a countdown and a daily pace on your home screen.'}</p>
     <div class="btn-row"><input type="date" id="examDate" min="${localDate()}" value="${(progressData && progressData.examDate) || ''}" onchange="setExamDate(this.value);renderExamSetting();document.getElementById('examDate').focus()">
     ${plan ? '<button class="btn plain small" onclick="setExamDate(null);renderExamSetting()">Remove</button>' : ''}</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  DAILY CHALLENGE — the same ten questions for everyone, each date
+// ══════════════════════════════════════════════════════════════════
+// There is no server. The date picks the set, so two people on the same day get
+// the same questions, and results are compared only when someone shares theirs.
+const DAILY_URL = 'https://mbaffour.github.io/nclex-simulator/nclex_public.html#daily';
+function dailyMarks(date) { return (progressData && progressData.daily && progressData.daily[date]) || ''; }
+
+// One multiple choice from each domain, a select-all, and one other format. Each
+// pool is walked in a fixed order, so nothing repeats until its pool runs out.
+function dailySet(date) {
+  const n = Math.abs(_dayGap('2026-01-01', date));
+  const mix = id => { let h = Math.imul(id, 2654435761); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ (h >>> 13)) >>> 0; };
+  const pick = test => { const pool = QUESTION_BANK.filter(q => !q.caseId && test(q)).sort((a, b) => mix(a.id) - mix(b.id) || a.id - b.id); return pool[n % pool.length]; };
+  const plain = _DOMAINS_ALL.map(d => pick(q => q.type === 'mcq' && q.domain === d));
+  const mixed = _stableOrder(plain.length, n).map(i => plain[i]);
+  mixed.splice(3, 0, pick(q => q.type === 'sata'));
+  mixed.splice(7, 0, pick(q => q.type !== 'mcq' && q.type !== 'sata'));
+  return mixed;
+}
+
+function startDaily() {
+  const today = localDate(), saved = readSavedSession();
+  if (saved && saved.daily === today) { resumeSession(); return; }
+  launchSession(dailySet(today), 'daily', { tutorMode: true, timerEnabled: false, daily: today, seed: Math.abs(_dayGap('2026-01-01', today)) });
+}
+
+function dailyRow(marks) {
+  const n = [...marks].filter(m => m === '1').length;
+  return `<div class="marks" role="img" aria-label="${n} of 10 right">${[...marks].map(m => `<i class="${m === '1' ? 'hit' : m === '0' ? 'miss' : ''}">${m === '1' ? ic('check') : m === '0' ? ic('x') : ''}</i>`).join('')}</div>`;
+}
+
+function renderDailyCard(saved) {
+  const today = localDate(), marks = dailyMarks(today);
+  if (saved && saved.daily === today) return '';      // the hero already offers to resume it
+  if (!marks) return `<button class="card goto" id="dailyCard" onclick="startDaily()"><span class="dicon" style="--dc:var(--ngn)">${ic('users-three')}</span>
+    <span><strong>Today's challenge</strong><small>10 questions, the same for everyone</small></span>${ic('caret-right')}</button>`;
+  return `<div class="card daily" id="dailyCard"><div class="find-head"><div><h2>Today's challenge</h2><small class="muted">${[...marks].filter(m => m === '1').length}/10 right. New set tomorrow.</small></div>
+    <button class="btn plain small" onclick="shareDaily('${today}')">Share</button></div>${dailyRow(marks)}</div>`;
+}
+
+function renderDailyResult(date) {
+  return `<div class="card daily">${dailyRow(dailyMarks(date))}<p class="muted">Send it to a classmate. They get the same ten today, and your result gives nothing away.</p>
+    <button class="btn" onclick="shareDaily('${date}')">Share my result</button></div>`;
+}
+
+function dailyText(date) {
+  const marks = dailyMarks(date);
+  return `NCLEX Pro daily challenge, ${fmtDay(date)}: ${[...marks].filter(m => m === '1').length}/10\n${[...marks].map(m => ({ 1: '✅', 0: '❌' }[m] || '➖')).join('')}\n${DAILY_URL}`;
+}
+
+async function shareDaily(date) {
+  const text = dailyText(date);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); floatToast('Copied. Paste it to a friend.', 'good'); }
+  catch (e) { ask({ title: 'Copy your result', body: `<textarea class="copy-box" rows="4" readonly onfocus="this.select()">${escapeHtml(text)}</textarea>`, yes: 'Done' }); }
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -5399,6 +5473,8 @@ function saveSessionToProgress(questions, answers, domainResults, correct, answe
     secs: examState.elapsed, bestCombo: examState.bestCombo || 0, fixed, ngn,
     domains: Object.fromEntries(Object.entries(domainResults).map(([d,v]) => [d,{correct:v.correct,total:v.total}]))
   });
+  if (mode === 'daily' && examState.daily && !progressData.daily[examState.daily])
+    progressData.daily[examState.daily] = questions.map((q, i) => (answers[i] === undefined ? '-' : +checkCorrect(q, answers[i]))).join('');
 
   _autoSaveProgress();
   updateDueDot();
@@ -5452,7 +5528,7 @@ function mergeProgress(cur, loaded) {
   });
   cur.sessions = [...cur.sessions, ...fresh].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   cur.bookmarks = [...new Set([...cur.bookmarks, ...loaded.bookmarks])];
-  mergeNotes(cur, loaded);
+  mergeExtras(cur, loaded);
   cur.lastUpdated = localDate();
   return fresh.length;
 }
@@ -5468,7 +5544,7 @@ function importProgressFile(event) {
       if (hasProgress()) added = mergeProgress(progressData, loaded);
       else {
         loaded.bookmarks = [...new Set([...loaded.bookmarks, ...((progressData && progressData.bookmarks) || [])])];
-        if (progressData) mergeNotes(loaded, progressData);
+        if (progressData) mergeExtras(loaded, progressData);
         progressData = loaded;
       }
       _autoSaveProgress();
@@ -5678,7 +5754,7 @@ function renderTypes(data) {
 }
 
 function renderHistory(data) {
-  const modes = { cat: 'Exam', ngn: 'Next Gen', rapid: 'Rapid', review: 'Review', practice: 'Practice' };
+  const modes = { cat: 'Exam', ngn: 'Next Gen', rapid: 'Rapid', daily: 'Daily', review: 'Review', practice: 'Practice' };
   const rows = [...data.sessions].reverse().map(s => `<tr><td>${fmtDay(s.date)}</td><td>${escapeHtml(modes[s.mode] || s.mode)}</td>
     <td>${s.answered}</td><td><strong>${s.pct}%</strong></td><td>${sessionSecs(s) ? escapeHtml(s.time) : '–'}</td></tr>`);
   const table = r => `<table class="hist"><thead><tr><th>Date</th><th>Mode</th><th>Answered</th><th>Score</th><th>Time</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
@@ -5716,7 +5792,7 @@ function renderHome() {
   const saved = readSavedSession();
   const snap = gameSnapshot(progressData), { currentStreak } = snap.stats;
   const today = todaysQuests(), studied = today[0].cur > 0;
-  const names = { cat: 'Exam day', ngn: 'Next Gen', rapid: 'Rapid', review: 'Review' };
+  const names = { cat: 'Exam day', ngn: 'Next Gen', rapid: 'Rapid', daily: 'Daily challenge', review: 'Review' };
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const due = dueQuestions().length, fixFirst = !saved && due >= 5 && !today.every(q => q.done);
   const weak = hasProgress() ? domainRanking(progressData).find(d => !d.early && d.pct < 80) : null;
@@ -5777,7 +5853,7 @@ function renderHome() {
   }).join('');
 
   const go = (icon, name, sub, click) => `<button class="card goto" onclick="${click}">${icon}<span><strong>${name}</strong><small>${sub}</small></span>${ic('caret-right')}</button>`;
-  document.getElementById('homeSide').innerHTML = renderExamCard() + renderQuests() + (hasProgress() ? renderWeek(currentStreak) : '')
+  document.getElementById('homeSide').innerHTML = renderExamCard() + renderDailyCard(saved) + renderQuests() + (hasProgress() ? renderWeek(currentStreak) : '')
     + (due && !fixFirst ? go(`<span class="dicon" style="--dc:var(--exam)">${ic('arrows-clockwise')}</span>`, due === 1 ? 'Fix 1 miss' : `Fix ${Math.min(due, 20)} misses`, `${due} due for review`, `startReview('due')`) : '')
     + (weak ? go(domainIcon(weak.domain), domainLabel(weak.domain), `Your weakest, at ${weak.pct}%`, `practiceDomain('${weak.domain}')`) : '');
 }
@@ -5841,6 +5917,8 @@ const BADGES = [
     test: s => s.fixed >= 25,              progress: s => [s.fixed, 25] },
   { id:'quester',       icon:'scroll', name:'Quest Log',        desc:'Complete 15 daily quests',
     test: s => s.questsDone >= 15,         progress: s => [s.questsDone, 15] },
+  { id:'daily7',        icon:'users-three', name:'Daily Dose',       desc:'Finish 7 daily challenges',
+    test: s => s.dailies >= 7,             progress: s => [s.dailies, 7] },
   { id:'comeback',      icon:'trend-up', name:'Comeback',         desc:'Follow a sub-50% session with an 80%+ one',
     test: s => s.comeback },
 ];
@@ -5852,7 +5930,7 @@ function gameStats(data) {
   const empty = { answered:0, correct:0, overallPct:0, sessions:0, uniqueQuestions:0,
                   currentStreak:0, bestStreak:0, domainsTouched:0, masteredDomains:0,
                   longestSession:0, bestCombo:0, bestPerfect:false, comeback:false, studyDays:0,
-                  fixed:0, questsDone:0 };
+                  fixed:0, questsDone:0, dailies:0 };
   if (!data || !data.totalAnswered) return empty;
 
   const sessions = Array.isArray(data.sessions) ? data.sessions : [];
@@ -5898,6 +5976,7 @@ function gameStats(data) {
     bestCombo: sessions.reduce((m, s) => Math.max(m, s.bestCombo || 0), 0),
     bestPerfect: sessions.some(s => s.pct === 100 && s.answered >= 10),
     comeback,
+    dailies: Object.keys(data.daily || {}).length,
     fixed: sessions.reduce((n, s) => n + (s.fixed || 0), 0),
     questsDone: Object.entries(sessionsByDay(sessions))
       .reduce((n, [date, list]) => n + questsFor(date, list).filter(q => q.done).length, 0),

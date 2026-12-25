@@ -23,13 +23,14 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | **Clock** | Optional on-screen timer; average pace is tracked in your metrics |
 | **Score Breakdown** | Domain-level performance tracking with visual charts |
 | **Ranks & XP** | 10 nursing-career ranks, earned by answering — accuracy counts for more than volume |
+| **Daily Challenge** | Ten questions a day, the same for everyone, with a spoiler-free result to share |
 | **Exam Countdown** | Set your exam date for a countdown and an honest daily pace |
 | **Topic Search** | Find questions on any topic or drug and practice them as a set |
 | **Your Own Notes** | Write a line under any explanation; notes are kept in your backup |
 | **Report a Question** | Each explanation links to a GitHub issue with the question number filled in |
 | **Study Streaks** | Consecutive-day tracking, so showing up daily is worth something |
 | **Daily Quests** | Three small goals a day, never based on speed |
-| **Badges** | 19 unlockable badges, with progress bars showing how close you are |
+| **Badges** | 20 unlockable badges, with progress bars showing how close you are |
 | **Live Combos** | Consecutive-correct counter during a session, with milestone feedback |
 | **Haptics** | Vibration feedback for answers, milestones and unlocks (Android; toggleable) |
 | **Focus Practice** | Tap your weakest domain to start a session in it |
@@ -155,7 +156,7 @@ plan, a trend by study day, a 12-week activity map, and every domain ranked
 weakest first. Tap a domain to practice it. Domains with fewer than 10 answers
 are marked as early data rather than judged.
 
-**19 badges** to collect, including:
+**20 badges** to collect, including:
 
 | | | |
 |---|---|---|

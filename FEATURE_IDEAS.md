@@ -15,7 +15,7 @@ no build step and no new dependencies.
   the fly from unique dates in `progressData.sessions`. Shown in the header pill
   and on the progress dashboard. See `gameStats()`.
 - **Ranks, XP and badges** — ten nursing-career ranks, an XP formula weighted
-  toward accuracy and consistency, and 17 unlockable badges. All derived from
+  toward accuracy and consistency, and 20 unlockable badges. All derived from
   `progressData`, so nothing new is stored and older exports still work. See
   `RANKS`, `BADGES` and `gameSnapshot()`.
 - **Question-bank validator** — `tools/validate-questions.mjs` checks the bank for
@@ -38,6 +38,8 @@ no build step and no new dependencies.
   `itemScore()`, `startCase()` and `buildExam()`.
 - **Even option lengths** — the key was the longest option in 82% of
   multiple-choice questions; now 20%. The validator reports the share.
+- **Daily challenge** — ten questions picked by the date, so everyone gets the same
+  set, with a shareable result and no server. See `dailySet()` and `shareDaily()`.
 - **Exam date** — a countdown and daily pace on the home screen. See `examPlan()`.
 - **Notes** — a line in your own words under any explanation, kept in backups. See
   `renderNote()` and `mergeNotes()`.
@@ -51,14 +53,7 @@ no build step and no new dependencies.
 
 ---
 
-## 1. Daily challenge
-
-The daily *goal* (20 questions) now exists; a daily *challenge* would be the next
-step — a fixed 10-question set seeded by the calendar date, so everyone studying
-that day gets the same questions and can compare. `_stableOrder()` already
-provides the deterministic seeded shuffle to build it from.
-
-## 2. Source and review date per question
+## 1. Source and review date per question
 
 `CONTRIBUTING.md` now asks authors to name the guideline and year behind any
 question that turns on a threshold, age or drug regimen. Making that a structured
@@ -66,7 +61,7 @@ field — `source: "USPSTF 2021"`, `reviewed: "2026-09"` — would let the valid
 flag questions that haven't been rechecked in N years, and surface the citation in
 the rationale panel. The highest-value idea on this list for long-term accuracy.
 
-## 3. Real adaptive testing
+## 2. Real adaptive testing
 
 Needs a difficulty rating per question, which the bank doesn't have yet. Until
 then the exam mode is labelled a simulation, not CAT.
