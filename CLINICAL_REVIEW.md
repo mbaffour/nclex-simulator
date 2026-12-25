@@ -109,6 +109,18 @@ anything else.**
 The 310 new questions (q1801 to q2110) went through the same blind check: every key
 held, and wording or chart details changed in 29.
 
+### Explanations and memory cards
+
+Matching the key does not prove the explanation is right, so every rationale and tip
+in all 2,110 questions was then read on its own, again **with AI help and no nurse
+sign-off**. That pass proposed 274 corrections in 230 questions. A second reviewer
+tried to refute each one: 257 stood, 13 were reworded and 4 were dropped. No answer
+key changed. Many of these rest on general knowledge, not an opened source.
+
+The 54 memory cards had never been reviewed. They needed 52 corrections, including
+potassium in DKA, when newborn resuscitation starts, and thiamine timing. These had
+one reviewer and one read-through, and are listed in part 4 of `CLINICAL_CHECK.md`.
+
 ### Practice that has moved
 
 | Topic | What the bank says now | Questions |

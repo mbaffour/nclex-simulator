@@ -42,7 +42,9 @@ no build step and no new dependencies.
   set, with a shareable result and no server. See `dailySet()` and `shareDaily()`.
 - **Exam date** — a countdown and daily pace on the home screen. See `examPlan()`.
 - **Notes** — a line in your own words under any explanation, kept in backups. See
-  `renderNote()` and `mergeNotes()`.
+  `renderNote()` and `mergeExtras()`.
+- **Lab values** — adult ranges on the Review page, with a hide-the-numbers self-test. If
+  a range changes in the questions, change it in `LABS` too.
 - **Find a question** — search the bank by topic and practice the matches. See
   `findMatches()`.
 - **Report a question** — a link under each explanation opens a GitHub issue with the
