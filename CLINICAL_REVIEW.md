@@ -121,6 +121,22 @@ The 54 memory cards had never been reviewed. They needed 52 corrections, includi
 potassium in DKA, when newborn resuscitation starts, and thiamine timing. These had
 one reviewer and one read-through, and are listed in part 4 of `CLINICAL_CHECK.md`.
 
+### Reading links
+
+Every question was compared with free textbooks on NCBI Bookshelf: StatPearls and the
+Open RN nursing series. A link was kept only when AI found a passage for it, and a
+script checked that the quoted words are really on that page. Archived pages were
+refused. 1,932 questions have a link. Of the rest, 149 have no source of any kind yet
+and say so in the app.
+
+In a sample of 34 matches, about 30 backed the exact point and the others only covered
+the topic. That is why the app says "Read more". Page addresses were confirmed with
+NCBI's lookup service, not by opening each page.
+
+The textbooks disagreed with 13 questions. Four answers were rewritten (q217, q308,
+q860, q990), seven had their wording corrected, and two were left alone because the
+difference is only a matter of context or order (q112, q1337).
+
 ### Practice that has moved
 
 | Topic | What the bank says now | Questions |

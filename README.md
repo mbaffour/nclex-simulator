@@ -26,6 +26,7 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | **Daily Challenge** | Ten questions a day, the same for everyone, with a spoiler-free result to share |
 | **Exam Countdown** | Set your exam date for a countdown and an honest daily pace |
 | **Topic Search** | Find questions on any topic or drug and practice them as a set |
+| **Reading Links** | Most explanations link to a free nursing text, and all show when they were last checked |
 | **Lab Values** | Normal adult ranges, the same ones the questions use, with the numbers hidden for self-testing |
 | **Your Own Notes** | Write a line under any explanation; notes are kept in your backup |
 | **Report a Question** | Each explanation links to a GitHub issue with the question number filled in |
