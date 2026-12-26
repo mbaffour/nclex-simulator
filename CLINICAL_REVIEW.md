@@ -126,7 +126,7 @@ one reviewer and one read-through, and are listed in part 4 of `CLINICAL_CHECK.m
 Every question was compared with free textbooks on NCBI Bookshelf: StatPearls and the
 Open RN nursing series. A link was kept only when AI found a passage for it, and a
 script checked that the quoted words are really on that page. Archived pages were
-refused. 1,932 questions have a link. Of the rest, 149 have no source of any kind yet
+refused. 1,971 questions have a link. Of the rest, 117 have no source of any kind yet
 and say so in the app.
 
 In a sample of 34 matches, about 30 backed the exact point and the others only covered
