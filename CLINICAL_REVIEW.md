@@ -126,8 +126,19 @@ one reviewer and one read-through, and are listed in part 4 of `CLINICAL_CHECK.m
 Every question was compared with free textbooks on NCBI Bookshelf: StatPearls and the
 Open RN nursing series. A link was kept only when AI found a passage for it, and a
 script checked that the quoted words are really on that page. Archived pages were
-refused. 1,971 questions have a link. Of the rest, 117 have no source of any kind yet
-and say so in the app.
+refused. 2,018 questions have a link. Of the rest, 70 have no source of any kind yet
+and say so in the app. For 47 of the links the source is an official page instead of a
+textbook: MedlinePlus, FDA drug labels on DailyMed, HHS, CMS, CDC and ISMP. The five
+HHS, CMS, CDC and ISMP links were confirmed from search results only, not by opening them.
+
+### Difficulty ratings
+
+Every question has an `ease` number, used by adaptive testing. It is an AI estimate of
+how many in 100 new graduates would get the question fully right. **No real test-taker
+data is behind it.** Eight AI raters agreed closely on 24 shared questions (median rank
+correlation 0.94), but they are the same kind of rater. Against a separate set of
+ratings on 36 other questions the correlation was 0.59. That is enough to put questions
+in rough order, and not enough to predict a pass. The app says so next to every estimate.
 
 In a sample of 34 matches, about 30 backed the exact point and the others only covered
 the topic. That is why the app says "Read more". Page addresses were confirmed with

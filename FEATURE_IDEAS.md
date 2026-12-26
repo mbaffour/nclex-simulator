@@ -53,15 +53,18 @@ no build step and no new dependencies.
 - **Report a question** — a link under each explanation opens a GitHub issue with the
   question number filled in. Nothing else is sent. See `ISSUES_URL`.
 - **Print stats** — the Stats page prints in a light theme. See the `beforeprint` handler.
+- **Adaptive testing** — the exam and "Match my level" practice pick each question from
+  the last answers. See `dealNext()`.
 - **Badge progress bars** — locked badges show `cur / target` instead of being
   binary.
 
 ---
 
-## 1. Real adaptive testing
+## 1. Measured difficulty ratings
 
-Needs a difficulty rating per question, which the bank doesn't have yet. Until
-then the exam mode is labelled a simulation, not CAT.
+Adaptive testing is built, but its `ease` numbers are AI estimates. Replacing them with
+real results needs answers from many students. The app sends nothing anywhere, so that
+would take volunteers sharing their exported progress files.
 
 ---
 

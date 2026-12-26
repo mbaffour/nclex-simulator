@@ -145,8 +145,9 @@ on that, so keep the formatting.
   tip: "NCLEX tip: …",         // short, high-yield takeaway
   tags: ["metformin", "contrast", "lactic acidosis"],
   source: "ACR Manual on Contrast Media, 2024",   // expected on new items; shown under the rationale
-  ref: "NBK610839#ptxv.s6",    // optional free page on NCBI Bookshelf; add the page to REFS too
+  ref: "NBK610839#ptxv.s6",    // optional free page; add it to REFS too (NCBI Bookshelf, or give a full https address)
   reviewed: "2026-12",         // required: year and month someone last checked it. Update it when you recheck
+  ease: 85,                    // required, 10 to 98: about how many in 100 new graduates would get it fully right
   caseData: { … },             // optional chart, see "Charts and case studies"
 }
 ```

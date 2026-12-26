@@ -94,6 +94,7 @@ function validate(file) {
     if (!Array.isArray(q.tags) || q.tags.length === 0) warn(q, 'missing tags');
     if (q.ref !== undefined && !refs[String(q.ref).split('#')[0]]) err(q, `ref "${q.ref}" has no entry in REFS`);
     if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(q.reviewed || '')) err(q, 'reviewed must be the year and month it was last checked, like "2026-12"');
+    if (!Number.isInteger(q.ease) || q.ease < 10 || q.ease > 98) err(q, 'ease must be a whole number from 10 to 98: about how many in 100 new graduates would get it fully right');
     else if (monthsAgo(q.reviewed) > STALE_MONTHS) stale.push(q.id);
 
     if (q.type === 'mcq' || q.type === 'sata') {
