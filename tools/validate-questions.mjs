@@ -56,8 +56,22 @@ function extractBank(html, file) {
   return Function(`"use strict"; return (${literal});`)();
 }
 
+// Pages a question's `ref` can point at.
+function extractRefs(html) {
+  const m = html.match(/^const REFS = (\{[\s\S]*?^\});/m);
+  return m ? Function(`"use strict"; return (${m[1]});`)() : {};
+}
+
+// Guidelines move, so a question nobody has rechecked for this long gets a warning.
+const STALE_MONTHS = 24;
+function monthsAgo(ym) {
+  const [y, m] = ym.split('-').map(Number), now = new Date();
+  return (now.getFullYear() - y) * 12 + now.getMonth() + 1 - m;
+}
+
 function validate(file) {
-  const bank = extractBank(readFileSync(file, 'utf8'), file);
+  const html = readFileSync(file, 'utf8');
+  const bank = extractBank(html, file), refs = extractRefs(html), stale = [];
   const errors = [], warnings = [];
   const seen = new Map();
   const err = (q, msg) => errors.push(`${file} q${q?.id ?? '?'}: ${msg}`);
@@ -78,6 +92,9 @@ function validate(file) {
     }
     if (!q.tip || !q.tip.trim()) warn(q, 'missing NCLEX tip');
     if (!Array.isArray(q.tags) || q.tags.length === 0) warn(q, 'missing tags');
+    if (q.ref !== undefined && !refs[String(q.ref).split('#')[0]]) err(q, `ref "${q.ref}" has no entry in REFS`);
+    if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(q.reviewed || '')) err(q, 'reviewed must be the year and month it was last checked, like "2026-12"');
+    else if (monthsAgo(q.reviewed) > STALE_MONTHS) stale.push(q.id);
 
     if (q.type === 'mcq' || q.type === 'sata') {
       if (!Array.isArray(q.options) || q.options.length < 2) {
@@ -222,6 +239,7 @@ function validate(file) {
   const share = Math.round(longest / mcq.length * 100);
   if (share > 40) warnings.push(`${file}: the correct answer is the longest option in ${share}% of multiple-choice questions (aim for about 25%)`);
 
+  if (stale.length) warnings.push(`${file}: ${stale.length} questions not rechecked in ${STALE_MONTHS} months: ${stale.slice(0, 20).join(', ')}${stale.length > 20 ? '…' : ''}`);
   return { file, count: bank.length, errors, warnings };
 }
 

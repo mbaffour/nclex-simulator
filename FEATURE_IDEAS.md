@@ -43,6 +43,9 @@ no build step and no new dependencies.
 - **Exam date** — a countdown and daily pace on the home screen. See `examPlan()`.
 - **Notes** — a line in your own words under any explanation, kept in backups. See
   `renderNote()` and `mergeExtras()`.
+- **Reading links and review dates** — `ref` and `reviewed` on each question, shown under
+  the explanation. The validator warns when a question has gone 24 months unchecked. See
+  `renderSource()` and `REFS`.
 - **Lab values** — adult ranges on the Review page, with a hide-the-numbers self-test. If
   a range changes in the questions, change it in `LABS` too.
 - **Find a question** — search the bank by topic and practice the matches. See
@@ -55,15 +58,7 @@ no build step and no new dependencies.
 
 ---
 
-## 1. Source and review date per question
-
-`CONTRIBUTING.md` now asks authors to name the guideline and year behind any
-question that turns on a threshold, age or drug regimen. Making that a structured
-field — `source: "USPSTF 2021"`, `reviewed: "2026-09"` — would let the validator
-flag questions that haven't been rechecked in N years, and surface the citation in
-the rationale panel. The highest-value idea on this list for long-term accuracy.
-
-## 2. Real adaptive testing
+## 1. Real adaptive testing
 
 Needs a difficulty rating per question, which the bank doesn't have yet. Until
 then the exam mode is labelled a simulation, not CAT.
