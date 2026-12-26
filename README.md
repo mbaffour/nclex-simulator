@@ -16,7 +16,7 @@ A Next Gen NCLEX practice simulator built with love for nursing students prepari
 | **Question Types** | Multiple choice, select all that apply, dosage calculation, ordered response, drop-down, highlight, matrix, bow-tie, and six-step case studies |
 | **Clinical Domains** | All 8 NCLEX domains covered |
 | **Clinical Rationales** | Built-in expert rationale and clinical insight per question |
-| **Exam Simulation** | 85 or 150 questions with three case studies, mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Not adaptive |
+| **Exam Simulation** | 85 or 150 questions with three case studies, mixed roughly like the NCLEX-RN test plan; no going back, no feedback until the end. Adaptive by default: 85 to 150 questions that get harder or easier as you answer |
 | **Review Queue** | Missed questions come back at growing intervals until you know them |
 | **Resume** | Close the tab mid-session and pick up where you left off |
 | **Keyboard** | `1`–`6` choose, `Enter` submit/next, `F` flag, `←` `→` move |
@@ -101,7 +101,11 @@ keeps working exactly as before.
 Study with instant feedback after each question. Rationale, NCLEX tip, and built-in clinical insight shown immediately. Best for learning new material.
 
 ### 🎯 Exam Simulation
-85 or 150 questions, the real exam's shortest and longest lengths, with up to five hours on the clock. Every exam has three case studies and a mix of all question formats, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, no feedback until the end, and an on-screen calculator throughout. Results show your score both ways: all-or-nothing, and with the partial credit the NCLEX gives. The real NCLEX also adapts its difficulty to you; this simulation does not.
+The adaptive exam runs 85 to 150 questions, the real exam's shortest and longest lengths, with up to five hours on the clock. Every exam has three case studies and a mix of all question formats, drawn in roughly the proportions of the NCLEX-RN test plan. No going back, no feedback until the end, and an on-screen calculator throughout. Results show your score both ways: all-or-nothing, and with the partial credit the NCLEX gives. Fixed exams of 85 or 150 questions are there too.
+
+The adaptive exam picks each question to match how you're doing. From question 85 it stops once it is 95% sure you're above or below the app's own 65% goal. That goal is not the NCLEX passing standard. The difficulty ratings are AI estimates, never measured on real test takers, so the result can't predict whether you'd pass.
+
+Practice and Rapid 25 have a **Match my level** option that does the same, aimed at questions you'd get right about three times in four.
 
 ### 🧠 Next Gen NCLEX (NGN)
 16 unfolding case studies, each one client, six linked questions and a chart that keeps changing, plus stand-alone bow-tie, matrix, drop-down and highlight items. The 2023+ NCLEX format.
